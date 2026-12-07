@@ -733,9 +733,6 @@ endfunction
 function CreateNeutralPassiveBuildings takes nothing returns nothing
     local player p=Player($F)
     local unit u
-    local integer unitID
-    local trigger t
-    local real life
     set u=CreateUnit(p,'h00S',2144.,-5184.,225.)
     set u=CreateUnit(p,'h002',2176.,-5760.,270.)
     set u=CreateUnit(p,'h001',2144.,-5312.,225.)
@@ -753,9 +750,6 @@ endfunction
 function CreateNeutralPassive takes nothing returns nothing
     local player p=Player($F)
     local unit u
-    local integer unitID
-    local trigger t
-    local real life
     set u=CreateUnit(p,'h00I',2651.1,-8998.3,132.101)
     call SetUnitState(u,UNIT_STATE_MANA,$2710)
     set u=CreateUnit(p,'h00I',2737.1,-8462.,222.901)
@@ -1417,7 +1411,6 @@ function SetUnitLifeAndManaRegeneration takes unit target,string s,integer regen
 endfunction
 function RandomUnitFromGroup takes integer count,group g returns nothing
     local unit array u
-    local integer array irand
     local unit first=null
     local unit random=null
     local integer howunits=0
@@ -1560,7 +1553,6 @@ function LinkItems takes integer count1,integer id1,integer count2,integer id2,i
     local unit hero=GetTriggerUnit()
     local player p=GetOwningPlayer(hero)
     local item manipulateditem=GetManipulatedItem()
-    local integer i=0
     local integer lopa=1
     local integer index
     local item indexItem
@@ -2268,20 +2260,15 @@ function HeroStepsSound takes unit target returns nothing
     set t=null
 endfunction
 function ShowAndFlushAllPlayerDamage takes boolean flushonly returns nothing
-    local string s
     local real maxtakendamage=.0
     local real maxreciveddamage=.0
-    local real ptakendamage=.0
-    local real preceiveddamage=.0
     local player pmaxtakedamage=Player(0)
     local player pmaxreceiveddamage=Player(0)
     local integer lopa=0
     local real alltakendamage=.0
     local real allreceiveddamage=.0
     local player p
-    local integer id
     local real percent=.0
-    local string spercent
     local real time=.0
     if flushonly==false then
         loop
@@ -3159,12 +3146,8 @@ function Trig_TimerEitiAreniTheEnd3_Actions takes nothing returns nothing
     set Picked=null
 endfunction
 function Trig_TimerEitiAreniTheEnd2_Actions takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer h=GetHandleId(t)
     local timer t2=CreateTimer()
-    local integer h2=GetHandleId(t2)
     call TimerStart(t2,1.25,false,function Trig_TimerEitiAreniTheEnd3_Actions)
-    set t=null
     set t2=null
 endfunction
 function Trig_TimerEitiAreniTheEnd_ForForce takes nothing returns nothing
@@ -3176,15 +3159,11 @@ function Trig_TimerEitiAreniTheEnd_ForForce takes nothing returns nothing
     endloop
 endfunction
 function Trig_TimerEitiAreniTheEnd_Actions takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer h=GetHandleId(t)
     local unit Picked
     local group gruppa=CreateGroup()
     local real angle=0
     local real x=GetRectCenterX(gg_rct_Event_Bonus_Etei_arena_1)
     local real y=GetRectCenterY(gg_rct_Event_Bonus_Etei_arena_1)
-    local real xc=GetRectCenterX(gg_rct_Respawn_Heroes)
-    local real yc=GetRectCenterY(gg_rct_Respawn_Heroes)
     local real xu
     local real yu
     local integer play=0
@@ -3195,8 +3174,6 @@ function Trig_TimerEitiAreniTheEnd_Actions takes nothing returns nothing
     local real xvel=vel*Cos(angle*bj_DEGTORAD)
     local real yvel=vel*Sin(angle*bj_DEGTORAD)
     local timer t2=CreateTimer()
-    local integer h2=GetHandleId(t2)
-    local real timeRemaining=0
     local real anglestep=360./ CountPlayersInForceBJ(udg_IGRAET)
     call ForForce(udg_IGRAET,function Trig_TimerEitiAreniTheEnd_ForForce)
     call GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev,gruppa)
@@ -3251,7 +3228,6 @@ function Trig_TimerEitiAreniTheEnd_Actions takes nothing returns nothing
         endif
         call GroupRemoveUnit(gruppa,Picked)
     endloop
-    set t=null
     call GroupClear(gruppa)
     call DestroyGroup(gruppa)
     set gruppa=null
@@ -3266,8 +3242,6 @@ function Trig_Nachalo_Eiti_aren_Actions_Periodic takes nothing returns nothing
     local timer t=GetExpiredTimer()
     local integer h=GetHandleId(t)
     local integer timeout=LoadInteger(udg_hash,h,3)
-    local integer lvl=LoadInteger(udg_hash,h,4)
-    local integer I=LoadInteger(udg_hash,h,5)
     local rect rct=gg_rct_Event_Bonus_Etei_arena_1
     local real minx=GetRectMinX(rct)
     local real maxx=GetRectMaxX(rct)
@@ -3275,7 +3249,6 @@ function Trig_Nachalo_Eiti_aren_Actions_Periodic takes nothing returns nothing
     local real maxy=GetRectMaxY(rct)
     local real x=GetRandomReal(minx,maxx)
     local real y=GetRandomReal(miny,maxy)
-    local player p=Player($C)
     local integer random=R2I($F+5*CountPlayersInForceBJ(udg_IGRAET))
     local integer randomgold=GetRandomInt(1,R2I(30-3*CountPlayersInForceBJ(udg_IGRAET)))
     local integer o=GetHandleId(udg_Gruppa_HeroUnitov_Geroev)
@@ -3301,7 +3274,6 @@ function Trig_Nachalo_Eiti_aren_Actions_Periodic takes nothing returns nothing
         call GroupRemoveUnit(gruppa,Picked)
     endloop
     set ff=LoadInteger(udg_hash,o,2)
-    set I=I+1
     if randomgold<=3 then
         call CreateItem('I03B',x,y)
     endif
@@ -3327,7 +3299,6 @@ function Trig_Nachalo_Eiti_aren_Actions_Periodic takes nothing returns nothing
     set Picked=null
     set t=null
     set t2=null
-    set p=null
     set rct=null
 endfunction
 function Trig_Nachalo_Eiti_aren2_Actions takes nothing returns nothing
@@ -3382,14 +3353,9 @@ function Trig_Nachalo_Eiti_aren_Actions takes nothing returns nothing
     local real angle=0
     local real x=GetRectCenterX(gg_rct_Event_Bonus_Etei_arena_1)
     local real y=GetRectCenterY(gg_rct_Event_Bonus_Etei_arena_1)
-    local real xtop=GetRectCenterX(gg_rct_Oblast_Teleporta_Arena_Top)
-    local real ytop=GetRectCenterY(gg_rct_Oblast_Teleporta_Arena_Top)
-    local real xbot=GetRectCenterX(gg_rct_Oblast_Teleporta_Arena_Bot)
-    local real ybot=GetRectCenterY(gg_rct_Oblast_Teleporta_Arena_Bot)
     local unit Picked
     local timer t2=CreateTimer()
     local timerdialog td=CreateTimerDialog(t2)
-    local integer h2=GetHandleId(t2)
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     local timer t3=CreateTimer()
@@ -4112,7 +4078,6 @@ function Trig_IceBoss_hpcheck_Actions takes nothing returns nothing
     local integer cdblink=LoadInteger(udg_hash,GetHandleId(boss),45)
     local group grp=CreateGroup()
     local timer tcd
-    local timer tgol
     local group heroes=CreateGroup()
     local unit Picked
     local integer kolvo=0
@@ -4121,8 +4086,6 @@ function Trig_IceBoss_hpcheck_Actions takes nothing returns nothing
     local timer tend
     local integer hend
     local integer ishod=0
-    local effect ef
-    local player p=Player($C)
     local integer itemrand=R2I($F+5*CountPlayersInForceBJ(udg_IGRAET))
     local real itemx=GetRandomReal(-1350.,100.)
     local real itemy=GetRandomReal(1900.,3450.)
@@ -4277,7 +4240,6 @@ function Trig_IceBoss_hpcheck_Actions takes nothing returns nothing
     call DestroyGroup(geroi)
     set geroi=null
     set heroes=null
-    set p=null
     set dammi=null
 endfunction
 function Trig_IceBoss_frasa_Actions takes nothing returns nothing
@@ -5527,7 +5489,6 @@ function Trig_BossStart_altars_periodic_Actions takes nothing returns nothing
     set taltarsper=null
 endfunction
 function Trig_BossStart_altars_Actions takes nothing returns nothing
-    local timer taltars=GetExpiredTimer()
     local real xc=GetRectCenterX(gg_rct_6)
     local real yc=GetRectCenterY(gg_rct_6)
     local unit Picked
@@ -5554,7 +5515,6 @@ function Trig_BossStart_altars_Actions takes nothing returns nothing
     call SaveInteger(udg_hash,haltarsper,6,end)
     call TimerStart(taltarsper,1.5,true,function Trig_BossStart_altars_periodic_Actions)
     set taltarsper=null
-    set taltars=null
 endfunction
 function Trig_BossStart_hprestore_Actions takes nothing returns nothing
     local timer thprestore=GetExpiredTimer()
@@ -5720,10 +5680,8 @@ function Trig_BossStart_hpcheck_Actions takes nothing returns nothing
     local integer hwact=GetHandleId(twact)
     local timer taltars
     local boolean zaniat=LoadBoolean(udg_hash,GetHandleId(boss),$A)
-    local integer cdvul=LoadInteger(udg_hash,GetHandleId(boss),$B)
     local integer cdgol=LoadInteger(udg_hash,GetHandleId(boss),$C)
     local group grp=CreateGroup()
-    local timer tvul
     local timer tgol
     local group heroes=CreateGroup()
     local group heroes2
@@ -5736,7 +5694,6 @@ function Trig_BossStart_hpcheck_Actions takes nothing returns nothing
     local integer hend
     local integer ishod=0
     local effect ef
-    local player p=Player($C)
     local integer itemrand=R2I($F+5*CountPlayersInForceBJ(udg_IGRAET))
     local real itemx=GetRandomReal(-1350.,100.)
     local real itemy=GetRandomReal(1900.,3450.)
@@ -5884,7 +5841,6 @@ function Trig_BossStart_hpcheck_Actions takes nothing returns nothing
     call DestroyGroup(geroi)
     set geroi=null
     set heroes=null
-    set p=null
     set dammi=null
 endfunction
 function Trig_BossStart_frasa_Actions takes nothing returns nothing
@@ -6251,8 +6207,6 @@ function Trig_Fire_Circle_Actions takes nothing returns nothing
     local real x=GetUnitX(caster)
     local real y=GetUnitY(caster)
     local real angle=GetUnitFacing(caster)
-    local real xt=x+500.*Cos(angle*bj_DEGTORAD)
-    local real yt=y+500.*Sin(angle*bj_DEGTORAD)
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     local integer waitcreate=20*2
@@ -6440,8 +6394,6 @@ function Trig_UseBeornSpells_Actions takes nothing returns nothing
     local unit target
     local real x
     local real y
-    local real dist
-    local real angle
     call GroupEnumUnitsInRect(gall,bj_mapInitialPlayableArea,Condition(function Trig_UseBeornSpells_Condition))
     set g=CreateGroup()
     call GroupToGroup(gall,g)
@@ -6556,7 +6508,6 @@ function Trig_Beorn_Den_onbase_Actions takes nothing returns nothing
     local real angle=45.+GetRandomReal(.0,90.)
     local real xvel=vel*Cos(angle*bj_DEGTORAD)
     local real yvel=vel*Sin(angle*bj_DEGTORAD)
-    local integer dead=0
     local real perekluchatel=.1
     local group g1=CreateGroup()
     local group g2=CreateGroup()
@@ -6797,7 +6748,6 @@ endfunction
 function Trig_Beorn_Den_HeroInHeroArea_Check_Actions takes nothing returns nothing
     local timer t=GetExpiredTimer()
     local integer h=GetHandleId(t)
-    local integer lopb
     local group gruppa=CreateGroup()
     local group g2
     local unit Picked
@@ -6998,7 +6948,6 @@ function Trig_Beorn_Den_Create_Beorns2_Actions takes nothing returns nothing
     local timer t=GetExpiredTimer()
     local integer players=CountPlayersInForceBJ(udg_IGRAET)
     local integer countmelee=1+R2I(players/ 3)
-    local integer countrange=1+R2I(players/ 3)
     local integer lopa=1
     local real dist=1.
     local unit u
@@ -7038,7 +6987,6 @@ function Trig_Beorn_Den_Create_Beorns_Actions takes nothing returns nothing
     local timer t=GetExpiredTimer()
     local integer players=CountPlayersInForceBJ(udg_IGRAET)
     local integer countmelee=1+R2I(players/ 3)
-    local integer countrange=1+R2I(players/ 3)
     local integer lopa=1
     local real dist=1.
     local unit u
@@ -7077,14 +7025,10 @@ endfunction
 function Trig_Start_Beorn_Den_5sec_Actions takes nothing returns nothing
     local timer t5sec=GetExpiredTimer()
     local integer h5sec=GetHandleId(t5sec)
-    local unit boss=LoadUnitHandle(udg_hash,h5sec,1)
     local group gruppa=CreateGroup()
     local unit Picked
     local timer tfrasa=CreateTimer()
-    local integer hfrasa=GetHandleId(tfrasa)
     local timer thpcheck=CreateTimer()
-    local integer stage=0
-    local boolean zaniat=false
     local timer tbeorn=CreateTimer()
     local timer tbeorn2=CreateTimer()
     call GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev,gruppa)
@@ -7107,7 +7051,6 @@ function Trig_Start_Beorn_Den_5sec_Actions takes nothing returns nothing
     call DestroyTimer(t5sec)
     call FlushChildHashtable(udg_hash,h5sec)
     set t5sec=null
-    set boss=null
     set Picked=null
     call GroupClear(gruppa)
     call DestroyGroup(gruppa)
@@ -7219,7 +7162,6 @@ function Trig_Start_Beorn_Den_Check_Alive_Units_Actions takes nothing returns no
     local timer t=GetExpiredTimer()
     local group gruppa=CreateGroup()
     local unit Picked
-    local integer ishod=0
     local boolean alive=false
     local boolean start=false
     if GetUnitState(udg_BeornBoss,UNIT_STATE_LIFE)<.405 then
@@ -7252,8 +7194,6 @@ function Trig_Start_Beorn_Den_Check_Alive_Units_Actions takes nothing returns no
     set gruppa=null
 endfunction
 function Trig_Start_Beorn_Den_Actions takes nothing returns nothing
-    local integer random
-    local integer end=1
     local group gruppa=CreateGroup()
     local unit Picked
     local real dist=1.
@@ -7511,7 +7451,6 @@ function Trig_Pick_Hero_Upgrade_Actions takes nothing returns nothing
     local integer heroid
     local integer pid
     local boolean randomed=false
-    local integer i
     if udg_Hero_Randomed!=null then
         set hero=udg_Hero_Randomed
         set randomed=true
@@ -8013,9 +7952,7 @@ function Trig_Duel_Round_Actions takes nothing returns nothing
     local integer h=GetHandleId(rct)
     local integer counterduel=LoadInteger(udg_hash,h,$A)
     local integer maxplayers=LoadInteger(udg_hash,h,$B)
-    local boolean endduels=LoadBoolean(udg_hash,h,$C)
     local timer t=CreateTimer()
-    local integer ht=GetHandleId(t)
     local integer number1
     local integer number2
     local unit hero1
@@ -8241,7 +8178,6 @@ function Trig_Hero_Death_On_Duel_2secwait_Actions takes nothing returns nothing
     local real x=GetRectCenterX(gg_rct_Respawn_Heroes)
     local real y=GetRectCenterY(gg_rct_Respawn_Heroes)
     local timer tdialog=LoadTimerHandle(udg_hash,h,$D)
-    local integer htdialog=GetHandleId(tdialog)
     local timerdialog td=LoadTimerDialogHandle(udg_hash,h,$E)
     local group g=CreateGroup()
     call SetUnitInvulnerable(hero1,false)
@@ -8274,7 +8210,6 @@ endfunction
 function Trig_Hero_Death_On_Duel_Actions takes nothing returns nothing
     local rect rct=gg_rct_Hero_Arena
     local integer h=GetHandleId(rct)
-    local integer counterduel=LoadInteger(udg_hash,h,$A)
     local timer t=CreateTimer()
     local integer ht=GetHandleId(t)
     local player pw=GetOwningPlayer(GetKillingUnit())
@@ -8734,7 +8669,6 @@ function Trig_MobsAttackBase_Actions takes nothing returns nothing
     local integer array mobscount2
     local integer array mobscount3
     local integer numbergroup=udg_number_of_otriad_mobs
-    local integer difficultlevel
     local real xc=GetRectCenterX(gg_rct_cast_magi)
     local real yc=GetRectCenterY(gg_rct_cast_magi)
     local rect array rct
@@ -8744,8 +8678,6 @@ function Trig_MobsAttackBase_Actions takes nothing returns nothing
     local real array y1type
     local real array x2type
     local real array y2type
-    local real array x3type
-    local real array y3type
     local real array angle
     local unit mob
     local integer lopa=1
@@ -9068,7 +9000,6 @@ function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_AddGoldAssists_Actions t
     local player p=GetEnumPlayer()
     local integer pnumber=GetPlayerId(p)+1
     local integer goldassist=udg_Temp_Integer[1]
-    local real angle=udg_Temp_Real[3]
     local real x=udg_Temp_Real[1]
     local real y=udg_Temp_Real[2]
     local texttag txt=CreateTextTag()
@@ -9869,7 +9800,6 @@ function Trig_Moon_Chackrum_Periodic_Actions takes nothing returns nothing
     local real damage
     local real damagemagic
     local group gdamage
-    local real height
     local effect ef
     local real x=GetUnitX(glaive)
     local real y=GetUnitY(glaive)
@@ -10260,8 +10190,6 @@ function Trig_Triple_Strike_Move_And_Attack_Actions takes nothing returns nothin
     local real damage=LoadReal(udg_hash,h,3)
     local integer wait=LoadInteger(udg_hash,h,4)
     local integer lvl=LoadInteger(udg_hash,h,$A)
-    local real xdr=GetUnitX(damager)
-    local real ydr=GetUnitY(damager)
     local real xdd=GetUnitX(damaged)
     local real ydd=GetUnitY(damaged)
     local real angle=LoadReal(udg_hash,h,5)+120.
@@ -10481,7 +10409,6 @@ function Trig_AddDamage_Actions takes nothing returns nothing
     local texttag txt
     local integer i
     local integer lvl
-    local integer count
     local effect ef
     local real angle
     local real r1
@@ -10492,16 +10419,12 @@ function Trig_AddDamage_Actions takes nothing returns nothing
     local group g
     local group g2
     local force players
-    local boolean bool
     local real dist
     local boolean b
     local player p
     local group gdamagefromdamager
     local group gdamagefromdamaged
-    local integer random
-    local boolean melee
     local boolean physical=false
-    local boolean loadphysical=false
     if 1==2 then
         set t=CreateTimer()
         set h=GetHandleId(t)
@@ -10511,9 +10434,6 @@ function Trig_AddDamage_Actions takes nothing returns nothing
     endif
     if GetUnitAbilityLevel(damaged,'B00M')>0 or GetUnitAbilityLevel(damaged,'B00L')>0 then
         if GetUnitAbilityLevel(GetTriggerUnit(),'B00M')>0 then
-            set melee=true
-        else
-            set melee=false
         endif
         set physical=true
         call UnitRemoveAbility(GetTriggerUnit(),'B00M')
@@ -12401,7 +12321,6 @@ function Trig_Take_Archimagus_Staff_Remove_Recipe_Actions takes nothing returns 
 endfunction
 function Trig_Take_Archimagus_Staff_Actions takes nothing returns nothing
     local item it=GetManipulatedItem()
-    local integer id=GetItemTypeId(it)
     local unit hero=GetManipulatingUnit()
     local integer heroid=GetUnitTypeId(hero)
     local item staff
@@ -12505,7 +12424,6 @@ function Trig_Balance_Ring_Actions takes nothing returns nothing
     local real hp=GetUnitState(caster,UNIT_STATE_LIFE)
     local real hp2
     local real removehp=200.
-    local real healmp=150.
     if GetUnitState(caster,UNIT_STATE_MANA)<(GetUnitState(caster,UNIT_STATE_MAX_MANA)*.5)then
         if hp>removehp then
             set hp2=removehp
@@ -12731,7 +12649,6 @@ endfunction
 function Trig_Sargeras_Crown_Actions takes nothing returns nothing
     local unit caster=GetSpellAbilityUnit()
     local unit target=GetSpellTargetUnit()
-    local integer agi=GetHeroAgi(target,true)
     local integer id=GetSpellAbilityId()
     local real bonus=.0
     local real time=.0
@@ -12792,7 +12709,6 @@ function InitTrig_Sargeras_Crown takes nothing returns nothing
 endfunction
 function Trig_Lost_Sargeras_Crown_Actions takes nothing returns nothing
     local unit hero=GetTriggerUnit()
-    local integer h=GetHandleId(hero)
     local integer id=GetItemTypeId(GetManipulatedItem())
     local integer bonus=0
     local string smainstat=LoadStr(udg_hash,GetUnitTypeId(hero),70)
@@ -12832,7 +12748,6 @@ function InitTrig_Lost_Sargeras_Crown takes nothing returns nothing
 endfunction
 function Trig_Take_Sargeras_Crown_Actions takes nothing returns nothing
     local unit hero=GetTriggerUnit()
-    local integer h=GetHandleId(hero)
     local integer id=GetItemTypeId(GetManipulatedItem())
     local integer bonus=0
     local string smainstat=LoadStr(udg_hash,GetUnitTypeId(hero),70)
@@ -13116,7 +13031,6 @@ function Trig_Orc_Banner_Periodic_Actions takes nothing returns nothing
     local real x=GetUnitX(hero)
     local real y=GetUnitY(hero)
     local boolean dest=false
-    local boolean tdest=false
     if UnitHasItem(hero,it) then
         if GetItemTypeId(it)=='I052' and LoadInteger(udg_hash,GetHandleId(hero),'e')==2 then
             set dest=true
@@ -13449,7 +13363,6 @@ endfunction
 function Trig_Kings_Armor_Remove_Buffs_Actions takes nothing returns nothing
     local timer t=GetExpiredTimer()
     local integer h=GetHandleId(t)
-    local unit caster=LoadUnitHandle(udg_hash,h,1)
     local group g=LoadGroupHandle(udg_hash,h,2)
     local integer count=LoadInteger(udg_hash,h,3)
     local effect ef
@@ -13473,7 +13386,6 @@ function Trig_Kings_Armor_Remove_Buffs_Actions takes nothing returns nothing
     call DestroyGroup(g)
     set g=null
     set t=null
-    set caster=null
 endfunction
 function Trig_Kings_Armor_Actions takes nothing returns nothing
     local unit caster=GetSpellAbilityUnit()
@@ -13592,7 +13504,6 @@ function Trig_Archimagus_Staff_Periodic_Actions takes nothing returns nothing
     local unit caster=LoadUnitHandle(udg_hash,h,20)
     local real damage=LoadReal(udg_hash,h,21)
     local integer wait=LoadInteger(udg_hash,h,22)
-    local real angle=LoadReal(udg_hash,h,23)
     local group gdamage=LoadGroupHandle(udg_hash,h,24)
     local real dammiangle=LoadReal(udg_hash,h,25)
     local real dist=LoadReal(udg_hash,h,27)
@@ -14909,7 +14820,6 @@ function InitTrig_System_Personal_Items_Buy_Item takes nothing returns nothing
 endfunction
 function Trig_System_Personal_Items_Pick_Up_Item_Actions takes nothing returns nothing
     local item it=GetManipulatedItem()
-    local integer id=GetItemTypeId(it)
     local integer cv=GetItemUserData(it)
     local real x=GetUnitX(GetManipulatingUnit())
     local real y=GetUnitY(GetManipulatingUnit())
@@ -14968,18 +14878,14 @@ function Trig_ShopAnimation_Actions takes nothing returns nothing
     local integer id=GetUnitTypeId(shop)
     local player p=GetTriggerPlayer()
     local string s
-    local boolean select=false
     if((id=='h00D')or(id=='h000')or(id=='h002'))and GetLocalPlayer()==p then
         call SetUnitAnimation(shop,"Stand Work")
-        set select=true
     endif
     if(id=='h001')and GetLocalPlayer()==p then
         call SetUnitAnimation(shop,"Stand Victory")
-        set select=true
     endif
     if(id=='h00S')and GetLocalPlayer()==p then
         call SetUnitAnimation(shop,"Stand Work")
-        set select=true
     endif
     set s=""
     if id=='h003' then
@@ -14987,7 +14893,6 @@ function Trig_ShopAnimation_Actions takes nothing returns nothing
             set s="Abilities\\Spells\\Human\\MagicSentry\\MagicSentryCaster.mdl"
         endif
         set udg_ShopEffectSelectedForPlayer[GetPlayerId(p)]=AddSpecialEffectTarget(s,shop,"overhead")
-        set select=true
     endif
     set s=""
     if id=='h00Y' then
@@ -14995,7 +14900,6 @@ function Trig_ShopAnimation_Actions takes nothing returns nothing
             set s="Abilities\\Spells\\Orc\\SpiritLink\\SpiritLinkZapTarget.mdl"
         endif
         set udg_ShopEffectSelectedForPlayer[GetPlayerId(p)]=AddSpecialEffectTarget(s,shop,"head")
-        set select=true
     endif
     set udg_ShopSelectedForPlayer[GetPlayerId(p)]=shop
     set shop=null
@@ -15466,7 +15370,6 @@ function Trig_GuardsExorcistDead_Removes_Buffs_Actions takes nothing returns not
     set t=null
 endfunction
 function Trig_GuardsExorcistDead_2and5sec_wait_Actions takes nothing returns nothing
-    local timer t=GetExpiredTimer()
     local integer lopa=0
     loop
         exitwhen lopa>8
@@ -15651,7 +15554,6 @@ function InitTrig_PauseUnitWhenWin takes nothing returns nothing
     call TriggerAddAction(gg_trg_PauseUnitWhenWin,function Trig_PauseUnitWhenWin_Actions)
 endfunction
 function Trig_GameEndWin_Effects_Actions takes nothing returns nothing
-    local timer t=GetExpiredTimer()
     local real x=GetRandomReal(GetRectCenterX(gg_rct_cast_magi)-500.,GetRectCenterX(gg_rct_cast_magi)+500.)
     local real y=GetRandomReal(GetRectCenterY(gg_rct_cast_magi)-500.,GetRectCenterY(gg_rct_cast_magi)+500.)
     local unit dammi=CreateUnit(Player($F),'h00U',x,y,.0)
@@ -18227,7 +18129,6 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
     local unit target
     local real x
     local real y
-    local real angle
     call GroupEnumUnitsInRect(gall,bj_mapInitialPlayableArea,Condition(function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDagger_All_Condition))
     set g=CreateGroup()
     call GroupToGroup(gall,g)
@@ -19270,8 +19171,6 @@ function Trig_Bash_Attack_Actions takes nothing returns nothing
     local unit caster=GetSpellAbilityUnit()
     local unit target=GetSpellTargetUnit()
     local timer t=CreateTimer()
-    local integer h=GetHandleId(t)
-    local effect ef
     if GetUnitTypeId(caster)=='n016' then
         call StunUnitTimed(target,1.)
         call UnitDamageTarget(caster,target,75.,false,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
@@ -19319,7 +19218,6 @@ function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Actions takes no
     local unit target
     local real x
     local real y
-    local real angle
     call GroupEnumUnitsInRect(gall,bj_mapInitialPlayableArea,Condition(function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_All_Condition))
     set g=CreateGroup()
     call GroupToGroup(gall,g)
@@ -20043,7 +19941,6 @@ function Trig_Weakness_10second_last_Actions takes nothing returns nothing
     set target=null
 endfunction
 function Trig_Weakness_Actions takes nothing returns nothing
-    local unit caster=GetSpellAbilityUnit()
     local unit target=GetSpellTargetUnit()
     local string smainstat
     local string s
@@ -20076,7 +19973,6 @@ function Trig_Weakness_Actions takes nothing returns nothing
     call SaveUnitHandle(udg_hash,h,1,target)
     call SaveStr(udg_hash,h,2,s)
     call TimerStart(t,12.,false,function Trig_Weakness_10second_last_Actions)
-    set caster=null
     set target=null
     set t=null
 endfunction
@@ -20110,9 +20006,7 @@ function Trig_Astral_Dispersal_Periodic_Actions takes nothing returns nothing
     local player p=GetOwningPlayer(caster)
     local group g=CreateGroup()
     local unit Picked
-    local real angle
     local unit dammi
-    local boolean alife=true
     local boolean endgroupcheck=false
     local effect ef
     local rect r
@@ -20182,7 +20076,6 @@ function Trig_Astral_Dispersal_Actions takes nothing returns nothing
     local real tx
     local real ty
     local real dist
-    local real time
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     local effect ef=AddSpecialEffectTarget("Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl",caster,"chest")
@@ -20249,9 +20142,7 @@ function Trig_Infernal_Ram_Periodic_Actions takes nothing returns nothing
     local player p=GetOwningPlayer(caster)
     local group g=CreateGroup()
     local unit Picked
-    local real angle
     local unit dammi
-    local boolean alife=true
     local effect ef
     local rect r
     if wait>0 and GetUnitState(caster,UNIT_STATE_LIFE)>.405 then
@@ -20332,7 +20223,6 @@ function Trig_Infernal_Ram_Actions takes nothing returns nothing
     local real tx
     local real ty
     local real dist
-    local real time
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     local effect ef
@@ -20466,7 +20356,6 @@ function Trig_Bloody_Jump_Periodic_Actions takes nothing returns nothing
     local player p=GetOwningPlayer(caster)
     local group g=CreateGroup()
     local unit Picked
-    local real angle
     local unit dammi
     local unit dammivoid
     local rect r
@@ -20561,7 +20450,6 @@ function Trig_Bloody_Jump_Actions takes nothing returns nothing
     local real tx
     local real ty
     local real dist
-    local real time
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     local group gdamage=CreateGroup()
@@ -22055,7 +21943,6 @@ function Trig_water_explosion_periodic_Actions takes nothing returns nothing
     local real yloc=LoadReal(udg_hash,h,4)
     local real damage=LoadReal(udg_hash,h,5)
     local real stuntime=LoadReal(udg_hash,h,6)
-    local unit u
     local real angle=0
     local real angle2=0
     local real dist=0
@@ -22283,7 +22170,6 @@ function Trig_Tsunami_Actions takes nothing returns nothing
     local real anglecaster=bj_RADTODEG*Atan2(yloc-GetUnitY(caster),xloc-GetUnitX(caster))
     local real xsmec=xc-400.*Cos(anglecaster*bj_DEGTORAD)
     local real ysmec=yc-400.*Sin(anglecaster*bj_DEGTORAD)
-    local real anglesmec=.0
     local real xp=xsmec+630.*Cos((anglecaster-90.)*bj_DEGTORAD)
     local real yp=ysmec+630.*Sin((anglecaster-90.)*bj_DEGTORAD)
     local timer t=CreateTimer()
@@ -22376,7 +22262,6 @@ function InitTrig_Guardsman_Load takes nothing returns nothing
 endfunction
 function Trig_Protective_Stand_Switch_Actions takes nothing returns nothing
     local unit caster=GetTriggerUnit()
-    local integer h=GetHandleId(caster)
     local integer bonus=5+5*GetUnitAbilityLevel(caster,'A0EU')
     if caster==GetDyingUnit()then
         call SaveBoolean(udg_hash,GetHandleId(caster),3,true)
@@ -23026,8 +22911,6 @@ function Trig_Learn_Spell_Rage_Actions_Timer takes nothing returns nothing
     local integer h=GetHandleId(t)
     local unit hero=LoadUnitHandle(udg_hash,h,1)
     local texttag txt=LoadTextTagHandle(udg_hash,h,2)
-    local real x=GetUnitX(hero)
-    local real y=GetUnitY(hero)
     local boolean alife=LoadBoolean(udg_hash,h,3)
     if GetUnitState(hero,UNIT_STATE_LIFE)<.405 and alife then
         set alife=false
@@ -23042,7 +22925,7 @@ function Trig_Learn_Spell_Rage_Actions_Timer takes nothing returns nothing
     if GetUnitState(hero,UNIT_STATE_LIFE)>.405 and alife then
         set alife=true
         call SaveBoolean(udg_hash,h,3,alife)
-        call SetTextTagText(txt,"|cFFF0692D"+I2S(udg_DrenorBugaiRage)+"|r|cFF969696/|r|cFFF0692D"+I2S(('}'*GetUnitAbilityLevel(hero,'A0B2')+(75*GetUnitAbilityLevel(hero,'A0AZ'))))+"|r",.027)
+        call SetTextTagText(txt,"|cFFF0692D"+I2S(udg_DrenorBugaiRage)+"|r|cFF969696/|r|cFFF0692D"+I2S('}'*GetUnitAbilityLevel(hero,'A0B2')+(75*GetUnitAbilityLevel(hero,'A0AZ')))+"|r",.027)
         call SetTextTagPos(txt,GetUnitX(hero)-40.,GetUnitY(hero)+100.,.0)
     endif
     set t=null
@@ -23066,7 +22949,7 @@ function Trig_Learn_Spell_Rage_Actions takes nothing returns nothing
         set h=GetHandleId(t)
         set txt=CreateTextTag()
         set hero=GetLearningUnit()
-        call SetTextTagText(txt,"|cFFF0692D"+I2S(udg_DrenorBugaiRage)+"|r|cFF969696/|r|cFFF0692D"+I2S(('}'*GetUnitAbilityLevel(hero,'A0B2')+(75*GetUnitAbilityLevel(hero,'A0AZ'))))+"|r",.027)
+        call SetTextTagText(txt,"|cFFF0692D"+I2S(udg_DrenorBugaiRage)+"|r|cFF969696/|r|cFFF0692D"+I2S('}'*GetUnitAbilityLevel(hero,'A0B2')+(75*GetUnitAbilityLevel(hero,'A0AZ')))+"|r",.027)
         call SetTextTagColor(txt,$FF,$FF,$FF,$FF)
         call SetTextTagPos(txt,GetUnitX(hero)-40.,GetUnitY(hero)+50.,.0)
         call SetTextTagPermanent(txt,true)
@@ -23116,16 +22999,14 @@ function Trig_attack_hero_Rage_Conditions takes nothing returns boolean
     return IsUnitEnemy(GetAttacker(),GetOwningPlayer(GetTriggerUnit()))and(GetUnitAbilityLevel(GetTriggerUnit(),'A0B2')>=1)
 endfunction
 function Trig_attack_hero_Rage_Actions takes nothing returns nothing
-    local integer addrage=0
     if GetRandomInt(1,2)==1 then
         if udg_DrenorBugaiRage<=((('}'*GetUnitAbilityLevel(GetTriggerUnit(),'A0B2'))+(75*GetUnitAbilityLevel(GetTriggerUnit(),'A0AZ')))-1)then
             set udg_DrenorBugaiRage=udg_DrenorBugaiRage+1
-            set addrage=addrage+1
             if(udg_DrenorBugaiRage/ 5)*5>=udg_DrenorBugaiRage then
                 call SetAttackSpeedAbilityLevel(udg_GrorTar,1)
             endif
         else
-            set udg_DrenorBugaiRage=(('}'*GetUnitAbilityLevel(GetTriggerUnit(),'A0B2'))+(75*GetUnitAbilityLevel(GetTriggerUnit(),'A0AZ')))
+            set udg_DrenorBugaiRage=('}'*GetUnitAbilityLevel(GetTriggerUnit(),'A0B2'))+(75*GetUnitAbilityLevel(GetTriggerUnit(),'A0AZ'))
         endif
     endif
     call DisableTrigger(gg_trg_Sniatie_Rage)
@@ -23147,14 +23028,11 @@ function Trig_kill_hero_Rage_Conditions takes nothing returns boolean
     return GetUnitAbilityLevel(GetKillingUnit(),'A0B2')>=1
 endfunction
 function Trig_kill_hero_Rage_Actions takes nothing returns nothing
-    local integer addrage=0
     if udg_DrenorBugaiRage<=(('}'*GetUnitAbilityLevel(GetKillingUnit(),'A0B2'))+(75*GetUnitAbilityLevel(GetKillingUnit(),'A0AZ')))-5 then
         set udg_DrenorBugaiRage=udg_DrenorBugaiRage+5
-        set addrage=addrage+5
         call SetAttackSpeedAbilityLevel(udg_GrorTar,1)
         if(IsUnitType(GetDyingUnit(),UNIT_TYPE_ANCIENT)or IsUnitType(GetDyingUnit(),UNIT_TYPE_HERO))and(udg_DrenorBugaiRage<=(('}'*GetUnitAbilityLevel(GetKillingUnit(),'A0B2'))+(75*GetUnitAbilityLevel(GetKillingUnit(),'A0AZ')))-85)then
             set udg_DrenorBugaiRage=udg_DrenorBugaiRage+85
-            set addrage=addrage+85
             call SetAttackSpeedAbilityLevel(udg_GrorTar,9)
         endif
     endif
@@ -23941,7 +23819,6 @@ function Trig_Imboweling_Actions takes nothing returns nothing
     local location loc=GetSpellTargetLoc()
     local real xt=GetLocationX(loc)
     local real yt=GetLocationY(loc)
-    local real dist
     local real angle=.0
     local real anglejump=bj_RADTODEG*Atan2(yt-yc,xt-xc)
     local integer lvl=GetUnitAbilityLevel(caster,'A0G2')
@@ -24247,7 +24124,6 @@ function Trig_Power_of_Lightnings_periodic_Actions takes nothing returns nothing
     local real ty
     local lightning array l
     local integer second=LoadInteger(udg_hash,h,$D)
-    local integer bonus
     local integer lop=1
     local effect wef
     local integer count=LoadInteger(udg_hash,h,$F)
@@ -24265,7 +24141,6 @@ function Trig_Power_of_Lightnings_periodic_Actions takes nothing returns nothing
         set stage=0
         set second=second+1
         call SaveInteger(udg_hash,h,$D,second)
-        set bonus=LoadInteger(udg_hash,h,$C)
         loop
             exitwhen lop>count
             call SetAttackAbilityLevel(target[lop],adddamage)
@@ -24295,7 +24170,6 @@ function Trig_Power_of_Lightnings_periodic_Actions takes nothing returns nothing
     endif
     if destroy then
         set lop=1
-        set bonus=LoadInteger(udg_hash,h,$C)
         set wef=LoadEffectHandle(udg_hash,h,$E)
         call DestroyEffect(wef)
         set wef=null
@@ -24335,8 +24209,6 @@ function Trig_Power_of_Lightnings_Actions takes nothing returns nothing
     local real y=GetLocationY(loc)
     local unit ward=CreateUnit(GetOwningPlayer(caster),'h00U',x,y,GetRandomReal(.0,360.))
     local unit array target
-    local real xw=GetUnitX(ward)
-    local real yw=GetUnitY(ward)
     local lightning array l
     local integer lop=1
     local timer t=CreateTimer()
@@ -24434,7 +24306,6 @@ function Trig_Electric_Field_periodic_lightning_move_Actions takes nothing retur
     local integer hl=GetHandleId(tl)
     local integer check=LoadInteger(udg_hash,hl,20)
     local unit caster=LoadUnitHandle(udg_hash,hl,21)
-    local integer lvl=GetUnitAbilityLevel(caster,'A07Q')
     local real x=GetUnitX(caster)
     local real y=GetUnitY(caster)
     local location loccasterz=GetUnitLoc(caster)
@@ -24730,7 +24601,6 @@ function Trig_Storm_periodic_Actions takes nothing returns nothing
     local integer order=GetUnitCurrentOrder(caster)
     local integer lvlult=GetUnitAbilityLevel(caster,'A07P')
     local integer lvlultup=GetUnitAbilityLevel(caster,'A0Q6')
-    local unit dammi
     local real px
     local real py
     local integer orderId
@@ -25068,7 +24938,6 @@ function Trig_Release_of_Arrows_Actions takes nothing returns nothing
     local real ty
     local location loc
     local real angle
-    local real angle1
     local player p=GetOwningPlayer(caster)
     local integer abilityid=GetSpellAbilityId()
     local integer abiltype
@@ -25199,7 +25068,6 @@ function Trig_Dexterity_of_the_Ranger_Remove_Agility_Actions takes nothing retur
 endfunction
 function Trig_Dexterity_of_the_Ranger_Actions takes nothing returns nothing
     local unit caster=GetSpellAbilityUnit()
-    local real time=10.+2*GetUnitAbilityLevel(caster,'A0EP')
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     local integer lvl=GetUnitAbilityLevel(caster,'A0EN')
@@ -25798,7 +25666,6 @@ function Trig_Spiral_of_Light_Periodic_Actions takes nothing returns nothing
     local real damage
     local real heal
     local boolean destroy1=false
-    local boolean destroy2=false
     local boolean remove
     local integer armor
     local timer tarmor
@@ -25980,7 +25847,6 @@ function Trig_Spiral_of_Light_Actions takes nothing returns nothing
     local integer h=GetHandleId(t)
     local unit dammi
     local effect ef
-    local real dist=SquareRoot((xt-x)*(xt-x)+(yt-y)*(yt-y))
     local integer lvl=GetUnitAbilityLevel(caster,'A0M6')
     local real healmain=50+(70*lvl)+((GetHeroStr(caster,true)+GetHeroInt(caster,true))/ 2)
     local real heal=30+(50*lvl)
@@ -26928,7 +26794,6 @@ function Trig_Rock_Strike_Actions takes nothing returns nothing
     local real yt
     local unit target=GetSpellTargetUnit()
     local real angle
-    local real dist
     local integer lvl=GetUnitAbilityLevel(caster,'A0MM')
     local real damage=5.+135.*lvl
     local real damage2=15.+115.*lvl
@@ -27168,7 +27033,6 @@ function Trig_Life_Chain_Move_Actions takes nothing returns nothing
     local real damage
     local real heal
     local group gdamage
-    local real height
     local effect ef
     local real x=GetUnitX(orb)
     local real y=GetUnitY(orb)
@@ -28008,10 +27872,6 @@ function Trig_Moon_Wind_Periodic_Actions takes nothing returns nothing
     local unit dammief
     local effect dammieffect
     local integer lopa=0
-    local integer lopb=0
-    local integer count
-    local real angleef
-    local real dist
     if wait>0 then
         set wait=wait-1
         call SaveInteger(udg_hash,h,9,wait)
@@ -28165,7 +28025,6 @@ function Trig_Moon_Wind_Actions takes nothing returns nothing
     local real xt=GetLocationX(loc)
     local real yt=GetLocationY(loc)
     local real angle=bj_RADTODEG*Atan2(yt-y,xt-x)
-    local real dist=SquareRoot(((xt-x)*(xt-x))+((yt-y)*(yt-y)))
     local group gheal=CreateGroup()
     local integer addagi=6+(4*lvl)
     local integer addint=6+(4*lvl)
@@ -28178,10 +28037,6 @@ function Trig_Moon_Wind_Actions takes nothing returns nothing
     local unit dammief
     local effect dammieffect
     local integer lopa=1
-    local integer lopb=0
-    local integer count
-    local real angleef
-    local integer dammicounter=6
     local real smechenie=400.+133.
     local real angledummi=angle-90.
     local real x2=x-400.*Cos(angle*bj_DEGTORAD)
@@ -28345,19 +28200,13 @@ function Trig_Ancient_Communication_Ligtning_Move_Actions takes nothing returns 
     local integer damage
     local group g
     local unit Picked
-    local group g2
-    local group g3
-    local integer attackspeed
     local effect ef
-    local integer hpregen
-    local integer armor
     if GetUnitState(caster,UNIT_STATE_LIFE)>.405 and GetUnitState(target,UNIT_STATE_LIFE)>.0 and dist<=725. and time>.0 then
         set time=time-.04
         call SaveReal(udg_hash,h,4,time)
         call MoveLightningEx(l,true,xc,yc,50.+GetLocationZ(locc),xt,yt,50.+GetLocationZ(loct))
     else
         if GetUnitAbilityLevel(caster,'A0OO')>0 then
-            set attackspeed=$A+$A*GetUnitAbilityLevel(caster,'A0OO')
             set ef=LoadEffectHandle(udg_hash,GetHandleId(target),$89)
             call DestroyEffect(ef)
             set ef=null
@@ -28365,8 +28214,6 @@ function Trig_Ancient_Communication_Ligtning_Move_Actions takes nothing returns 
             call SetAttackSpeedAbilityLevel(target,-LoadInteger(udg_hash,GetHandleId(target),$8C))
         endif
         if GetUnitAbilityLevel(caster,'A0OT')>0 then
-            set armor=3+3*GetUnitAbilityLevel(caster,'A0OT')
-            set hpregen=5+$A*GetUnitAbilityLevel(caster,'A0OT')
             set ef=LoadEffectHandle(udg_hash,GetHandleId(target),$89)
             call DestroyEffect(ef)
             set ef=null
@@ -28753,10 +28600,7 @@ function InitTrig_Switch_Power_of_Ancestors takes nothing returns nothing
 endfunction
 function Trig_Earth_Split_Actions takes nothing returns nothing
     local unit caster=GetSpellAbilityUnit()
-    local unit target=GetSpellTargetUnit()
     local unit dammi
-    local real xc=GetUnitX(caster)
-    local real yc=GetUnitY(caster)
     local player p=GetOwningPlayer(caster)
     local integer lvl=GetUnitAbilityLevel(caster,'A0OQ')
     local integer damage=$A+(35*lvl)
@@ -28790,7 +28634,6 @@ function Trig_Earth_Split_Actions takes nothing returns nothing
         call GroupRemoveUnit(g2,Picked2)
     endloop
     set caster=null
-    set target=null
     set dammi=null
     set p=null
     set g=null
@@ -28833,7 +28676,6 @@ function Trig_Ancient_Help_Move_Actions takes nothing returns nothing
     local group g
     local unit Picked
     local effect ef
-    local boolean alife=true
     local real scale
     local real aoe
     set wait=wait-1
@@ -29037,8 +28879,6 @@ function Trig_Dash_Move_Actions takes nothing returns nothing
     local player p=GetOwningPlayer(caster)
     local group g=CreateGroup()
     local unit Picked
-    local real angle
-    local real angle2
     local unit dammi
     local boolean alife=true
     local rect r=Rect(x-100.,y-100.,x+100.,y+100.)
@@ -29192,7 +29032,6 @@ function Trig_Dagger_Throw_Move_Actions takes nothing returns nothing
     local player p=GetOwningPlayer(caster)
     local group g=CreateGroup()
     local unit Picked
-    local boolean alife=true
     local real dist
     local boolean dest=false
     local rect r=Rect(x-100.,y-100.,x+100.,y+100.)
@@ -29342,9 +29181,7 @@ function Trig_Kara_Justice_perodic_Actions takes nothing returns nothing
     local group gdamage2=LoadGroupHandle(udg_hash,h,3)
     local real damage=LoadReal(udg_hash,h,4)
     local real angle=LoadReal(udg_hash,h,5)
-    local player p=GetOwningPlayer(caster)
     local unit Picked
-    local unit target
     call RandomUnitFromGroup(1,gdamage)
     set Picked=FirstOfGroup(udg_GroupRandomUnitFromGroup)
     if Picked!=null then
@@ -29386,11 +29223,9 @@ function Trig_Kara_Justice_perodic_Actions takes nothing returns nothing
     endif
     set t=null
     set caster=null
-    set p=null
     set gdamage=null
     set gdamage2=null
     set Picked=null
-    set target=null
 endfunction
 function Trig_Kara_Justice_Actions takes nothing returns nothing
     local unit caster=GetSpellAbilityUnit()
@@ -29565,7 +29400,6 @@ function Trig_Fighting_Impact_14sec_Actions takes nothing returns nothing
     local integer h=GetHandleId(t)
     local unit target=LoadUnitHandle(udg_hash,h,1)
     local integer as=LoadInteger(udg_hash,h,2)
-    local integer addarmor=LoadInteger(udg_hash,h,3)
     local effect ef
     local group g=CreateGroup()
     local unit Picked
@@ -29684,8 +29518,6 @@ function Trig_Learn_Marshal_Armor_Actions_Timer takes nothing returns nothing
     local integer h=GetHandleId(t)
     local unit hero=LoadUnitHandle(udg_hash,h,1)
     local texttag txt=LoadTextTagHandle(udg_hash,h,2)
-    local real x=GetUnitX(hero)
-    local real y=GetUnitY(hero)
     local boolean alife=LoadBoolean(udg_hash,h,3)
     local integer stack
     if GetUnitState(hero,UNIT_STATE_LIFE)<.405 and alife then
@@ -29876,7 +29708,6 @@ function Trig_Illusive_Army_Actions takes nothing returns nothing
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     local unit caster=GetSpellAbilityUnit()
-    local player p=GetOwningPlayer(caster)
     local integer lvl=GetUnitAbilityLevel(caster,'A0PA')
     local real x=GetUnitX(caster)
     local real y=GetUnitY(caster)
@@ -29908,7 +29739,6 @@ function Trig_Illusive_Army_Actions takes nothing returns nothing
     call SaveInteger(udg_hash,h,$A,1)
     call TimerStart(t,.4,true,function Trig_Illusive_Army_Periodic_Actions)
     set caster=null
-    set p=null
     set t=null
 endfunction
 function Trig_Illusive_Army_Conditions takes nothing returns boolean
@@ -29995,7 +29825,6 @@ function Trig_Chain_Lightning_Move_Actions takes nothing returns nothing
     local unit Picked
     local timer t2
     local integer h2
-    local boolean first=LoadBoolean(udg_hash,h,$F)
     local boolean destroy=false
     local location locr
     local lightning l
@@ -30143,8 +29972,6 @@ function Trig_Magic_Trap_periodic_Actions takes nothing returns nothing
     local integer wait=LoadInteger(udg_hash,h,8)
     local integer order=GetUnitCurrentOrder(caster)
     local unit dammi
-    local real px
-    local real py
     local integer orderId
     local group g=CreateGroup()
     local player p=GetOwningPlayer(caster)
@@ -30352,7 +30179,6 @@ function Trig_EnergyWave_periodic_Actions takes nothing returns nothing
     local effect ef
     local real angle
     local unit dammi
-    local string sef
     local group g=CreateGroup()
     local unit Picked
     if check<47 then
@@ -30429,7 +30255,6 @@ function Trig_EnergyWave_Actions takes nothing returns nothing
     local real ty
     local location loc
     local real angle
-    local real angle1
     local player p=GetOwningPlayer(caster)
     local integer lvl=GetUnitAbilityLevel(caster,'A0PJ')
     local integer count=lvl+2
@@ -30440,7 +30265,6 @@ function Trig_EnergyWave_Actions takes nothing returns nothing
     local unit arrow
     local integer check=0
     local effect ef
-    local string s
     local group gdamage=CreateGroup()
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
@@ -30557,8 +30381,6 @@ function Trig_Magic_Epicenter_Move_Actions takes nothing returns nothing
 endfunction
 function Trig_Magic_Epicenter_Actions takes nothing returns nothing
     local unit caster=GetSpellAbilityUnit()
-    local real x=GetUnitX(caster)
-    local real y=GetUnitY(caster)
     local location loc=GetSpellTargetLoc()
     local real xt=GetLocationX(loc)
     local real yt=GetLocationY(loc)
@@ -30566,7 +30388,6 @@ function Trig_Magic_Epicenter_Actions takes nothing returns nothing
     local integer lvlup=GetUnitAbilityLevel(caster,'A0PW')
     local real damage
     local real stuntime
-    local player p=GetOwningPlayer(caster)
     local real aoe=300.+50*lvl
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
@@ -30590,7 +30411,6 @@ function Trig_Magic_Epicenter_Actions takes nothing returns nothing
     call RemoveLocation(loc)
     set loc=null
     set t=null
-    set p=null
 endfunction
 function Trig_Magic_Epicenter_Conditions takes nothing returns boolean
     return GetSpellAbilityId()=='A0PO' or GetSpellAbilityId()=='A0PW'
@@ -30804,9 +30624,6 @@ function Trig_Poison_Bomb_MOVE_Actions takes nothing returns nothing
     local unit orb=LoadUnitHandle(udg_hash,h,6)
     local unit target2
     local real stuntime
-    local real heal
-    local group gdamage
-    local real height
     local effect ef
     local real x=GetUnitX(orb)
     local real y=GetUnitY(orb)
@@ -30820,9 +30637,6 @@ function Trig_Poison_Bomb_MOVE_Actions takes nothing returns nothing
     local group g
     local group grup
     local unit Picked
-    local timer tef
-    local integer hef
-    local integer regen
     local boolean remove=false
     local boolean reselect=false
     local unit orb2
@@ -30911,7 +30725,6 @@ function Trig_Poison_Bomb_MOVE_Actions takes nothing returns nothing
         call GroupClear(grup)
         call DestroyGroup(grup)
         set grup=null
-        set gdamage=null
     endif
     if count<=0 then
         set remove=true
@@ -31000,8 +30813,6 @@ function Trig_Learn_Ogre_Rage_Actions_Timer takes nothing returns nothing
     local integer h=GetHandleId(t)
     local unit hero=LoadUnitHandle(udg_hash,h,1)
     local texttag txt=LoadTextTagHandle(udg_hash,h,2)
-    local real x=GetUnitX(hero)
-    local real y=GetUnitY(hero)
     local boolean alife=LoadBoolean(udg_hash,h,3)
     local integer hhero=GetHandleId(hero)
     local integer hpregenold=LoadInteger(udg_hash,hhero,$AE)
@@ -31187,7 +30998,6 @@ function Trig_Case_Shot_Move_Actions takes nothing returns nothing
     local player p=GetOwningPlayer(caster)
     local group g=CreateGroup()
     local unit Picked
-    local real dist
     local boolean dest=false
     local boolean explode=false
     local unit dammi
@@ -31285,7 +31095,6 @@ function Trig_Case_Shot_Actions takes nothing returns nothing
     set dist=SquareRoot((tx-x)*(tx-x)+(ty-y)*(ty-y))
     if target==caster then
         set angle=GetUnitFacing(caster)
-        set dist=800.
     endif
     set dagger=CreateUnit(GetOwningPlayer(caster),'h00U',x,y,angle)
     set ef=AddSpecialEffectTarget("Abilities\\Weapons\\CannonTowerMissile\\CannonTowerMissile.mdl",dagger,"origin")
@@ -31332,8 +31141,6 @@ function Trig_Learn_Fire_Position_Actions_Timer takes nothing returns nothing
     local integer h=GetHandleId(t)
     local unit hero=LoadUnitHandle(udg_hash,h,1)
     local real time=LoadReal(udg_hash,h,2)
-    local real x=GetUnitX(hero)
-    local real y=GetUnitY(hero)
     local boolean alife=LoadBoolean(udg_hash,h,3)
     local boolean circlego=LoadBoolean(udg_hash,h,4)
     local boolean maximum=LoadBoolean(udg_hash,h,9)
@@ -31344,7 +31151,6 @@ function Trig_Learn_Fire_Position_Actions_Timer takes nothing returns nothing
     local integer hhero=GetHandleId(hero)
     local integer attackold=LoadInteger(udg_hash,hhero,$B2)
     local integer lvl=GetUnitAbilityLevel(hero,'A0QV')
-    local integer attackstack
     local integer attacknew
     local effect ef
     local unit dammi
@@ -31577,8 +31383,6 @@ function Trig_Dwarf_Cannon_Actions takes nothing returns nothing
     local location loc
     local real tx
     local real ty
-    local real dist
-    local unit dagger
     local timer t=CreateTimer()
     local integer h=GetHandleId(t)
     call SetUnitTimeScale(caster,.15)
@@ -32279,9 +32083,6 @@ function main takes nothing returns nothing
     local integer i
     local player p
     local unit u
-    local integer unitID
-    local trigger t
-    local real life
     local integer index
     local region rectRegion
     call SetCameraBounds(-5760.+GetCameraMargin(CAMERA_MARGIN_LEFT),-10624.+GetCameraMargin(CAMERA_MARGIN_BOTTOM),5504.-GetCameraMargin(CAMERA_MARGIN_RIGHT),4480.-GetCameraMargin(CAMERA_MARGIN_TOP),-5760.+GetCameraMargin(CAMERA_MARGIN_LEFT),4480.-GetCameraMargin(CAMERA_MARGIN_TOP),5504.-GetCameraMargin(CAMERA_MARGIN_RIGHT),-10624.+GetCameraMargin(CAMERA_MARGIN_BOTTOM))

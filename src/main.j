@@ -901,7 +901,6 @@ function KillSummonsAndIllusions takes group g
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
 endfunction
 function FilterMostNearUnit takes group g, unit Unit
     unit ufil
@@ -935,7 +934,6 @@ function FilterMostNearUnit takes group g, unit Unit
     endloop
     GroupClear(g)
     DestroyGroup(g)
-    g = null
 endfunction
 function AbilityPreload takes integer id, integer level
     UnitAddAbility(udg_preloader, id)
@@ -959,14 +957,12 @@ function DestroyEffectWithWaitActions
     ef = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function DestroyEffectWithWait takes effect ef, real time
     timer t = CreateTimer()
     integer h = GetHandleId(t)
     SaveEffectHandle(udg_hash, h, 1, ef)
     TimerStart(t, time, false, function DestroyEffectWithWaitActions)
-    t = null
 endfunction
 function SetAttackAbilityLevel takes unit target, integer damage
     integer a100
@@ -1274,8 +1270,6 @@ function SetUnitLifeAndManaRegenerationActions
         FlushChildHashtable(udg_hash, ht)
         DestroyTimer(t)
     endif
-    t = null
-    target = null
 endfunction
 function SetUnitLifeAndManaRegeneration takes unit target, string s, integer regen
     integer hunit = GetHandleId(target)
@@ -1303,7 +1297,6 @@ function SetUnitLifeAndManaRegeneration takes unit target, string s, integer reg
         SaveInteger(udg_hash, ht, 3, mana)
     endif
     TimerStart(t, .1, true, function SetUnitLifeAndManaRegenerationActions)
-    t = null
 endfunction
 function RandomUnitFromGroup takes integer count, group g
     unit array u
@@ -1341,8 +1334,6 @@ function RandomUnitFromGroup takes integer count, group g
     endloop
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    first = null
 endfunction
 function MoveUnit_Timer
     timer t = GetExpiredTimer()
@@ -1375,7 +1366,6 @@ function MoveUnit_Timer
     else
         SaveInteger(udg_hash, h, 7, wait)
     endif
-    u = null
 endfunction
 function MoveUnit takes unit u, real time, real speed, real speedreduction, real angle, real height, boolean pause
     timer t = CreateTimer()
@@ -1398,7 +1388,6 @@ function MoveUnit takes unit u, real time, real speed, real speedreduction, real
     SaveInteger(udg_hash, h, 8, wait / 2)
     SaveBoolean(udg_hash, h, 9, pause)
     TimerStart(t, .03, true, function MoveUnit_Timer)
-    t = null
 endfunction
 function SimError takes player ForPlayer, string msg
     if udg_SimError == null then
@@ -1421,7 +1410,6 @@ function CreateTexttag takes string s, real size, integer alpha, real x, real y,
         SetTextTagLifespan(txt, lifespain)
         SetTextTagFadepoint(txt, lifespain / 2)
     endif
-    txt = null
 endfunction
 function CountItemOfTypeOnUnit takes unit u, integer itemId returns integer
     integer index = 0
@@ -1624,11 +1612,6 @@ function LinkItems takes integer count1, integer id1, integer count2, integer id
             RemoveItem(manipulateditem)
         endif
     endif
-    indexItem = null
-    finalitem = null
-    hero = null
-    manipulateditem = null
-    p = null
 endfunction
 function IsPointInRect takes real px, real py, real cx, real cy, real ax, real ay, real bx, real by returns boolean
     real dot1 = (px - cx) * (ax - cx) + (py - cy) * (ay - cy)
@@ -1651,8 +1634,6 @@ function UnitPeriodicPostionMovePeriodic
     else
         SaveInteger(udg_hash, h, 2, wait - 1)
     endif
-    t = null
-    target = null
 endfunction
 function UnitPeriodicPostionMove takes unit target, real periodic, real time
     timer t = CreateTimer()
@@ -1660,7 +1641,6 @@ function UnitPeriodicPostionMove takes unit target, real periodic, real time
     SaveUnitHandle(udg_hash, h, 1, target)
     SaveInteger(udg_hash, h, 2, R2I(time / periodic))
     TimerStart(t, periodic, true, function UnitPeriodicPostionMovePeriodic)
-    t = null
 endfunction
 function StunUnitTimed_Periodic
     timer t = GetExpiredTimer()
@@ -1695,9 +1675,6 @@ function StunUnitTimed_Periodic
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    dammi = null
-    target = null
 endfunction
 function StunUnitTimed takes unit target, real time
     timer t = CreateTimer()
@@ -1733,8 +1710,6 @@ function StunUnitTimed takes unit target, real time
     SaveInteger(udg_hash, h, 5, stun1)
     SaveInteger(udg_hash, h, 6, stunstage)
     TimerStart(t, .0, false, function StunUnitTimed_Periodic)
-    t = null
-    dammi = null
 endfunction
 function RemovePotionAfterMinute
     timer t = GetExpiredTimer()
@@ -1751,11 +1726,6 @@ function RemovePotionAfterMinute
     RemoveRegion(reg)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    dammi = null
-    ef = null
-    reg = null
-    rct = null
 endfunction
 function CreatePotion takes real x, real y, integer potionmin, integer potionmax
     integer potionindex = GetRandomInt(potionmin, potionmax)
@@ -1840,10 +1810,6 @@ function CreatePotion takes real x, real y, integer potionmin, integer potionmax
     ef = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
-    txt = null
-    t = null
 endfunction
 function TimerToFunctionDestroy
     timer t2 = GetExpiredTimer()
@@ -1854,9 +1820,6 @@ function TimerToFunctionDestroy
     DestroyTimer(t2)
     DestroyTimerDialog(td)
     FlushChildHashtable(udg_hash, h2)
-    t = null
-    t2 = null
-    td = null
 endfunction
 function TimerToFunction takes real time, string s, code funcname
     timer t = CreateTimer()
@@ -1874,8 +1837,6 @@ function TimerToFunction takes real time, string s, code funcname
     TimerStart(t, time, false, funcname)
     TimerStart(t2, time + 1., false, function TimerToFunctionDestroy)
     SaveTimerHandle(udg_hash, h2, 1, t)
-    t = null
-    t2 = null
 endfunction
 function ProgressBarAddPercentComplete_Stop_Animation
     timer t = GetExpiredTimer()
@@ -1906,8 +1867,6 @@ function ProgressBarAddPercentComplete_Stop_Animation
         SetUnitTimeScale(dammi, .1 * tsum)
         TimerStart(t, .1, false, function ProgressBarAddPercentComplete_Stop_Animation)
     endif
-    t = null
-    dammi = null
 endfunction
 function ProgressBarAddPercentComplete takes unit dammi, real percent
     timer t
@@ -1954,9 +1913,6 @@ function AddProgressBarMovingPeriodic
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    target = null
-    dammi = null
 endfunction
 function AddProgressBar takes unit target, real height, real size, real time, boolean move, boolean auto, integer hand, integer red, integer green, integer blue
     unit dammi = CreateUnit(GetOwningPlayer(target), 'h00B', GetUnitX(target), GetUnitY(target), 270.)
@@ -1989,7 +1945,6 @@ function AddProgressBar takes unit target, real height, real size, real time, bo
         TimerStart(t, .03, true, function AddProgressBarMovingPeriodic)
         t = null
     endif
-    dammi = null
 endfunction
 function ShowAndFlushAllPlayerDamage takes boolean flushonly
     real maxtakendamage = .0
@@ -2069,9 +2024,6 @@ function MoveDammiReferencePanel_Timer
         SetUnitX(dammi, x)
         SetUnitY(dammi, y)
     endif
-    t = null
-    hero = null
-    dammi = null
 endfunction
 function MoveDammiReferencePanel takes unit hero
     timer t = CreateTimer()
@@ -2082,8 +2034,6 @@ function MoveDammiReferencePanel takes unit hero
     SaveBoolean(udg_hash, h, 3, true)
     IssueImmediateOrderById(dammi, $D0057)
     TimerStart(t, 1., true, function MoveDammiReferencePanel_Timer)
-    t = null
-    dammi = null
 endfunction
 function IsUnitInvulnerable takes unit Unit returns boolean
     real Health_Current = GetWidgetLife(Unit)
@@ -2162,9 +2112,6 @@ function RemoveUnitAttack_End
     DestroyEffect(ef)
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    ef = null
-    target = null
 endfunction
 function RemoveUnitAttack takes unit target, real time
     timer t
@@ -2190,7 +2137,6 @@ function RemoveUnitAttack takes unit target, real time
         endif
     endif
     TimerStart(t, newtime, false, function RemoveUnitAttack_End)
-    t = null
 endfunction
 function HaveAnyTimeTalisman returns real
     real respawn = .0
@@ -2222,7 +2168,6 @@ function HaveAnyTimeTalisman returns real
     Picked = null
     GroupClear(grp)
     DestroyGroup(grp)
-    grp = null
     return respawn
 endfunction
 function Trig_Players_Start_Script_Func034A
@@ -2318,7 +2263,6 @@ function Trig_System_Spells_Load_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
 endfunction
 function Trig_System_Spells_Load_Actions
     timer t = CreateTimer()
@@ -2390,7 +2334,6 @@ function Trig_Items_Preload_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
 endfunction
 function Trig_Items_Preload_Actions
     timer t = CreateTimer()
@@ -2836,15 +2779,10 @@ function Trig_TimerEitiAreniTheEnd3_Actions
     DestroyTimerDialog(td)
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    td = null
-    gruppa = null
-    Picked = null
 endfunction
 function Trig_TimerEitiAreniTheEnd2_Actions
     timer t2 = CreateTimer()
     TimerStart(t2, 1.25, false, function Trig_TimerEitiAreniTheEnd3_Actions)
-    t2 = null
 endfunction
 function Trig_TimerEitiAreniTheEnd_ForForce
     bj_forLoopAIndex = 1
@@ -2925,13 +2863,6 @@ function Trig_TimerEitiAreniTheEnd_Actions
     endloop
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
-    txt = null
-    t2 = null
-    Picked = null
-    gruppa = null
-    txt = null
-    t2 = null
 endfunction
 function Trig_Nachalo_Eiti_aren_Actions_Periodic
     timer t = GetExpiredTimer()
@@ -2990,11 +2921,6 @@ function Trig_Nachalo_Eiti_aren_Actions_Periodic
     endif
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
-    Picked = null
-    t = null
-    t2 = null
-    rct = null
 endfunction
 function Trig_Nachalo_Eiti_aren2_Actions
     timer t3 = GetExpiredTimer()
@@ -3032,7 +2958,6 @@ function Trig_Nachalo_Eiti_aren2_Actions
     td = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
 endfunction
 function Trig_Nachalo_Eiti_aren_FuncForGroup
     bj_forLoopAIndex = 1
@@ -3118,8 +3043,6 @@ function Trig_Nachalo_Eiti_aren_Actions
     td = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
-    grupa = null
 endfunction
 function InitTrig_Nachalo_Eiti_aren
     gg_trg_Nachalo_Eiti_aren = CreateTrigger()
@@ -3134,8 +3057,6 @@ function Trig_Hero_Deadd_Timer2_Actions
     UnitRemoveAbility(u, 'Avul')
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    u = null
 endfunction
 function Trig_Hero_Deadd_Timer_Actions
     timer t = GetExpiredTimer()
@@ -3156,8 +3077,6 @@ function Trig_Hero_Deadd_Timer_Actions
         ClearSelection()
         SelectUnit(u, true)
     endif
-    t = null
-    u = null
 endfunction
 function Trig_HeroDeadonEitiArena_Actions
     unit u = GetDyingUnit()
@@ -3225,12 +3144,6 @@ function Trig_HeroDeadonEitiArena_Actions
         SaveInteger(udg_hash, o, 2, ff)
     endif
     SaveGroupHandle(udg_hash, o, 1, g)
-    u = null
-    p = null
-    killer = null
-    pk = null
-    g = null
-    t = null
 endfunction
 function Trig_HeroDeadonEitiArena_Conditions returns boolean
     return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetDyingUnit()) == false and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and udg_Is_Eiti_Arena_Already_Go) != null
@@ -3263,7 +3176,6 @@ function Trig__PortalCheckTop_Actions
             CameraSetupApplyForceDuration(gg_cam_Camera_Eiti_Arena_Bot_Portal, true, .0)
         endif
     endif
-    u = null
 endfunction
 function InitTrig__PortalCheckTop
     region rectRegion = CreateRegion()
@@ -3290,7 +3202,6 @@ function Trig__PortalCheckBot_Actions
             CameraSetupApplyForceDuration(gg_cam_Camera_Eiti_Arena_Top_Portal, true, .0)
         endif
     endif
-    u = null
 endfunction
 function InitTrig__PortalCheckBot
     region rectRegion = CreateRegion()
@@ -3427,7 +3338,6 @@ function Trig_ItemPickedUp_Actions
             LinkItems(1, 'I02A', 1, 'I00H', 1, 'I021', 0, 0, 0, 0, 'I03N', "", false)
         endif
     endif
-    it = null
 endfunction
 function InitTrig_ItemPickedUp
     integer index = 0
@@ -3675,7 +3585,6 @@ function Trig_IceBoss_onbase_Actions
     gruppa = null
     FlushChildHashtable(udg_hash, honbase)
     DestroyTimer(tonbase)
-    tonbase = null
 endfunction
 function Trig_IceBoss_end_Actions
     timer tend = GetExpiredTimer()
@@ -3723,7 +3632,6 @@ function Trig_IceBoss_end_Actions
     fm = null
     tonbase = null
     DestroyGroup(g)
-    g = null
 endfunction
 function Trig_IceBoss_ActionWithWait_Actions
     timer twact = GetExpiredTimer()
@@ -3733,7 +3641,6 @@ function Trig_IceBoss_ActionWithWait_Actions
     DestroyTimer(twact)
     twact = null
     FlushChildHashtable(udg_hash, hwact)
-    boss = null
 endfunction
 function Trig_IceBoss_No_zaniat_Actions
     timer t = GetExpiredTimer()
@@ -3924,9 +3831,6 @@ function Trig_IceBoss_hpcheck_Actions
     DestroyGroup(heroes)
     GroupClear(geroi)
     DestroyGroup(geroi)
-    geroi = null
-    heroes = null
-    dammi = null
 endfunction
 function Trig_IceBoss_frasa_Actions
     timer tfrasa = GetExpiredTimer()
@@ -3947,8 +3851,6 @@ function Trig_IceBoss_frasa_Actions
         FlushChildHashtable(udg_hash, hfrasa)
         DestroyTimer(tfrasa)
     endif
-    tfrasa = null
-    boss = null
 endfunction
 function Trig_IceBoss_5sec_Actions
     timer t5sec = GetExpiredTimer()
@@ -4003,7 +3905,6 @@ function Trig_IceBoss_5sec_Actions
     taltars = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
 endfunction
 function Trig_IceBoss_3sec_Actions
     timer t3sec = GetExpiredTimer()
@@ -4017,9 +3918,6 @@ function Trig_IceBoss_3sec_Actions
     TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, boss, "FrostLich the Freezing in Ice", gg_snd_HeroLichReady1, "|cFFAFE6FFДревнее Зло... Непобедимо!!!|r", 0, 4.75, false)
     DestroyTimer(t3sec)
     FlushChildHashtable(udg_hash, h3sec)
-    t3sec = null
-    t5sec = null
-    boss = null
 endfunction
 function Trig_IceBoss_Actions
     real xc = GetRectCenterX(gg_rct_6)
@@ -4102,8 +4000,6 @@ function Trig_IceBoss_Actions
     boss = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
-    t3sec = null
 endfunction
 function InitTrig_Ice_Boss
     gg_trg_Ice_Boss = CreateTrigger()
@@ -4187,9 +4083,6 @@ function Trig_Ice_Wall_Periodic_Actions
     gdamage = null
     GroupClear(gdamage2)
     DestroyGroup(gdamage2)
-    gdamage2 = null
-    dammi = null
-    ef = null
 endfunction
 function Trig_Ice_Wall_Actions
     unit caster = GetSpellAbilityUnit()
@@ -4247,10 +4140,6 @@ function Trig_Ice_Wall_Actions
     TimerStart(t, .1, true, function Trig_Ice_Wall_Periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    target = null
-    t = null
-    p = null
 endfunction
 function Trig_Ice_Wall_Conditions returns boolean
     return GetSpellAbilityId() == 'A03K'
@@ -4329,8 +4218,6 @@ function Trig_Ice_Storm_Periodic_Actions
     p = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
-    gdamage = null
-    dammi = null
 endfunction
 function Trig_Ice_Storm_Actions
     unit caster = GetSpellAbilityUnit()
@@ -4347,8 +4234,6 @@ function Trig_Ice_Storm_Actions
     SaveReal(udg_hash, h, 5, damage)
     SaveReal(udg_hash, h, 6, GetUnitFacing(caster))
     TimerStart(t, .5, true, function Trig_Ice_Storm_Periodic_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Ice_Storm_Conditions returns boolean
     return GetSpellAbilityId() == 'A03P'
@@ -4520,7 +4405,6 @@ function Trig_Ice_Rain_Periodic_Actions
     gmissile2 = null
     GroupClear(gdamage2)
     DestroyGroup(gdamage2)
-    gdamage2 = null
 endfunction
 function Trig_Ice_Rain_Actions
     unit caster = GetSpellAbilityUnit()
@@ -4561,10 +4445,6 @@ function Trig_Ice_Rain_Actions
     TimerStart(t, .04, true, function Trig_Ice_Rain_Periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    target = null
-    t = null
-    gmissile = null
 endfunction
 function Trig_Ice_Rain_Conditions returns boolean
     return GetSpellAbilityId() == 'A043'
@@ -4588,9 +4468,6 @@ function Trig_Cold_Punishment_RefreshGroup_Actions
     GroupRemoveUnit(gdamage, Picked)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    Picked = null
-    gdamage = null
 endfunction
 function Trig_Cold_Punishment_Periodic_Actions
     timer t = GetExpiredTimer()
@@ -4701,9 +4578,6 @@ function Trig_Cold_Punishment_Periodic_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gdamage = null
-    dammi = null
 endfunction
 function Trig_Cold_Punishment_Actions
     unit caster = GetSpellAbilityUnit()
@@ -4745,11 +4619,6 @@ function Trig_Cold_Punishment_Actions
     SaveReal(udg_hash, h, 6, ynew)
     SaveGroupHandle(udg_hash, h, 7, gdamage)
     TimerStart(t, .03, true, function Trig_Cold_Punishment_Periodic_Actions)
-    caster = null
-    target = null
-    t = null
-    p = null
-    gdamage = null
 endfunction
 function Trig_Cold_Punishment_Conditions returns boolean
     return GetSpellAbilityId() == 'A04B'
@@ -4872,11 +4741,6 @@ function Trig_Ice_Restoration_Periodic_Actions
         SaveReal(udg_hash, h, $F, xprestore)
         SetUnitState(caster, UNIT_STATE_LIFE, GetUnitState(caster, UNIT_STATE_LIFE) + schetchik * 50)
     endif
-    t = null
-    caster = null
-    txtxp = null
-    txttime = null
-    p = null
 endfunction
 function Trig_Ice_Restoration_Actions
     unit caster = GetSpellAbilityUnit()
@@ -4947,11 +4811,6 @@ function Trig_Ice_Restoration_Actions
     SaveTextTagHandle(udg_hash, h, 16, txtxp)
     SaveTextTagHandle(udg_hash, h, 17, txttime)
     TimerStart(t, .2, true, function Trig_Ice_Restoration_Periodic_Actions)
-    t = null
-    caster = null
-    p = null
-    txtxp = null
-    txttime = null
 endfunction
 function Trig_Ice_Restoration_Conditions returns boolean
     return GetSpellAbilityId() == 'A04D'
@@ -5076,7 +4935,6 @@ function Trig_BossStart_onbase_Actions
     gruppa = null
     FlushChildHashtable(udg_hash, honbase)
     DestroyTimer(tonbase)
-    tonbase = null
 endfunction
 function Trig_BossStart_end_Actions
     timer tend = GetExpiredTimer()
@@ -5124,7 +4982,6 @@ function Trig_BossStart_end_Actions
     fm = null
     tonbase = null
     DestroyGroup(g)
-    g = null
 endfunction
 function Trig_BossStart_altars_periodic_Actions
     timer taltarsper = GetExpiredTimer()
@@ -5166,7 +5023,6 @@ function Trig_BossStart_altars_periodic_Actions
         DestroyTimer(taltarsper)
         FlushChildHashtable(udg_hash, haltarsper)
     endif
-    taltarsper = null
 endfunction
 function Trig_BossStart_altars_Actions
     real xc = GetRectCenterX(gg_rct_6)
@@ -5194,7 +5050,6 @@ function Trig_BossStart_altars_Actions
     SaveInteger(udg_hash, haltarsper, 5, number)
     SaveInteger(udg_hash, haltarsper, 6, end)
     TimerStart(taltarsper, 1.5, true, function Trig_BossStart_altars_periodic_Actions)
-    taltarsper = null
 endfunction
 function Trig_BossStart_hprestore_Actions
     timer thprestore = GetExpiredTimer()
@@ -5277,8 +5132,6 @@ function Trig_BossStart_hprestore_Actions
     else
         SetUnitState(boss, UNIT_STATE_LIFE, GetUnitState(boss, UNIT_STATE_LIFE) + schetchik * hpforsolo)
     endif
-    thprestore = null
-    boss = null
 endfunction
 function Trig_BossStart_ActionWithWait_Actions
     timer twact = GetExpiredTimer()
@@ -5321,8 +5174,6 @@ function Trig_BossStart_ActionWithWait_Actions
     FlushChildHashtable(udg_hash, hwact)
     boss = null
     DestroyEffect(ef)
-    ef = null
-    thprestore = null
 endfunction
 function Trig_BossStart_golems_Actions
     timer tgol = GetExpiredTimer()
@@ -5505,9 +5356,6 @@ function Trig_BossStart_hpcheck_Actions
     DestroyGroup(heroes)
     GroupClear(geroi)
     DestroyGroup(geroi)
-    geroi = null
-    heroes = null
-    dammi = null
 endfunction
 function Trig_BossStart_frasa_Actions
     timer tfrasa = GetExpiredTimer()
@@ -5531,8 +5379,6 @@ function Trig_BossStart_frasa_Actions
         FlushChildHashtable(udg_hash, hfrasa)
         DestroyTimer(tfrasa)
     endif
-    tfrasa = null
-    boss = null
 endfunction
 function Trig_BossStart_5sec_Actions
     timer t5sec = GetExpiredTimer()
@@ -5585,7 +5431,6 @@ function Trig_BossStart_5sec_Actions
     taltars = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
 endfunction
 function Trig_BossStart_3sec_Actions
     timer t3sec = GetExpiredTimer()
@@ -5599,9 +5444,6 @@ function Trig_BossStart_3sec_Actions
     TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, boss, "Pyrovulcanous the Sunderer", gg_snd_HeroFirelordWarcry1, "|cFFFF0000Всех сожгу!!!......Один останусь!!!|r", 0, 5.07, false)
     DestroyTimer(t3sec)
     FlushChildHashtable(udg_hash, h3sec)
-    t3sec = null
-    t5sec = null
-    boss = null
 endfunction
 function Trig_BossStart_Actions
     real xc = GetRectCenterX(gg_rct_6)
@@ -5682,8 +5524,6 @@ function Trig_BossStart_Actions
     boss = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
-    t3sec = null
 endfunction
 function InitTrig_BossStart
     gg_trg_BossStart = CreateTrigger()
@@ -5727,11 +5567,6 @@ function Trig_FlameSpells_Periodic_Actions
         SetUnitAnimation(caster, "stand")
         DestroyEffect(ef)
     endif
-    t = null
-    u = null
-    un = null
-    caster = null
-    ef = null
 endfunction
 function Trig_FlameSpells_Actions
     timer t = CreateTimer()
@@ -5772,8 +5607,6 @@ function Trig_FlameSpells_Actions
         RemoveLocation(loc)
         loc = null
     endif
-    t = null
-    u = null
 endfunction
 function InitTrig_FlameSpells
     integer index = 0
@@ -5866,7 +5699,6 @@ function Trig_Fire_Circle_Periodic_Actions
     gdamage = null
     GroupClear(gdamage2)
     DestroyGroup(gdamage2)
-    gdamage2 = null
 endfunction
 function Trig_Fire_Circle_Actions
     unit caster = GetSpellAbilityUnit()
@@ -5888,8 +5720,6 @@ function Trig_Fire_Circle_Actions
     SaveInteger(udg_hash, h, 7, wait)
     SaveReal(udg_hash, h, 8, damage)
     SaveInteger(udg_hash, h, 9, counter)
-    caster = null
-    t = null
 endfunction
 function Trig_Fire_Circle_Conditions returns boolean
     return GetSpellAbilityId() == 'A004'
@@ -5971,7 +5801,6 @@ function Trig_Fire_Meteor_Move_Actions
         dammi = null
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
 endfunction
 function Trig_Fire_Meteor_Actions
     unit caster = GetSpellAbilityUnit()
@@ -5997,10 +5826,6 @@ function Trig_Fire_Meteor_Actions
     TimerStart(t, .03, true, function Trig_Fire_Meteor_Move_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    circle = null
-    ef = null
 endfunction
 function Trig_Fire_Meteor_Conditions returns boolean
     return GetSpellAbilityId() == 'A0O4'
@@ -6153,7 +5978,6 @@ function Trig_UseBeornSpells_Actions
     g = null
     GroupClear(gall)
     DestroyGroup(gall)
-    gall = null
 endfunction
 function InitTrig_UseBeornSpells
     gg_trg_UseBeornSpells = CreateTrigger()
@@ -6372,7 +6196,6 @@ function Trig_Beorn_Den_end_Actions
     boss = null
     tonbase = null
     DestroyGroup(g)
-    g = null
 endfunction
 function Trig_Beorn_Den_Boss_hpcheck_Actions
     unit boss = udg_BeornBoss
@@ -6409,7 +6232,6 @@ function Trig_Beorn_Den_Boss_hpcheck_Actions
     else
         DestroyTimer(t)
     endif
-    boss = null
 endfunction
 function Trig_Beorn_Den_HeroInHeroArea_Check_Actions
     timer t = GetExpiredTimer()
@@ -6477,7 +6299,6 @@ function Trig_Beorn_Den_HeroInHeroArea_Check_Actions
     t = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
 endfunction
 function Trig_Beorn_Den_Shamans_HP_Check_Actions
     timer t = GetExpiredTimer()
@@ -6501,10 +6322,6 @@ function Trig_Beorn_Den_Shamans_HP_Check_Actions
         TimerStart(t, 1., true, function Trig_Beorn_Den_HeroInHeroArea_Check_Actions)
         t = null
     endif
-    t = null
-    sh1 = null
-    sh2 = null
-    sh3 = null
 endfunction
 function Trig_Beorn_Shamans_Animation_Check_Actions
     timer t = GetExpiredTimer()
@@ -6516,8 +6333,6 @@ function Trig_Beorn_Shamans_Animation_Check_Actions
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    sh1 = null
 endfunction
 function Trig_Beorn_Den_HP_Check_Actions
     timer t = GetExpiredTimer()
@@ -6608,7 +6423,6 @@ function Trig_Beorn_Den_HP_Check_Actions
         TimerStart(t, 1., true, function Trig_Beorn_Den_Shamans_HP_Check_Actions)
         t = null
     endif
-    t = null
 endfunction
 function Trig_Beorn_Den_Create_Beorns2_Actions
     timer t = GetExpiredTimer()
@@ -6647,7 +6461,6 @@ function Trig_Beorn_Den_Create_Beorns2_Actions
     else
         DestroyTimer(t)
     endif
-    t = null
 endfunction
 function Trig_Beorn_Den_Create_Beorns_Actions
     timer t = GetExpiredTimer()
@@ -6686,7 +6499,6 @@ function Trig_Beorn_Den_Create_Beorns_Actions
     else
         DestroyTimer(t)
     endif
-    t = null
 endfunction
 function Trig_Start_Beorn_Den_5sec_Actions
     timer t5sec = GetExpiredTimer()
@@ -6719,7 +6531,6 @@ function Trig_Start_Beorn_Den_5sec_Actions
     Picked = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
 endfunction
 function Trig_Start_Beorn_Den_6sec_Actions
     timer t3sec = GetExpiredTimer()
@@ -6746,9 +6557,6 @@ function Trig_Start_Beorn_Den_6sec_Actions
     TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, support, "Помощник", null, "|cff99ccffДля этого уничтожьте две Хижины Беорнов, а затем... Ну, как-нибудь уберите магическую защиту и войдите в логово Старейшины Беорнов. Удачи...|r", 0, 7., false)
     DestroyTimer(t3sec)
     FlushChildHashtable(udg_hash, h3sec)
-    t3sec = null
-    t5sec = null
-    boss = null
 endfunction
 function Trig_Start_Beorn_Den_4sec_Actions
     timer t3sec = GetExpiredTimer()
@@ -6763,9 +6571,6 @@ function Trig_Start_Beorn_Den_4sec_Actions
     TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, support, "Помощник", null, "|cff99ccffУничтожьте Старейшину Беорнов, для того чтобы получить награду золотом, бонусы для своего героя и усилить стражей-заклинателей на базе|r", 0, 8., false)
     DestroyTimer(t3sec)
     FlushChildHashtable(udg_hash, h3sec)
-    t3sec = null
-    t6sec = null
-    boss = null
 endfunction
 function Trig_Start_Beorn_Den_Check_Rects_Actions
     timer t = GetExpiredTimer()
@@ -6819,8 +6624,6 @@ function Trig_Start_Beorn_Den_Check_Rects_Actions
     Picked = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
-    boss = null
 endfunction
 function Trig_Start_Beorn_Den_Check_Alive_Units_Actions
     timer t = GetExpiredTimer()
@@ -6855,7 +6658,6 @@ function Trig_Start_Beorn_Den_Check_Alive_Units_Actions
     Picked = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
 endfunction
 function Trig_Start_Beorn_Den_Actions
     group gruppa = CreateGroup()
@@ -6915,8 +6717,6 @@ function Trig_Start_Beorn_Den_Actions
     boss = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
-    gruppa = null
-    t3sec = null
 endfunction
 function InitTrig_Start_Beorn_Den
     gg_trg_Start_Beorn_Den = CreateTrigger()
@@ -6937,9 +6737,6 @@ function Trig_Beorn_Push_Actions
     UnitApplyTimedLife(dammi, 'BTLF', 1.)
     UnitAddAbility(dammi, 'A0OG')
     IssueTargetOrderById(dammi, $D006B, target)
-    dammi = null
-    caster = null
-    target = null
 endfunction
 function Trig_Beorn_Push_Conditions returns boolean
     return GetSpellAbilityId() == 'A0OF'
@@ -6985,8 +6782,6 @@ function Trig_Beorn_Stomp_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Beorn_Stomp_Conditions returns boolean
     return GetSpellAbilityId() == 'A0OH'
@@ -7349,7 +7144,6 @@ function Trig_Hero_Dead_MultiBoard_Check_Actions
         DestroyTimer(tmb)
     endif
     udg_Hero_Respawn_Time[pnumber] = R2I(time)
-    tmb = null
 endfunction
 function Trig_Hero_Dead_Timer2_Actions
     timer t = GetExpiredTimer()
@@ -7358,8 +7152,6 @@ function Trig_Hero_Dead_Timer2_Actions
     UnitRemoveAbility(u, 'Avul')
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    u = null
 endfunction
 function Trig_Hero_Dead_Timer_Actions
     timer t = GetExpiredTimer()
@@ -7389,9 +7181,6 @@ function Trig_Hero_Dead_Timer_Actions
         SelectUnit(u, true)
     endif
     DestroyTimerDialog(td)
-    t = null
-    u = null
-    td = null
 endfunction
 function Trig_Hero_Dead_Conditions returns boolean
     return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetDyingUnit()) == false and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and GetOwningPlayer(GetDyingUnit()) != Player($F) and GetOwningPlayer(GetDyingUnit()) != Player($B)) != null
@@ -7432,10 +7221,6 @@ function Trig_Hero_Dead_Actions
     SaveReal(udg_hash, htmb, 1, time)
     SaveInteger(udg_hash, htmb, 2, pnumber)
     TimerStart(tmb, 1., true, function Trig_Hero_Dead_MultiBoard_Check_Actions)
-    u = null
-    t = null
-    tmb = null
-    td = null
 endfunction
 function InitTrig_Hero_Dead
     integer index = 0
@@ -7477,15 +7262,11 @@ function Trig_Duel_Checking_On_HighGround_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    hero1 = null
-    hero2 = null
 endfunction
 function Trig_Duel_Timer_Dialog_Destroy_2sec_wait_Actions
     timer t2secwait = GetExpiredTimer()
     ExecuteFunc("Trig_Hero_Death_On_Duel_2secwait_Actions")
     DestroyTimer(t2secwait)
-    t2secwait = null
 endfunction
 function Trig_Duel_Timer_Dialog_Destroy_Actions
     rect rct = gg_rct_Hero_Arena
@@ -7526,12 +7307,6 @@ function Trig_Duel_Timer_Dialog_Destroy_Actions
     DestroyTimer(t)
     t = null
     FlushChildHashtable(udg_hash, ht)
-    td = null
-    t2secwait = null
-    hero1 = null
-    hero2 = null
-    pw = null
-    pd = null
 endfunction
 function Trig_Duel_Start_Fight_Actions
     rect rct = gg_rct_Hero_Arena
@@ -7569,11 +7344,6 @@ function Trig_Duel_Start_Fight_Actions
         TimerStart(t, 120., false, function Trig_Duel_Timer_Dialog_Destroy_Actions)
     endif
     DestroyTimer(GetExpiredTimer())
-    rct = null
-    hero1 = null
-    hero2 = null
-    t = null
-    td = null
 endfunction
 function Trig_Duel_TextTag_Size_Increase_Actions
     timer ttxt = GetExpiredTimer()
@@ -7599,9 +7369,6 @@ function Trig_Duel_TextTag_Size_Increase_Actions
         DestroyTimer(ttxt)
         FlushChildHashtable(udg_hash, httxt)
     endif
-    ttxt = null
-    rct = null
-    txt = null
 endfunction
 function Trig_Duel_Round_Actions
     rect rct = gg_rct_Hero_Arena
@@ -7713,12 +7480,6 @@ function Trig_Duel_Round_Actions
         FlushChildHashtable(udg_hash, h)
         EnableTrigger(gg_trg_Hero_Dead)
     endif
-    rct = null
-    t = null
-    hero1 = null
-    hero2 = null
-    txt = null
-    ttxt = null
 endfunction
 function Trig_Duel_WaitBeforeActions_Actions
     rect rct = gg_rct_Hero_Arena
@@ -7735,7 +7496,6 @@ function Trig_Duel_WaitBeforeActions_Actions
     endloop
     ExecuteFunc("Trig_Duel_Round_Actions")
     DestroyTimer(GetExpiredTimer())
-    rct = null
 endfunction
 function Trig_Start_Duel_Actions
     integer i = 1
@@ -7816,8 +7576,6 @@ function Trig_Start_Duel_Actions
     SaveBoolean(udg_hash, h, $D, false)
     EnableTrigger(gg_trg_Hero_Death_On_Duel)
     TimerStart(t, 3., false, function Trig_Duel_WaitBeforeActions_Actions)
-    t = null
-    rct = null
 endfunction
 function InitTrig_Start_Duel
     gg_trg_Start_Duel = CreateTrigger()
@@ -7858,12 +7616,6 @@ function Trig_Hero_Death_On_Duel_2secwait_Actions
     DestroyTimer(t)
     t = null
     FlushChildHashtable(udg_hash, ht)
-    winner = null
-    defeater = null
-    hero1 = null
-    hero2 = null
-    tdialog = null
-    td = null
 endfunction
 function Trig_Hero_Death_On_Duel_Actions
     rect rct = gg_rct_Hero_Arena
@@ -7903,12 +7655,6 @@ function Trig_Hero_Death_On_Duel_Actions
             SetPlayerState(pd, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(pd, PLAYER_STATE_RESOURCE_GOLD) + gold)
         endif
     endif
-    rct = null
-    t = null
-    winner = null
-    pw = null
-    defeater = null
-    pd = null
 endfunction
 function Trig_Hero_Death_On_Duel_Conditions returns boolean
     return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetTriggerUnit()) == false and GetPlayerId(GetOwningPlayer(GetKillingUnit())) <= 8 and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and LoadInteger(udg_hash, GetHandleId(gg_rct_Hero_Arena), $A) > 0) != null
@@ -8120,8 +7866,6 @@ function Trig_go_mochiytb_portal_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    rct = null
 endfunction
 function InitTrig_go_mochiytb_portal
     gg_trg_go_mochiytb_portal = CreateTrigger()
@@ -8559,8 +8303,6 @@ function Trig_TeleportStuckedCreeps_Actions
     endloop
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function InitTrig_TeleportStuckedCreeps
     gg_trg_TeleportStuckedCreeps = CreateTrigger()
@@ -8609,8 +8351,6 @@ function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_AddGoldAssists_Actions
         udg_MultiBoard_Player_Assist_Count[pnumber] = udg_MultiBoard_Player_Assist_Count[pnumber] + 1
         MultiboardSetItemValueBJ(udg_MultiBoard, 5, udg_PlayerNumberInMB[pnumber], udg_ColorString[24] + I2S(udg_MultiBoard_Player_Assist_Count[pnumber]) + "|r")
     endif
-    txt = null
-    p = null
 endfunction
 function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_Actions
     unit creep = GetDyingUnit()
@@ -8672,10 +8412,6 @@ function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_Actions
     endif
     ForceClear(players)
     DestroyForce(players)
-    creep = null
-    killer = null
-    p = null
-    players = null
 endfunction
 function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_Conditions returns boolean
     return IsUnitIllusion(GetDyingUnit()) == false and GetUnitAbilityLevel(GetDyingUnit(), 'Aloc') <= 0 and GetUnitTypeId(GetDyingUnit()) != 'h00U' and GetOwningPlayer(GetDyingUnit()) == Player(9) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player($B)
@@ -9068,8 +8804,6 @@ function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Actions
     creep = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Conditions returns boolean
     return IsUnitIllusion(GetDyingUnit()) == false and GetUnitAbilityLevel(GetDyingUnit(), 'Aloc') <= 0 and GetUnitTypeId(GetDyingUnit()) != 'h00U' and GetOwningPlayer(GetDyingUnit()) == Player(9) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player($B)
@@ -9220,12 +8954,6 @@ function Trig_Check_Potion_Picked_Up_Actions
         RemoveRect(rct)
         RemoveRegion(reg)
     endif
-    reg = null
-    hero = null
-    dammi = null
-    rct = null
-    ef = null
-    txt = null
 endfunction
 function InitTrig_Check_Potion_Picked_Up
     gg_trg_Check_Potion_Picked_Up = CreateTrigger()
@@ -9254,7 +8982,6 @@ function Trig_InitSystem_Actions
     endloop
     Picked = null
     DestroyGroup(g)
-    g = null
 endfunction
 function InitTrig_InitSystem
     gg_trg_InitSystem = CreateTrigger()
@@ -9273,7 +9000,6 @@ function Trig_EnterUnit_Actions
         UnitMakeAbilityPermanent(u, true, 'A666')
         TriggerRegisterUnitEvent(gg_trg_AddDamage, u, EVENT_UNIT_DAMAGED)
     endif
-    u = null
 endfunction
 function InitTrig_EnterUnit
     region rectRegion = CreateRegion()
@@ -9295,8 +9021,6 @@ function Trig_Remove_Bonus_Marshal_Armor_Actions
     SaveUnitHandle(udg_hash, h, 1, damaged)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damaged = null
 endfunction
 function Trig_Remove_ASBonus_Double_Attack_Actions
     timer t = GetExpiredTimer()
@@ -9307,8 +9031,6 @@ function Trig_Remove_ASBonus_Double_Attack_Actions
     UnitRemoveAbility(damager, 'A0P4')
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damager = null
 endfunction
 function Trig_Remove_Lightning_From_Staff_Of_Lightning_Actions
     timer t = GetExpiredTimer()
@@ -9333,8 +9055,6 @@ function Trig_Remove_Lightning_From_Staff_Of_Lightning_Actions
     l = null
     RemoveLocation(locr)
     RemoveLocation(locd)
-    locr = null
-    locd = null
 endfunction
 function Trig_Beorn_Rage_Remove_Effects_Actions
     timer t = GetExpiredTimer()
@@ -9352,8 +9072,6 @@ function Trig_Beorn_Rage_Remove_Effects_Actions
     SetAttackAbilityLevel(damaged, -$A)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    damaged = null
-    t = null
 endfunction
 function Trig_Blood_Bow_Remove_Effects_Actions
     timer t = GetExpiredTimer()
@@ -9372,8 +9090,6 @@ function Trig_Blood_Bow_Remove_Effects_Actions
     SaveTimerHandle(udg_hash, GetHandleId(damager), $81, null)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    damager = null
-    t = null
 endfunction
 function Trig_Moon_Chackrum_Periodic_Actions
     timer t = GetExpiredTimer()
@@ -9518,10 +9234,6 @@ function Trig_Moon_Chackrum_Periodic_Actions
         Picked = null
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    damager = null
-    glaive = null
-    target = null
 endfunction
 function Trig_Stone_Armor_Periodic_Actions
     timer t = GetExpiredTimer()
@@ -9577,15 +9289,11 @@ function Trig_Stone_Armor_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    target = null
-    dammi = null
 endfunction
 function Trig_IsMinimapPingGuardsAttacked_Refresh_Actions
     timer t = GetExpiredTimer()
     udg_IsMinimapPingGuardsAttacked = false
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_Archimagus_Armor_Timer_Death_Denial_Actions
     timer t = GetExpiredTimer()
@@ -9602,9 +9310,6 @@ function Trig_Archimagus_Armor_Timer_Death_Denial_Actions
     SaveBoolean(udg_hash, hd, 'j', false)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    damaged = null
-    t = null
-    ef = null
 endfunction
 function Trig_Cuirass_of_Invulnerable_Timer_Death_Denial_Actions
     timer t = GetExpiredTimer()
@@ -9620,9 +9325,6 @@ function Trig_Cuirass_of_Invulnerable_Timer_Death_Denial_Actions
     SaveReal(udg_hash, hd, 96, .0)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    damaged = null
-    t = null
-    ef = null
 endfunction
 function Trig_Wind_Bow_Remove_Attack_Speed_Actions
     timer t = GetExpiredTimer()
@@ -9639,8 +9341,6 @@ function Trig_Wind_Bow_Remove_Attack_Speed_Actions
     SaveTimerHandle(udg_hash, GetHandleId(damager), 92, null)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    damager = null
-    t = null
 endfunction
 function Trig_Pancir_Iachera_Periodic_Actions
     timer t = GetExpiredTimer()
@@ -9698,9 +9398,6 @@ function Trig_Pancir_Iachera_Periodic_Actions
     dammi = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
 endfunction
 function Trig_Pancir_Iachera_Actions
     timer t = GetExpiredTimer()
@@ -9709,8 +9406,6 @@ function Trig_Pancir_Iachera_Actions
     SetAttackAbilityLevel(damager, $E)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damager = null
 endfunction
 function Trig_Spirit_of_Absorption_Actions
     timer t = GetExpiredTimer()
@@ -9763,10 +9458,6 @@ function Trig_Spirit_of_Absorption_Actions
     dammi = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gdamage = null
-    p = null
-    Picked = null
 endfunction
 function Trig_Triple_Strike_Move_And_Attack_Actions
     timer t = GetExpiredTimer()
@@ -9847,9 +9538,6 @@ function Trig_Triple_Strike_Move_And_Attack_Actions
     damaged = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
-    p = null
 endfunction
 function Trig_Damage_Unit_With_Wait_Actions
     timer t = GetExpiredTimer()
@@ -9869,9 +9557,6 @@ function Trig_Damage_Unit_With_Wait_Actions
     endif
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damaged = null
-    damager = null
 endfunction
 function Trig_Make_Unit_UnInvulnerable_Actions
     timer t = GetExpiredTimer()
@@ -9880,8 +9565,6 @@ function Trig_Make_Unit_UnInvulnerable_Actions
     SetUnitInvulnerable(damaged, false)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damaged = null
 endfunction
 function Trig_Hil_Unit_Actions
     timer t = GetExpiredTimer()
@@ -9891,8 +9574,6 @@ function Trig_Hil_Unit_Actions
     SetUnitState(damaged, UNIT_STATE_LIFE, GetUnitState(damaged, UNIT_STATE_LIFE) + hil)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damaged = null
 endfunction
 function Trig_Trolls_Evasion_Salto_Actions
     timer t = GetExpiredTimer()
@@ -9913,8 +9594,6 @@ function Trig_Trolls_Evasion_Salto_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    damaged = null
 endfunction
 function Trig_Dark_Crypt_Fiend_Attack_Unbuff_Dispel_Actions
     timer t = GetExpiredTimer()
@@ -9923,8 +9602,6 @@ function Trig_Dark_Crypt_Fiend_Attack_Unbuff_Dispel_Actions
     SetArmorAbilityLevel(damaged, 2)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damaged = null
 endfunction
 function Trig_Varmosar_Lightning_Destroy_Actions
     timer t = GetExpiredTimer()
@@ -9934,7 +9611,6 @@ function Trig_Varmosar_Lightning_Destroy_Actions
     l = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_AddDamage_Refresh_Creep_Assists_Actions
     timer t = GetExpiredTimer()
@@ -9946,9 +9622,6 @@ function Trig_AddDamage_Refresh_Creep_Assists_Actions
     SaveForceHandle(udg_hash, hdd, 72, players)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    pr = null
-    players = null
 endfunction
 function Trig_AddDamage_Refresh_Handle_Actions
     timer t = GetExpiredTimer()
@@ -9957,7 +9630,6 @@ function Trig_AddDamage_Refresh_Handle_Actions
     SaveInteger(udg_hash, hdd, $AA, 0)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_AddDamage_Actions
     unit damager = GetEventDamageSource()
@@ -11634,18 +11306,6 @@ function Trig_AddDamage_Actions
     Picked = null
     GroupClear(gdamagefromdamager)
     DestroyGroup(gdamagefromdamager)
-    gdamagefromdamager = null
-    damager = null
-    damaged = null
-    pr = null
-    pd = null
-    dammi = null
-    u = null
-    l = null
-    t = null
-    txt = null
-    ef = null
-    g = null
 endfunction
 function Trig_Del_Conditions returns boolean
     return GetEventDamage() > .0
@@ -11666,9 +11326,6 @@ function Trig_TimeTalisman_Remove_Bonuses_Actions
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
     DestroyEffect(ef)
-    target = null
-    ef = null
-    t = null
 endfunction
 function Trig_TimeTalisman_Actions
     unit caster = GetSpellAbilityUnit()
@@ -11711,9 +11368,6 @@ function Trig_TimeTalisman_Actions
     else
         SimError(GetOwningPlayer(caster), "На этого воина уже наложено заклинание: 'Обгоняя Время'.")
     endif
-    caster = null
-    target = null
-    t = null
 endfunction
 function Trig_TimeTalisman_Conditions returns boolean
     return GetSpellAbilityId() == 'A0QI' or GetSpellAbilityId() == 'A0QM' or GetSpellAbilityId() == 'A0QN' or GetSpellAbilityId() == 'A0QO' or GetSpellAbilityId() == 'A0QP'
@@ -11768,9 +11422,6 @@ function Trig_Take_Paladin_Armor_Periodic_Wave_Move_Actions
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    target = null
-    dammi = null
 endfunction
 function Trig_Take_Paladin_Armor_Periodic_Actions
     timer t = GetExpiredTimer()
@@ -11846,9 +11497,6 @@ function Trig_Take_Paladin_Armor_Periodic_Actions
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    armor = null
-    t = null
-    hero = null
 endfunction
 function Trig_Take_Paladin_Armor_Actions
     timer t = CreateTimer()
@@ -11860,8 +11508,6 @@ function Trig_Take_Paladin_Armor_Actions
     SaveItemHandle(udg_hash, h, 3, GetManipulatedItem())
     SaveItemHandle(udg_hash, GetHandleId(hero), $AD, GetManipulatedItem())
     TimerStart(t, 5., true, function Trig_Take_Paladin_Armor_Periodic_Actions)
-    t = null
-    hero = null
 endfunction
 function Trig_Take_Paladin_Armor_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I02P'
@@ -11891,8 +11537,6 @@ function Trig_Take_Archimagus_Staff_Remove_Recipe_Actions
     RemoveItem(it)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    it = null
-    t = null
 endfunction
 function Trig_Take_Archimagus_Staff_Actions
     item it = GetManipulatedItem()
@@ -11937,8 +11581,6 @@ function Trig_Take_Archimagus_Staff_Actions
         SaveUnitHandle(udg_hash, h, 3, hero)
     endif
     TimerStart(t, .01, false, function Trig_Take_Archimagus_Staff_Remove_Recipe_Actions)
-    it = null
-    hero = null
 endfunction
 function InitTrig_Take_Archimagus_Staff
     integer index = 0
@@ -11978,7 +11620,6 @@ function Trig_Blood_Bow_Actions
     unit killer = GetKillingUnit()
     SetUnitState(killer, UNIT_STATE_LIFE, GetUnitState(killer, UNIT_STATE_LIFE) + GetUnitState(GetDyingUnit(), UNIT_STATE_MAX_LIFE) * .1)
     DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodPriest.mdl", killer, "chest"))
-    killer = null
 endfunction
 function Trig_Blood_Bow_Conditions returns boolean
     return GetUnitAbilityLevel(GetKillingUnit(), 'A0O0') >= 1
@@ -12017,7 +11658,6 @@ function Trig_Balance_Ring_Actions
         SetUnitState(caster, UNIT_STATE_MANA, GetUnitState(caster, UNIT_STATE_MANA) + 150.)
     endif
     DestroyEffect(AddSpecialEffectTarget("Effects\\RefreshingSurge.mdl", caster, "origin"))
-    caster = null
 endfunction
 function Trig_Balance_Ring_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NQ'
@@ -12122,8 +11762,6 @@ function Trig_Armageddon_Staff_Periodic_Actions
     gdammi = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Armageddon_Staff_Actions
     unit caster = GetSpellAbilityUnit()
@@ -12183,10 +11821,6 @@ function Trig_Armageddon_Staff_Actions
     SaveReal(udg_hash, h, 40, angle)
     SaveGroupHandle(udg_hash, h, 41, gdamage)
     TimerStart(t, .03, true, function Trig_Armageddon_Staff_Periodic_Actions)
-    caster = null
-    p = null
-    t = null
-    gdamage = null
 endfunction
 function Trig_Armageddon_Staff_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NC'
@@ -12217,9 +11851,6 @@ function Trig_Sargeras_Crown_Remove_Bonuses_Actions
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
     DestroyEffect(ef)
-    target = null
-    ef = null
-    t = null
 endfunction
 function Trig_Sargeras_Crown_Actions
     unit caster = GetSpellAbilityUnit()
@@ -12264,9 +11895,6 @@ function Trig_Sargeras_Crown_Actions
     else
         SimError(GetOwningPlayer(caster), "На этого героя уже наложено Благославление Саргераса.")
     endif
-    caster = null
-    target = null
-    t = null
 endfunction
 function Trig_Sargeras_Crown_Conditions returns boolean
     return GetSpellAbilityId() == 'A0N2' or GetSpellAbilityId() == 'A0N3' or GetSpellAbilityId() == 'A0N4'
@@ -12305,7 +11933,6 @@ function Trig_Lost_Sargeras_Crown_Actions
     if smainstat == "int" then
         SetHeroInt(hero, GetHeroInt(hero, false) - bonus, true)
     endif
-    hero = null
 endfunction
 function Trig_Lost_Sargeras_Crown_Conditions returns boolean
     return (GetItemTypeId(GetManipulatedItem()) == 'I008' or GetItemTypeId(GetManipulatedItem()) == 'I009' or GetItemTypeId(GetManipulatedItem()) == 'I00L' and IsUnitType(GetManipulatingUnit(), UNIT_TYPE_HERO)) != null
@@ -12344,7 +11971,6 @@ function Trig_Take_Sargeras_Crown_Actions
     if smainstat == "int" then
         SetHeroInt(hero, GetHeroInt(hero, false) + bonus, true)
     endif
-    hero = null
 endfunction
 function Trig_Take_Sargeras_Crown_Conditions returns boolean
     return (GetItemTypeId(GetManipulatedItem()) == 'I008' or GetItemTypeId(GetManipulatedItem()) == 'I009' or GetItemTypeId(GetManipulatedItem()) == 'I00L' and IsUnitType(GetManipulatingUnit(), UNIT_TYPE_HERO)) != null
@@ -12367,8 +11993,6 @@ function Trig_Lost_Archimagus_Armor_Actions
     DestroyEffect(ef)
     SaveBoolean(udg_hash, h, 'f', false)
     SaveEffectHandle(udg_hash, h, 'g', null)
-    hero = null
-    ef = null
 endfunction
 function Trig_Lost_Archimagus_Armor_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I05A' and CountItemOfTypeOnUnit(GetTriggerUnit(), 'I05A') == 1
@@ -12396,8 +12020,6 @@ function Trig_Take_Archimagus_Armor_Actions
             SaveReal(udg_hash, GetHandleId(hero), 'i', 500. + GetHeroInt(hero, true) * 3.)
         endif
     endif
-    hero = null
-    ef = null
 endfunction
 function Trig_Take_Archimagus_Armor_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I05A' and CountItemOfTypeOnUnit(GetTriggerUnit(), 'I05A') == 1
@@ -12456,9 +12078,6 @@ function Trig_Sorcerers_Talisman_Periodic_Actions
         DestroyEffect(ef)
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    caster = null
-    target = null
 endfunction
 function Trig_Sorcerers_Talisman_Actions
     unit caster = GetManipulatingUnit()
@@ -12519,12 +12138,6 @@ function Trig_Sorcerers_Talisman_Actions
         SaveInteger(udg_hash, h, 7, wait)
         TimerStart(t, 1., true, function Trig_Sorcerers_Talisman_Periodic_Actions)
     endif
-    caster = null
-    target = null
-    p = null
-    t = null
-    it = null
-    ef = null
 endfunction
 function Trig_Sorcerers_Talisman_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I055' or GetItemTypeId(GetManipulatedItem()) == 'I056' or GetItemTypeId(GetManipulatedItem()) == 'I057' or GetItemTypeId(GetManipulatedItem()) == 'I058'
@@ -12571,8 +12184,6 @@ function Trig_Sorcerers_Talisman_Dead_Unit_Actions
     enemy = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    talisman = null
 endfunction
 function Trig_Sorcerers_Talisman_Dead_Unit_Condition returns boolean
     return GetUnitTypeId(GetDyingUnit()) != 'h00U'
@@ -12705,7 +12316,6 @@ function Trig_Orc_Banner_Periodic_Actions
     g = null
     GroupClear(g2)
     DestroyGroup(g2)
-    g2 = null
 endfunction
 function Trig_Orc_Banner_Actions
     unit hero = GetTriggerUnit()
@@ -12765,12 +12375,6 @@ function Trig_Orc_Banner_Actions
     hero = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gmain = null
-    p = null
-    Picked = null
-    it = null
-    t = null
 endfunction
 function Trig_Orc_Banner_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I052' or GetItemTypeId(GetManipulatedItem()) == 'I053'
@@ -12803,8 +12407,6 @@ function Trig_Devil_Axe_Remove_Stregnth_Actions
     SaveInteger(udg_hash, GetHandleId(caster), 'd', 0)
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    caster = null
 endfunction
 function Trig_Devil_Axe_Actions
     unit caster = GetSpellAbilityUnit()
@@ -12824,9 +12426,6 @@ function Trig_Devil_Axe_Actions
     ef = null
     SaveBoolean(udg_hash, GetHandleId(caster), 99, true)
     TimerStart(t, 30., false, function Trig_Devil_Axe_Remove_Stregnth_Actions)
-    caster = null
-    t = null
-    dammi = null
 endfunction
 function Trig_Devil_Axe_Conditions returns boolean
     return GetSpellAbilityId() == 'A0LS'
@@ -12895,10 +12494,6 @@ function Trig_Tokugawas_Katan_Remove_Agi_Actions
     DestroyTimer(t)
     DestroyEffect(ef)
     DestroyEffect(ef2)
-    caster = null
-    ef = null
-    ef2 = null
-    t = null
 endfunction
 function Trig_Tokugawas_Katan_Actions
     unit caster = GetSpellAbilityUnit()
@@ -12916,10 +12511,6 @@ function Trig_Tokugawas_Katan_Actions
     SaveEffectHandle(udg_hash, h, 4, ef2)
     SaveBoolean(udg_hash, GetHandleId(caster), 98, true)
     TimerStart(t, 8., false, function Trig_Tokugawas_Katan_Remove_Agi_Actions)
-    caster = null
-    ef = null
-    ef2 = null
-    t = null
 endfunction
 function Trig_Tokugawas_Katan_Conditions returns boolean
     return GetSpellAbilityId() == 'A0LO'
@@ -12959,8 +12550,6 @@ function Trig_Kings_Armor_Remove_Buffs_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    t = null
 endfunction
 function Trig_Kings_Armor_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13012,9 +12601,6 @@ function Trig_Kings_Armor_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    g2 = null
-    t = null
 endfunction
 function Trig_Kings_Armor_Conditions returns boolean
     return GetSpellAbilityId() == 'A0LC'
@@ -13038,8 +12624,6 @@ function Trig_Steel_Bib_Remove_Buffs_Actions
     SetArmorAbilityLevel(caster, -20)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    caster = null
 endfunction
 function Trig_Steel_Bib_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13055,9 +12639,6 @@ function Trig_Steel_Bib_Actions
     SetArmorAbilityLevel(caster, 20)
     SaveUnitHandle(udg_hash, h, 1, caster)
     TimerStart(t, 7., false, function Trig_Steel_Bib_Remove_Buffs_Actions)
-    caster = null
-    dammi = null
-    t = null
 endfunction
 function Trig_Steel_Bib_Conditions returns boolean
     return GetSpellAbilityId() == 'A0L4'
@@ -13171,8 +12752,6 @@ function Trig_Archimagus_Staff_Periodic_Actions
     gdammi = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Archimagus_Staff_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13226,7 +12805,6 @@ function Trig_Archimagus_Staff_Actions
     t = null
     gdamage = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_Archimagus_Staff_Conditions returns boolean
     return GetSpellAbilityId() == 'A0L1'
@@ -13249,8 +12827,6 @@ function Trig_Isidors_Scepter_Add_Mana_Caster_Actions
     SetUnitState(caster, UNIT_STATE_MANA, GetUnitState(caster, UNIT_STATE_MANA) + 175.)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    caster = null
 endfunction
 function Trig_Isidors_Scepter_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13289,8 +12865,6 @@ function Trig_Isidors_Scepter_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    t = null
 endfunction
 function Trig_Isidors_Scepter_Conditions returns boolean
     return GetSpellAbilityId() == 'A0L0'
@@ -13335,9 +12909,6 @@ function Trig_Detached_Shield_Use_Remove_Agr_Actions
     caster = null
     DestroyGroup(g)
     GroupClear(g)
-    g = null
-    ef = null
-    Picked = null
 endfunction
 function Trig_Detached_Shield_Use_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13381,11 +12952,6 @@ function Trig_Detached_Shield_Use_Actions
     p = null
     DestroyGroup(g)
     GroupClear(g)
-    g = null
-    g2 = null
-    Picked = null
-    t = null
-    ef = null
 endfunction
 function Trig_Detached_Shield_Use_Conditions returns boolean
     return GetSpellAbilityId() == 'A0IV'
@@ -13430,9 +12996,6 @@ function Trig_Cuirass_of_Invulnerable_Use2_Remove_Agr_Actions
     caster = null
     DestroyGroup(g)
     GroupClear(g)
-    g = null
-    ef = null
-    Picked = null
 endfunction
 function Trig_Cuirass_of_Invulnerable_Use2_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13476,11 +13039,6 @@ function Trig_Cuirass_of_Invulnerable_Use2_Actions
     p = null
     DestroyGroup(g)
     GroupClear(g)
-    g = null
-    g2 = null
-    Picked = null
-    t = null
-    ef = null
 endfunction
 function Trig_Cuirass_of_Invulnerable_Use2_Conditions returns boolean
     return GetSpellAbilityId() == 'A0JT'
@@ -13503,8 +13061,6 @@ function Trig_Lost_Cuirass_of_Invulnerable_Actions
     DestroyEffect(ef)
     SaveBoolean(udg_hash, h, 94, true)
     SaveEffectHandle(udg_hash, h, 95, null)
-    hero = null
-    ef = null
 endfunction
 function Trig_Lost_Cuirass_of_Invulnerable_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I048' and CountItemOfTypeOnUnit(GetTriggerUnit(), 'I048') == 1
@@ -13529,8 +13085,6 @@ function Trig_Take_Cuirass_of_Invulnerable_Actions
         SaveBoolean(udg_hash, h, 94, true)
         SaveEffectHandle(udg_hash, h, 95, ef)
     endif
-    hero = null
-    ef = null
 endfunction
 function Trig_Take_Cuirass_of_Invulnerable_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I048' and CountItemOfTypeOnUnit(GetTriggerUnit(), 'I048') == 1
@@ -13642,8 +13196,6 @@ function Trig_Fire_Staff_Periodic_Actions
     gdammi = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Fire_Staff_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13700,10 +13252,6 @@ function Trig_Fire_Staff_Actions
     SaveReal(udg_hash, h, $C, 45.)
     SaveReal(udg_hash, h, $D, 3.6)
     TimerStart(t, .03, true, function Trig_Fire_Staff_Periodic_Actions)
-    caster = null
-    p = null
-    t = null
-    gdamage = null
 endfunction
 function Trig_Fire_Staff_Conditions returns boolean
     return GetSpellAbilityId() == 'A0JJ'
@@ -13726,8 +13274,6 @@ function Trig_Demon_Axe_Remove_Stregnth_Actions
     UnitRemoveAbility(caster, 'A0J2')
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    caster = null
 endfunction
 function Trig_Demon_Axe_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13740,9 +13286,6 @@ function Trig_Demon_Axe_Actions
     UnitAddAbility(caster, 'A0J2')
     SaveUnitHandle(udg_hash, h, 1, caster)
     TimerStart(t, 35., false, function Trig_Demon_Axe_Remove_Stregnth_Actions)
-    caster = null
-    t = null
-    dammi = null
 endfunction
 function Trig_Demon_Axe_Conditions returns boolean
     return GetSpellAbilityId() == 'A0J1'
@@ -13761,7 +13304,6 @@ endfunction
 function Trig_Demon_Axe_Kill_Unit_Actions
     unit killer = GetKillingUnit()
     SetUnitAbilityLevel(killer, 'A0J2', GetUnitAbilityLevel(killer, 'A0J2') + 1)
-    killer = null
 endfunction
 function Trig_Demon_Axe_Kill_Unit_Conditions returns boolean
     return GetUnitAbilityLevel(GetKillingUnit(), 'A0J2') > 0
@@ -13786,9 +13328,6 @@ function Trig_Boots_Rescue_Remove_Effects_Actions
     SetUnitLifeAndManaRegeneration(target, "life", -25)
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    caster = null
-    target = null
 endfunction
 function Trig_Boots_Rescue_Destroy_Lightning_Actions
     timer t = GetExpiredTimer()
@@ -13797,8 +13336,6 @@ function Trig_Boots_Rescue_Destroy_Lightning_Actions
     DestroyLightning(l)
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    l = null
 endfunction
 function Trig_Boots_Rescue_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13836,14 +13373,6 @@ function Trig_Boots_Rescue_Actions
     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Orc\\MirrorImage\\MirrorImageCaster.mdl", target, "origin"))
     TimerStart(t, 6., false, function Trig_Boots_Rescue_Remove_Effects_Actions)
     TimerStart(t2, .5, false, function Trig_Boots_Rescue_Destroy_Lightning_Actions)
-    caster = null
-    target = null
-    dammi = null
-    dammi2 = null
-    p = null
-    t = null
-    l = null
-    t2 = null
 endfunction
 function Trig_Boots_Rescue_Conditions returns boolean
     return GetSpellAbilityId() == 'A0JE'
@@ -13888,8 +13417,6 @@ function Trig_Astral_Staff_Actions
     loc = null
     DestroyGroup(g)
     GroupClear(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Astral_Staff_Conditions returns boolean
     return GetSpellAbilityId() == 'A0IP'
@@ -13910,7 +13437,6 @@ function Trig_Healer_Staff_Actions
     SetUnitState(target, UNIT_STATE_LIFE, GetUnitState(target, UNIT_STATE_LIFE) + 150. + 2. * GetHeroInt(GetSpellAbilityUnit(), true))
     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl", target, "origin"))
     DestroyEffectWithWait(AddSpecialEffectTarget("Abilities\\Spells\\Human\\Heal\\HealTarget.mdl", target, "origin"), 2.)
-    target = null
 endfunction
 function Trig_Healer_Staff_Conditions returns boolean
     return GetSpellAbilityId() == 'A0IM'
@@ -13936,9 +13462,6 @@ function Trig_Magic_Amulet_Remove_Shield_Actions
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
     DestroyEffect(ef)
-    t = null
-    caster = null
-    ef = null
 endfunction
 function Trig_Magic_Amulet_Actions
     unit caster = GetSpellAbilityUnit()
@@ -13951,9 +13474,6 @@ function Trig_Magic_Amulet_Actions
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveEffectHandle(udg_hash, h, 2, ef)
     TimerStart(t, 20., false, function Trig_Magic_Amulet_Remove_Shield_Actions)
-    caster = null
-    ef = null
-    t = null
 endfunction
 function Trig_Magic_Amulet_Conditions returns boolean
     return GetSpellAbilityId() == 'A0IH'
@@ -13973,7 +13493,6 @@ function Trig_Blood_Dagger_Actions
     unit killer = GetKillingUnit()
     SetUnitState(killer, UNIT_STATE_LIFE, GetUnitState(killer, UNIT_STATE_LIFE) + GetUnitState(GetDyingUnit(), UNIT_STATE_MAX_LIFE) * .1)
     DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodPriest.mdl", killer, "chest"))
-    killer = null
 endfunction
 function Trig_Blood_Dagger_Conditions returns boolean
     return GetUnitAbilityLevel(GetKillingUnit(), 'A0IG') >= 1
@@ -14002,10 +13521,6 @@ function Trig_Agility_Blade_Remove_Agi_Actions
     DestroyTimer(t)
     DestroyEffect(ef)
     DestroyEffect(ef2)
-    caster = null
-    ef = null
-    ef2 = null
-    t = null
 endfunction
 function Trig_Agility_Blade_Actions
     unit caster = GetSpellAbilityUnit()
@@ -14022,10 +13537,6 @@ function Trig_Agility_Blade_Actions
     SaveEffectHandle(udg_hash, h, 3, ef)
     SaveEffectHandle(udg_hash, h, 4, ef2)
     TimerStart(t, 7., false, function Trig_Agility_Blade_Remove_Agi_Actions)
-    caster = null
-    ef = null
-    ef2 = null
-    t = null
 endfunction
 function Trig_Agility_Blade_Conditions returns boolean
     return GetSpellAbilityId() == 'A0IE'
@@ -14102,9 +13613,6 @@ function Trig_Glove_of_Andromat_Actions
     KillUnit(target)
     SetUnitVertexColor(target, 0, 0, 0, 0)
     PauseUnit(target, true)
-    caster = null
-    target = null
-    p = null
 endfunction
 function Trig_Glove_of_Andromat_Conditions returns boolean
     return GetSpellAbilityId() == 'A0AN'
@@ -14186,10 +13694,6 @@ function Trig_Glove_of_Midas_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    target = null
-    dammi = null
 endfunction
 function Trig_Glove_of_Midas_Actions
     unit caster = GetSpellAbilityUnit()
@@ -14219,10 +13723,6 @@ function Trig_Glove_of_Midas_Actions
     SaveInteger(udg_hash, h, 5, wait2)
     SaveReal(udg_hash, h, 6, height)
     TimerStart(t, .03, true, function Trig_Glove_of_Midas_Periodic_Actions)
-    target = null
-    t = null
-    dammi = null
-    ef = null
 endfunction
 function Trig_Glove_of_Midas_Conditions returns boolean
     return GetSpellAbilityId() == 'A0A2'
@@ -14254,9 +13754,6 @@ function Trig_Heroes_more_attacked_priority_when_guards_Actions
     if ally != null then
         IssueTargetOrderById(attacker, $D000F, ally)
     endif
-    attacked = null
-    attacker = null
-    ally = null
 endfunction
 function Trig_Heroes_more_attacked_priority_when_guards_Conditions returns boolean
     return GetUnitState(GetTriggerUnit(), UNIT_STATE_LIFE) >= .405 and IsUnitIllusion(GetTriggerUnit()) == false and GetPlayerId(GetOwningPlayer(GetAttacker())) >= 9 and GetUnitTypeId(GetTriggerUnit()) == 'e002' or GetUnitTypeId(GetTriggerUnit()) == 'h01K' or GetUnitTypeId(GetTriggerUnit()) == 'n00Y' or GetUnitTypeId(GetTriggerUnit()) == 'o003'
@@ -14281,7 +13778,6 @@ function Trig_Player_Fast_Purchase_System_Actions
     if GetIssuedOrderId() == $D0058 then
         udg_Boolean_Player_Fast_Purchase[pid] = false
     endif
-    caster = null
 endfunction
 function Trig_Player_Fast_Purchase_System_Conditions returns boolean
     return GetUnitAbilityLevel(GetTriggerUnit(), 'A0MG') > 0
@@ -14339,8 +13835,6 @@ function Trig_Show_Ability_Learn_Actions
     if IsPlayerInForce(GetLocalPlayer(), bj_FORCE_ALL_PLAYERS) and udg_System_ShowAbil_And_Items_Hint[GetPlayerId(GetLocalPlayer()) + 1] then
         DisplayTextToPlayer(GetLocalPlayer(), .0, .0, udg_ColorString[GetPlayerId(p) + 1] + GetPlayerName(p) + "|r изучил способность |cff99ccff" + GetObjectName(id) + "|r ( |cFF969696" + I2S(GetUnitAbilityLevel(hero, id) - 1) + "|r»»|cff99ccff" + I2S(GetUnitAbilityLevel(hero, id)) + "|r )")
     endif
-    p = null
-    hero = null
 endfunction
 function Trig_Show_Ability_Learn_Conditions returns boolean
     return (IsUnitType(GetLearningUnit(), UNIT_TYPE_HERO) and GetPlayerId(GetOwningPlayer(GetLearningUnit())) <= 8) != null
@@ -14372,7 +13866,6 @@ function Trig_System_Personal_Items_Buy_Item_Actions
         endif
         it = null
     endif
-    p = null
 endfunction
 function InitTrig_System_Personal_Items_Buy_Item
     integer index = 0
@@ -14395,7 +13888,6 @@ function Trig_System_Personal_Items_Pick_Up_Item_Actions
             SimError(GetOwningPlayer(GetManipulatingUnit()), "Вы не можете подбирать чужие предметы")
         endif
     endif
-    it = null
 endfunction
 function InitTrig_System_Personal_Items_Pick_Up_Item
     integer index = 0
@@ -14467,8 +13959,6 @@ function Trig_ShopAnimation_Actions
         udg_ShopEffectSelectedForPlayer[GetPlayerId(p)] = AddSpecialEffectTarget(s, shop, "head")
     endif
     udg_ShopSelectedForPlayer[GetPlayerId(p)] = shop
-    shop = null
-    p = null
 endfunction
 function Trig_ShopAnimation_Conditions returns boolean
     return (IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE) and udg_ShopSelectedForPlayer[GetPlayerId(GetTriggerPlayer())] != GetTriggerUnit()) != null
@@ -14494,8 +13984,6 @@ function Trig_ShopStopAnimation_Actions
     if id == 'h003' or id == 'h00Y' then
         DestroyEffect(udg_ShopEffectSelectedForPlayer[GetPlayerId(p)])
     endif
-    shop = null
-    p = null
 endfunction
 function Trig_ShopStopAnimation_Conditions returns boolean
     return IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE) != null
@@ -14524,9 +14012,6 @@ function Trig_RedMarkToUnit_Periodic_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    u = null
-    mark = null
 endfunction
 function Trig_RedMarkToUnit_Actions
     unit u = GetEnteringUnit()
@@ -14545,7 +14030,6 @@ function Trig_RedMarkToUnit_Actions
         mark = null
         t = null
     endif
-    u = null
 endfunction
 function InitTrig_RedMarkToUnit
     region rectRegion = CreateRegion()
@@ -14593,9 +14077,6 @@ function Trig_SpecEffect_on_Casters_Animation_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster1 = null
-    caster2 = null
 endfunction
 function Trig_SpecEffect_on_Casters_Actions
     unit array u
@@ -14677,9 +14158,6 @@ function Trig_PortalSpecEffects_Peridoic_Actions
     SetUnitFacing(missile, angle + 90.)
     angle = angle + 7.2
     SaveReal(udg_hash, h, 3, angle)
-    dummi = null
-    missile = null
-    t = null
 endfunction
 function Trig_PortalSpecEffects_Actions
     unit dummi = CreateUnit(Player($F), 'h00U', GetRectCenterX(gg_rct_cast_magi) + 20., GetRectCenterY(gg_rct_cast_magi) + 30., .0)
@@ -14696,9 +14174,6 @@ function Trig_PortalSpecEffects_Actions
     SaveReal(udg_hash, h, 3, .0)
     SaveInteger(udg_hash, h, 4, 0)
     TimerStart(t, .04, true, function Trig_PortalSpecEffects_Peridoic_Actions)
-    dummi = null
-    missile = null
-    t = null
 endfunction
 function InitTrig_PortalSpecEffects
     gg_trg_PortalSpecEffects = CreateTrigger()
@@ -14738,8 +14213,6 @@ function Trig_Unstuck_15sec_Actions
     endif
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    hero = null
 endfunction
 function Trig_PlayerEnterGameCommand_Actions
     player p = GetTriggerPlayer()
@@ -14803,7 +14276,6 @@ function Trig_PlayerEnterGameCommand_Actions
             endif
         endif
     endif
-    p = null
 endfunction
 function InitTrig_PlayerEnterGameCommand
     integer index = 0
@@ -14841,8 +14313,6 @@ function Trig_Unstuck_Ability_15sec_Actions
     endif
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    hero = null
 endfunction
 function Trig_PlayerUseSpellGameCommand_Actions
     player p = GetOwningPlayer(GetSpellAbilityUnit())
@@ -14897,7 +14367,6 @@ function Trig_PlayerUseSpellGameCommand_Actions
             endif
         endif
     endif
-    p = null
 endfunction
 function Trig_PlayerUseSpellGameCommand_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MD' or GetSpellAbilityId() == 'A0MB' or GetSpellAbilityId() == 'A0ME' or GetSpellAbilityId() == 'A0MF' or GetSpellAbilityId() == 'A0MH'
@@ -14931,7 +14400,6 @@ function Trig_GuardsExorcistDead_Removes_Buffs_Actions
     Picked = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_GuardsExorcistDead_2and5sec_wait_Actions
     integer lopa = 0
@@ -15239,8 +14707,6 @@ function Trig_Respawn_trees_With_Wait_Actions
     DestructableRestoreLife(tree, GetDestructableMaxLife(tree), true)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    tree = null
 endfunction
 function Trig_Respawn_trees_Actions
     destructable tree = GetTriggerDestructable()
@@ -15248,8 +14714,6 @@ function Trig_Respawn_trees_Actions
     integer h = GetHandleId(t)
     SaveDestructableHandle(udg_hash, h, 1, tree)
     TimerStart(t, 120., false, function Trig_Respawn_trees_With_Wait_Actions)
-    tree = null
-    t = null
 endfunction
 function InitTrig_Respawn_trees
     gg_trg_Respawn_trees = CreateTrigger()
@@ -15422,8 +14886,6 @@ function Trig_Rune_PickedUp_End_Immunity_Actions
     SetArmorAbilityLevel(hero, -50)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    hero = null
 endfunction
 function Trig_Rune_PickedUp_End_Damage_Actions
     timer t = GetExpiredTimer()
@@ -15447,8 +14909,6 @@ function Trig_Rune_PickedUp_End_Damage_Actions
     ef = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    hero = null
 endfunction
 function Trig_Rune_PickedUp_End_Regeneration_Actions
     timer t = GetExpiredTimer()
@@ -15460,8 +14920,6 @@ function Trig_Rune_PickedUp_End_Regeneration_Actions
     SetUnitLifeAndManaRegeneration(hero, "mana", R2I(-mp / 20))
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    hero = null
 endfunction
 function Trig_Rune_PickedUp_Actions
     item rune = GetManipulatedItem()
@@ -15551,8 +15009,6 @@ function Trig_Rune_PickedUp_Actions
     endif
     udg_Is_Rune_On_Position[runepos] = false
     RemoveItem(rune)
-    hero = null
-    rune = null
 endfunction
 function Trig_Rune_PickedUp_Conditions returns boolean
     return GetItemTypeId(GetManipulatedItem()) == 'I013' or GetItemTypeId(GetManipulatedItem()) == 'I014' or GetItemTypeId(GetManipulatedItem()) == 'I016' or GetItemTypeId(GetManipulatedItem()) == 'I017'
@@ -15693,7 +15149,6 @@ function Trig_Reincarnation_Skeletons_2sec_Actions
     u = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_Reincarnation_Skeletons_3sec_Actions
     timer t = GetExpiredTimer()
@@ -15710,9 +15165,6 @@ function Trig_Reincarnation_Skeletons_3sec_Actions
     DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\AnimateDead\\AnimateDeadTarget.mdl", GetUnitX(u), GetUnitY(u)))
     DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\RaiseSkeletonWarrior\\RaiseSkeleton.mdl", GetUnitX(u), GetUnitY(u)))
     TimerStart(t, 2.33, false, function Trig_Reincarnation_Skeletons_2sec_Actions)
-    t = null
-    p = null
-    u = null
 endfunction
 function Trig_Reincarnation_Skeletons_Actions
     unit u = GetDyingUnit()
@@ -15730,9 +15182,6 @@ function Trig_Reincarnation_Skeletons_Actions
     SaveReal(udg_hash, h, 5, face)
     DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\AnimateDead\\AnimateDeadTarget.mdl", x, y))
     TimerStart(t, 3., false, function Trig_Reincarnation_Skeletons_3sec_Actions)
-    u = null
-    p = null
-    t = null
 endfunction
 function InitTrig_Reincarnation_Skeletons
     integer index = 0
@@ -15773,7 +15222,6 @@ function Trig_BossSkeletRaise2sec_Actions
     caster = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_BossSkeletRaiseMiniWait_Actions
     timer t = GetExpiredTimer()
@@ -15801,10 +15249,6 @@ function Trig_BossSkeletRaiseMiniWait_Actions
     endloop
     DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\AnimateDead\\AnimateDeadTarget.mdl", x, y))
     TimerStart(t, 2.33, false, function Trig_BossSkeletRaise2sec_Actions)
-    caster = null
-    p = null
-    target = null
-    t = null
 endfunction
 function Trig_BossSkeletRaise_Actions
     unit caster = GetSpellAbilityUnit()
@@ -15814,9 +15258,6 @@ function Trig_BossSkeletRaise_Actions
     SaveUnitHandle(udg_hash, h, 20, caster)
     SaveUnitHandle(udg_hash, h, 21, target)
     TimerStart(t, .3, false, function Trig_BossSkeletRaiseMiniWait_Actions)
-    caster = null
-    target = null
-    t = null
 endfunction
 function Trig_BossSkeletRaise_Conditions returns boolean
     return GetSpellAbilityId() == 'A07M'
@@ -15902,10 +15343,6 @@ function Trig_Fire_Arrow_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    orb = null
-    target = null
 endfunction
 function Trig_Fire_Arrow_Actions
     unit caster = GetSpellAbilityUnit()
@@ -15931,12 +15368,6 @@ function Trig_Fire_Arrow_Actions
     SaveEffectHandle(udg_hash, h, 4, ef)
     SaveUnitHandle(udg_hash, h, 5, target)
     TimerStart(t, .03, true, function Trig_Fire_Arrow_Move_Actions)
-    caster = null
-    t = null
-    orb = null
-    ef = null
-    p = null
-    target = null
 endfunction
 function Trig_Fire_Arrow_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NF'
@@ -16032,7 +15463,6 @@ function Trig_Use_UnholyFrenzy_and_Fire_Arrow_Actions
     g = null
     GroupClear(gall)
     DestroyGroup(gall)
-    gall = null
 endfunction
 function Trig_Use_UnholyFrenzy_and_Fire_Arrow_Conditions returns boolean
     return udg_Nomer_samoi_volni == 1
@@ -16060,9 +15490,6 @@ function Trig_Create_Tombstone_Wait_Actions
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    tomb = null
-    zombie = null
-    t = null
 endfunction
 function Trig_Create_Tombstone_Actions
     unit caster = GetSpellAbilityUnit()
@@ -16085,7 +15512,6 @@ function Trig_Create_Tombstone_Actions
     ef = null
     p = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_Create_Tombstone_Conditions returns boolean
     return GetSpellAbilityId() == 'A0O3'
@@ -16132,9 +15558,6 @@ function Trig_ZombieExploadDeathMove_Actions
             SetUnitPosition(meat, xm + 20. * Cos(angle * bj_DEGTORAD), ym + 20. * Sin(angle * bj_DEGTORAD))
         endif
     endif
-    meat = null
-    target = null
-    t = null
 endfunction
 function Trig_ZombieExploadDeath_Actions
     unit zomb = GetDyingUnit()
@@ -16186,13 +15609,6 @@ function Trig_ZombieExploadDeath_Actions
     g = null
     GroupClear(grup)
     DestroyGroup(grup)
-    grup = null
-    meat = null
-    ef = null
-    t = null
-    p = null
-    zomb = null
-    Picked = null
 endfunction
 function Trig_ZombieExploadDeath_Conditions returns boolean
     return GetUnitTypeId(GetDyingUnit()) == 'n00H' and GetRandomInt(1, $A) <= 5
@@ -16272,13 +15688,6 @@ function Trig_Damned_Soul_move_Actions
     Picked = null
     GroupClear(grup)
     DestroyGroup(grup)
-    grup = null
-    t = null
-    soul = null
-    g = null
-    dammi = null
-    caster = null
-    p = null
 endfunction
 function Trig_Damned_Soul_Actions
     unit caster = GetSpellAbilityUnit()
@@ -16320,11 +15729,6 @@ function Trig_Damned_Soul_Actions
     SaveUnitHandle(udg_hash, h, 6, caster)
     SaveEffectHandle(udg_hash, h, 7, ef)
     TimerStart(t, .03, true, function Trig_Damned_Soul_move_Actions)
-    caster = null
-    t = null
-    soul = null
-    g = null
-    ef = null
 endfunction
 function Trig_Damned_Soul_Conditions returns boolean
     return GetSpellAbilityId() == 'A0O9'
@@ -16622,7 +16026,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     g = null
     GroupClear(gall)
     DestroyGroup(gall)
-    gall = null
 endfunction
 function Trig_Use_PowerofHorror_and_Curse_and_Slam_Conditions returns boolean
     return udg_Nomer_samoi_volni == 2
@@ -16645,7 +16048,6 @@ function Trig_Throw_Meat_Move2_Actions
     u = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_Throw_Meat_Move_Actions
     timer t = GetExpiredTimer()
@@ -16689,9 +16091,6 @@ function Trig_Throw_Meat_Move_Actions
         DestroyTimer(t)
         caster = null
     endif
-    t = null
-    target = null
-    dagger = null
 endfunction
 function Trig_Throw_Meat_Actions
     unit caster = GetSpellAbilityUnit()
@@ -16727,11 +16126,6 @@ function Trig_Throw_Meat_Actions
     SaveUnitHandle(udg_hash, h, 7, dagger)
     SaveEffectHandle(udg_hash, h, 8, ef)
     TimerStart(t, .03, true, function Trig_Throw_Meat_Move_Actions)
-    caster = null
-    target = null
-    t = null
-    dagger = null
-    ef = null
 endfunction
 function Trig_Throw_Meat_Conditions returns boolean
     return GetSpellAbilityId() == 'A0PI'
@@ -16781,7 +16175,6 @@ function Trig_Earth_Clap_WAIT_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
 endfunction
 function Trig_Earth_Clap_Actions
     unit caster = GetSpellAbilityUnit()
@@ -16789,8 +16182,6 @@ function Trig_Earth_Clap_Actions
     integer h = GetHandleId(t)
     SaveUnitHandle(udg_hash, h, 1, caster)
     TimerStart(t, .5, false, function Trig_Earth_Clap_WAIT_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Earth_Clap_Conditions returns boolean
     return GetSpellAbilityId() == 'A08F'
@@ -16833,8 +16224,6 @@ function Trig_Ghoul_Jump_Move_Actions
         RemoveRect(r)
         r = null
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Ghoul_Jump_Actions
     unit caster = GetSpellAbilityUnit()
@@ -16872,8 +16261,6 @@ function Trig_Ghoul_Jump_Actions
     caster = null
     target = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Ghoul_Jump_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NH'
@@ -16995,12 +16382,6 @@ function Trig_BurrowStrike_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    gdamage = null
-    p = null
-    Picked = null
-    dammi = null
 endfunction
 function Trig_BurrowStrike_Actions
     unit caster = GetSpellAbilityUnit()
@@ -17058,8 +16439,6 @@ function Trig_BurrowStrike_Actions
     target = null
     gdamage = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_BurrowStrike_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NO'
@@ -17280,7 +16659,6 @@ function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Gho
     g = null
     GroupClear(gall)
     DestroyGroup(gall)
-    gall = null
 endfunction
 function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Ghoul_Jump_Conditions returns boolean
     return udg_Nomer_samoi_volni == 3
@@ -17315,8 +16693,6 @@ function Trig_BeetleCorpseBurrowAttackBase_Actions
     IssuePointOrderById(beetle, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    beetle = null
 endfunction
 function Trig_BeetleCorpseBurrowPeriodic_Actions
     timer t = GetExpiredTimer()
@@ -17326,8 +16702,6 @@ function Trig_BeetleCorpseBurrowPeriodic_Actions
     IssueImmediateOrderById(beetle, $D0236)
     DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl", GetUnitX(beetle), GetUnitY(beetle)))
     TimerStart(t, 1.75, false, function Trig_BeetleCorpseBurrowAttackBase_Actions)
-    t = null
-    beetle = null
 endfunction
 function Trig_BeetleCorpseBurrow_Actions
     unit beetle = GetSpellAbilityUnit()
@@ -17336,8 +16710,6 @@ function Trig_BeetleCorpseBurrow_Actions
     SaveUnitHandle(udg_hash, h, 1, beetle)
     DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl", GetUnitX(beetle), GetUnitY(beetle)))
     TimerStart(t, GetRandomReal(3.5, 7.5), false, function Trig_BeetleCorpseBurrowPeriodic_Actions)
-    beetle = null
-    t = null
 endfunction
 function Trig_BeetleCorpseBurrow_Conditions returns boolean
     return (GetSpellAbilityId() == 'A07Z' and GetUnitTypeId(GetSpellAbilityUnit()) == 'u004') or (GetSpellAbilityId() == 'A081' and GetUnitTypeId(GetSpellAbilityUnit()) == 'u00D')
@@ -17377,8 +16749,6 @@ function Trig_Cocoon_periodic_Creation_Actions
         cocoon = null
         t = null
     endif
-    t = null
-    cocoon = null
 endfunction
 function Trig_Cocoon_Creation_Actions
     unit spider = GetDyingUnit()
@@ -17392,9 +16762,6 @@ function Trig_Cocoon_Creation_Actions
     SaveUnitHandle(udg_hash, h, 1, cocoon)
     SaveInteger(udg_hash, h, 2, check)
     TimerStart(t, .5, true, function Trig_Cocoon_periodic_Creation_Actions)
-    spider = null
-    cocoon = null
-    t = null
 endfunction
 function Trig_Cocoon_Creation_Conditions returns boolean
     return GetUnitTypeId(GetDyingUnit()) == 'n00R' and GetRandomInt(1, 3) == 1
@@ -17455,7 +16822,6 @@ function Trig_Holes_Of_Grave_Diggers_AttackBase_Actions
     spider = null
     FlushChildHashtable(udg_hash, hsp)
     DestroyTimer(tsp)
-    tsp = null
 endfunction
 function Trig_Holes_Of_Grave_Diggers_periodic_Actions
     timer t = GetExpiredTimer()
@@ -17495,9 +16861,6 @@ function Trig_Holes_Of_Grave_Diggers_periodic_Actions
         DestroyTimer(t)
         t = null
     endif
-    t = null
-    hole = null
-    p = null
 endfunction
 function Trig_Holes_Of_Grave_Diggers_Cast_Actions
     unit caster = GetSpellAbilityUnit()
@@ -17524,11 +16887,6 @@ function Trig_Holes_Of_Grave_Diggers_Cast_Actions
     TimerStart(t, 1.5, true, function Trig_Holes_Of_Grave_Diggers_periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    hole = null
-    dammi = null
-    t = null
-    ef = null
 endfunction
 function Trig_Holes_Of_Grave_Diggers_Cast_Conditions returns boolean
     return GetSpellAbilityId() == 'A0E2'
@@ -17570,7 +16928,6 @@ function Trig_Nerub_Spider_Actions
     p = null
     target = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_Nerub_Spider_Conditions returns boolean
     return GetSpellAbilityId() == 'A08U'
@@ -17786,7 +17143,6 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
     g = null
     GroupClear(gall)
     DestroyGroup(gall)
-    gall = null
 endfunction
 function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDagger_Conditions returns boolean
     return udg_Nomer_samoi_volni == 4
@@ -17805,8 +17161,6 @@ function Trig_Damned_Ents_Reincarnation_End_Actions
     PauseUnit(damnedent, false)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    damnedent = null
 endfunction
 function Trig_Damned_Ents_Reincarnation_Recovery_Actions
     timer t = GetExpiredTimer()
@@ -17841,8 +17195,6 @@ function Trig_Damned_Ents_Reincarnation_Recovery_Actions
     damnedent = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Damned_Ents_Reincarnation_Actions
     unit ent = GetDyingUnit()
@@ -17860,8 +17212,6 @@ function Trig_Damned_Ents_Reincarnation_Actions
     SaveReal(udg_hash, h, 3, y)
     SetUnitVertexColor(damnedent, $FF, $FF, $FF, 0)
     TimerStart(t, 1.75, false, function Trig_Damned_Ents_Reincarnation_Recovery_Actions)
-    ent = null
-    t = null
 endfunction
 function Trig_Damned_Ents_Reincarnation_Conditions returns boolean
     return GetUnitAbilityLevel(GetDyingUnit(), 'A0E1') > 0 and GetRandomInt(1, 4) == 1
@@ -17888,8 +17238,6 @@ function Trig_Rage_of_Decay_ent_attack_base_Actions
     endif
     FlushChildHashtable(udg_hash, hsp)
     DestroyTimer(tsp)
-    tsp = null
-    ent = null
 endfunction
 function Trig_Rage_of_Decay_periodic_Actions
     timer t = GetExpiredTimer()
@@ -17970,11 +17318,6 @@ function Trig_Rage_of_Decay_periodic_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    ent = null
-    tsp = null
-    Picked = null
-    dammi = null
 endfunction
 function Trig_Rage_of_Decay_Actions
     unit caster = GetSpellAbilityUnit()
@@ -17989,8 +17332,6 @@ function Trig_Rage_of_Decay_Actions
     SaveReal(udg_hash, h, 2, x)
     SaveReal(udg_hash, h, 3, y)
     TimerStart(t, .3, true, function Trig_Rage_of_Decay_periodic_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Rage_of_Decay_Conditions returns boolean
     return GetSpellAbilityId() == 'A091'
@@ -18086,7 +17427,6 @@ function Trig_Troll_Dead_Remove_Bugs_Actions
     ef = null
     ef = LoadEffectHandle(udg_hash, h, 57)
     DestroyEffect(ef)
-    ef = null
 endfunction
 function Trig_Troll_Dead_Remove_Bugs_Conditions returns boolean
     return GetUnitAbilityLevel(GetDyingUnit(), 'A09E') > 0
@@ -18149,8 +17489,6 @@ function Trig_Boss_Troll_Entangle_Throw_periodic_Actions
         entangle = null
         DestroyTimer(t)
     endif
-    t = null
-    entangle = null
 endfunction
 function Trig_Boss_Troll_Entangle_Throw_Actions
     unit caster = GetSpellAbilityUnit()
@@ -18177,10 +17515,6 @@ function Trig_Boss_Troll_Entangle_Throw_Actions
     TimerStart(t, .04, true, function Trig_Boss_Troll_Entangle_Throw_periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    entangle = null
-    ef = null
 endfunction
 function Trig_Boss_Troll_Entangle_Throw_Conditions returns boolean
     return GetSpellAbilityId() == 'A0E8'
@@ -18281,8 +17615,6 @@ function Trig_Aspect_of_Magic_Protection_Move_Actions
     DestroyEffect(LoadEffectHandle(udg_hash, h, 2))
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    target = null
 endfunction
 function Trig_Aspect_of_Magic_Protection_Actions
     unit target = GetSpellTargetUnit()
@@ -18299,8 +17631,6 @@ function Trig_Aspect_of_Magic_Protection_Actions
     SaveUnitHandle(udg_hash, h, 1, target)
     SaveEffectHandle(udg_hash, h, 2, AddSpecialEffectTarget("Effects\\MagicShieldBlue.mdx", target, "origin"))
     TimerStart(t, 6., false, function Trig_Aspect_of_Magic_Protection_Move_Actions)
-    t = null
-    target = null
 endfunction
 function Trig_Aspect_of_Magic_Protection_Conditions returns boolean
     return GetSpellAbilityId() == 'A09J'
@@ -18362,8 +17692,6 @@ function Trig_Metka_Dreneev_Actions
     target = null
     p = null
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_Metka_Dreneev_Conditions returns boolean
     return GetSpellAbilityId() == 'A0FA'
@@ -18413,9 +17741,6 @@ function Trig_Fast_Attack_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    target = null
-    caster = null
 endfunction
 function Trig_Fast_Attack_Actions
     unit caster = GetSpellAbilityUnit()
@@ -18440,9 +17765,6 @@ function Trig_Fast_Attack_Actions
     SaveUnitHandle(udg_hash, h, 4, target)
     SaveInteger(udg_hash, h, 2, 0)
     TimerStart(t, .03, true, function Trig_Fast_Attack_Move_Actions)
-    caster = null
-    target = null
-    t = null
 endfunction
 function Trig_Fast_Attack_Conditions returns boolean
     return GetSpellAbilityId() == 'A0FC'
@@ -18470,8 +17792,6 @@ function Trig_Bash_Attack_Actions
         UnitDamageTarget(caster, target, 125., false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
     endif
     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\StormBolt\\StormBoltMissile.mdl", target, "chest"))
-    caster = null
-    target = null
 endfunction
 function Trig_Bash_Attack_Conditions returns boolean
     return GetSpellAbilityId() == 'A0FD'
@@ -18657,7 +17977,6 @@ function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Actions
     g = null
     GroupClear(gall)
     DestroyGroup(gall)
-    gall = null
 endfunction
 function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Conditions returns boolean
     return udg_Nomer_samoi_volni == 7
@@ -18682,7 +18001,6 @@ function Trig_Blink_Strike_Remove_Buff_Actions
     SetAttackSpeedAbilityLevel(caster, -$C8)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_Blink_Strike_Actions
     unit caster = GetSpellAbilityUnit()
@@ -18707,9 +18025,6 @@ function Trig_Blink_Strike_Actions
     ef = null
     SaveUnitHandle(udg_hash, h, 1, caster)
     TimerStart(t, 2., false, function Trig_Blink_Strike_Remove_Buff_Actions)
-    caster = null
-    caster = null
-    t = null
 endfunction
 function Trig_Blink_Strike_Conditions returns boolean
     return GetSpellAbilityId() == 'A09P'
@@ -18735,8 +18050,6 @@ function Trig_Victim_Search_Stand2_Actions
     endif
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    caster = null
 endfunction
 function Trig_Victim_Search_Stand_Actions
     timer t = GetExpiredTimer()
@@ -18763,9 +18076,6 @@ function Trig_Victim_Search_Stand_Actions
         IssuePointOrderById(caster, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
     endif
     TimerStart(t, wait, false, function Trig_Victim_Search_Stand2_Actions)
-    t = null
-    caster = null
-    dammi = null
 endfunction
 function Trig_Victim_Search_Actions
     unit caster = GetSpellAbilityUnit()
@@ -18781,8 +18091,6 @@ function Trig_Victim_Search_Actions
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveInteger(udg_hash, h, 2, addas)
     TimerStart(t, wait, false, function Trig_Victim_Search_Stand_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Victim_Search_Conditions returns boolean
     return GetSpellAbilityId() == 'A0HC'
@@ -18912,7 +18220,6 @@ function Trig_Black_Hole_Periodic_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
 endfunction
 function Trig_Black_Hole_Actions
     unit caster = GetSpellAbilityUnit()
@@ -18960,11 +18267,6 @@ function Trig_Black_Hole_Actions
     TimerStart(t, .03, true, function Trig_Black_Hole_Periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    dammi = null
-    ef = null
-    gdamage = null
 endfunction
 function Trig_Black_Hole_Conditions returns boolean
     return GetSpellAbilityId() == 'A0HA'
@@ -19102,8 +18404,6 @@ function Trig_Weakness_10second_last_Actions
     endif
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    target = null
 endfunction
 function Trig_Weakness_Actions
     unit target = GetSpellTargetUnit()
@@ -19138,8 +18438,6 @@ function Trig_Weakness_Actions
     SaveUnitHandle(udg_hash, h, 1, target)
     SaveStr(udg_hash, h, 2, s)
     TimerStart(t, 12., false, function Trig_Weakness_10second_last_Actions)
-    target = null
-    t = null
 endfunction
 function Trig_Weakness_Conditions returns boolean
     return GetSpellAbilityId() == 'A0ES'
@@ -19228,7 +18526,6 @@ function Trig_Astral_Dispersal_Periodic_Actions
     Picked = null
     dammi = null
     RemoveRect(r)
-    r = null
 endfunction
 function Trig_Astral_Dispersal_Actions
     unit caster = GetSpellAbilityUnit()
@@ -19271,9 +18568,6 @@ function Trig_Astral_Dispersal_Actions
     caster = null
     target = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    ef = null
 endfunction
 function Trig_Astral_Dispersal_Conditions returns boolean
     return GetSpellAbilityId() == 'A0GF'
@@ -19375,7 +18669,6 @@ function Trig_Infernal_Ram_Periodic_Actions
     Picked = null
     dammi = null
     RemoveRect(r)
-    r = null
 endfunction
 function Trig_Infernal_Ram_Actions
     unit caster = GetSpellAbilityUnit()
@@ -19422,10 +18715,6 @@ function Trig_Infernal_Ram_Actions
     caster = null
     target = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    ef = null
-    gdamage = null
 endfunction
 function Trig_Infernal_Ram_Conditions returns boolean
     return GetSpellAbilityId() == 'A0GI'
@@ -19476,8 +18765,6 @@ function Trig_Fiery_Blow_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
 endfunction
 function Trig_Fiery_Blow_Conditions returns boolean
     return GetSpellAbilityId() == 'A0GK'
@@ -19500,8 +18787,6 @@ function Trig_Bloody_Jump_Delete_Dammi_Actions
     RemoveUnit(dammivoid)
     FlushChildHashtable(udg_hash, hvoid)
     DestroyTimer(tvoid)
-    tvoid = null
-    dammivoid = null
 endfunction
 function Trig_Bloody_Jump_Periodic_Dest_Actions
     KillDestructable(GetEnumDestructable())
@@ -19603,7 +18888,6 @@ function Trig_Bloody_Jump_Periodic_Actions
     Picked = null
     dammi = null
     RemoveRect(r)
-    r = null
 endfunction
 function Trig_Bloody_Jump_Actions
     unit caster = GetSpellAbilityUnit()
@@ -19644,9 +18928,6 @@ function Trig_Bloody_Jump_Actions
     caster = null
     target = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    gdamage = null
 endfunction
 function Trig_Bloody_Jump_Conditions returns boolean
     return GetSpellAbilityId() == 'A0GM'
@@ -19677,7 +18958,6 @@ function Trig_Blood_Absorption_Destroy_Effects_Actions
     ef = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
 endfunction
 function Trig_Blood_Absorption_Actions
     unit caster = GetSpellAbilityUnit()
@@ -19722,8 +19002,6 @@ function Trig_Blood_Absorption_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
 endfunction
 function Trig_Blood_Absorption_Conditions returns boolean
     return GetSpellAbilityId() == 'A0GQ'
@@ -19828,8 +19106,6 @@ function timeout11
     UnitRemoveAbility(u, 'A0GY')
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    u = null
 endfunction
 function Trig_Hatred_of_fire_Actions
     unit u = GetSpellAbilityUnit()
@@ -19837,8 +19113,6 @@ function Trig_Hatred_of_fire_Actions
     integer h = GetHandleId(t)
     TimerStart(t, 12., false, function timeout11)
     SaveUnitHandle(udg_hash, h, 40, u)
-    t = null
-    u = null
 endfunction
 function InitTrig_Hatred_of_fire
     gg_trg_Hatred_of_fire = CreateTrigger()
@@ -19873,10 +19147,6 @@ function timeout15
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    txt = null
-    t = null
-    u = null
-    z = null
 endfunction
 function fires
     unit u = GetSpellAbilityUnit()
@@ -19890,9 +19160,6 @@ function fires
     SaveUnitHandle(udg_hash, h, 41, u)
     SaveUnitHandle(udg_hash, h, 43, z)
     UnitAddAbility(u, 'A09Y')
-    t = null
-    u = null
-    z = null
 endfunction
 function InitTrig_set_fire
     gg_trg_set_fire = CreateTrigger()
@@ -19910,8 +19177,6 @@ function timeout16
     SetUnitAbilityLevel(u, 'A0GZ', 1)
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    u = null
-    t = null
 endfunction
 function fires2
     unit u = GetSpellAbilityUnit()
@@ -19920,8 +19185,6 @@ function fires2
     UnitRemoveAbility(u, 'A09Y')
     SaveUnitHandle(udg_hash, h, 43, u)
     TimerStart(t, .5, false, function timeout16)
-    u = null
-    t = null
 endfunction
 function InitTrig_set_fire_2
     gg_trg_set_fire_2 = CreateTrigger()
@@ -19965,12 +19228,6 @@ function timeout17
     DestroyGroup(g)
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    g = null
-    dammi = null
-    dammi2 = null
-    Picked = null
-    u = null
-    t = null
 endfunction
 function Trig_the_creation_of_the_image_Actions
     unit u = GetSpellAbilityUnit()
@@ -19994,8 +19251,6 @@ function Trig_the_creation_of_the_image_Actions
     dammi = null
     u = null
     RemoveLocation(locs)
-    locs = null
-    t = null
 endfunction
 function InitTrig_the_creation_of_the_image
     gg_trg_the_creation_of_the_image = CreateTrigger()
@@ -20037,11 +19292,6 @@ function timeout18
         wait = wait - 1
         SaveInteger(udg_hash, h, 50, wait)
     endif
-    t = null
-    g = null
-    Picked = null
-    u = null
-    j = null
 endfunction
 function Trig_fiery_explosions_Actions
     unit u = GetSpellAbilityUnit()
@@ -20053,9 +19303,6 @@ function Trig_fiery_explosions_Actions
     SaveUnitHandle(udg_hash, h, 48, u)
     SaveUnitHandle(udg_hash, h, 49, j)
     SaveInteger(udg_hash, h, 50, wait)
-    u = null
-    j = null
-    t = null
 endfunction
 function InitTrig_fiery_explosions
     gg_trg_fiery_explosions = CreateTrigger()
@@ -20089,9 +19336,6 @@ function Trig_Breathoffire_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    dammi = null
 endfunction
 function Trig_Breathoffire_Actions
     unit caster = GetSpellAbilityUnit()
@@ -20126,10 +19370,6 @@ function Trig_Breathoffire_Actions
     TimerStart(t, .04, true, function Trig_Breathoffire_Periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    target = null
-    t = null
-    dammi = null
 endfunction
 function Trig_Breathoffire_Conditions returns boolean
     return GetSpellAbilityId() == 'A0HL'
@@ -20192,11 +19432,6 @@ function Trig_Fire_Explosions_Periodic_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
-    t = null
-    caster = null
-    dammi = null
 endfunction
 function Trig_Fire_Explosions_Actions
     unit caster = GetSpellAbilityUnit()
@@ -20213,8 +19448,6 @@ function Trig_Fire_Explosions_Actions
     TimerStart(t, .2, true, function Trig_Fire_Explosions_Periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Fire_Explosions_Conditions returns boolean
     return GetSpellAbilityId() == 'A0HQ'
@@ -20246,8 +19479,6 @@ function Trig_BossStomp_Remove_DisArmor_Actions
     t = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
-    gdamage = null
-    Picked = null
 endfunction
 function Trig_BossStomp_Actions
     unit caster = GetSpellAbilityUnit()
@@ -20291,9 +19522,6 @@ function Trig_BossStomp_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gdamage = null
-    Picked = null
 endfunction
 function Trig_BossStomp_Conditions returns boolean
     return GetSpellAbilityId() == 'A0HS'
@@ -20363,9 +19591,6 @@ function Trig_Mark_of_Fire_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    dammi = null
 endfunction
 function Trig_Mark_of_Fire_Actions
     unit caster = GetSpellAbilityUnit()
@@ -20392,10 +19617,6 @@ function Trig_Mark_of_Fire_Actions
     TimerStart(t, .03, true, function Trig_Mark_of_Fire_Periodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    dammi = null
-    ef = null
-    t = null
 endfunction
 function Trig_Mark_of_Fire_Conditions returns boolean
     return GetSpellAbilityId() == 'A0HT'
@@ -20532,8 +19753,6 @@ function Trig_Power_of_Skeletons_Remove_Bonuses_Actions
     SetUnitLifeAndManaRegeneration(target, "life", -regenbonus)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    target = null
 endfunction
 function Trig_Power_of_Skeletons_Actions
     unit caster = GetSpellAbilityUnit()
@@ -20557,9 +19776,6 @@ function Trig_Power_of_Skeletons_Actions
     SaveInteger(udg_hash, h, 3, regenbonus)
     SaveUnitHandle(udg_hash, h, 4, target)
     TimerStart(t, time, false, function Trig_Power_of_Skeletons_Remove_Bonuses_Actions)
-    caster = null
-    target = null
-    t = null
 endfunction
 function Trig_Power_of_Skeletons_Conditions returns boolean
     return GetSpellAbilityId() == 'A0B6'
@@ -20700,9 +19916,6 @@ function Trig_Opening_Streams_unit_Actions
         FlushChildHashtable(udg_hash, ht)
         DestroyTimer(tu)
     endif
-    tu = null
-    pilot = null
-    caster = null
 endfunction
 function Trig_Opening_Streams_periodic_Actions
     timer tper = GetExpiredTimer()
@@ -20802,10 +20015,6 @@ function Trig_Opening_Streams_periodic_Actions
     wait = wait + 1
     SaveInteger(udg_hash, hper, 4, wait)
     DestroyGroup(g)
-    g = null
-    Picked = null
-    tper = null
-    caster = null
 endfunction
 function Trig_Opening_Streams_Actions
     unit caster = GetSpellAbilityUnit()
@@ -20848,8 +20057,6 @@ function Trig_Opening_Streams_Actions
     caster = null
     p = null
     RemoveLocation(loc)
-    loc = null
-    tper = null
 endfunction
 function Trig_Opening_Streams_Conditions returns boolean
     return GetSpellAbilityId() == 'A072'
@@ -20942,9 +20149,6 @@ function Trig_water_explosion_periodic_Actions
     caster = null
     GroupClear(gmain)
     DestroyGroup(gmain)
-    gmain = null
-    p = null
-    Picked = null
 endfunction
 function Trig_water_explosion_Actions
     timer t = CreateTimer()
@@ -20985,7 +20189,6 @@ function Trig_water_explosion_Actions
     t = null
     caster = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_water_explosion_Conditions returns boolean
     return GetSpellAbilityId() == 'A071'
@@ -21085,10 +20288,6 @@ function Trig_Tsunami_periodic_Actions
         DestroyTimer(t)
     endif
     DestroyGroup(grup)
-    grup = null
-    t = null
-    caster = null
-    g = null
 endfunction
 function Trig_Tsunami_Actions
     unit caster = GetSpellAbilityUnit()
@@ -21151,9 +20350,6 @@ function Trig_Tsunami_Actions
     caster = null
     p = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    g = null
 endfunction
 function Trig_Tsunami_Conditions returns boolean
     return GetSpellAbilityId() == 'A078' or GetSpellAbilityId() == 'A0Q9'
@@ -21217,7 +20413,6 @@ function Trig_Protective_Stand_Switch_Actions
             SaveBoolean(udg_hash, GetHandleId(caster), 3, false)
         endif
     endif
-    caster = null
 endfunction
 function Trig_Protective_Stand_Switch_Conditions returns boolean
     return GetUnitAbilityLevel(GetTriggerUnit(), 'A0ET') > 0
@@ -21252,7 +20447,6 @@ function Trig_Learn_Fighting_Skills_Actions
             SetAttackSpeedAbilityLevel(u, 5)
         endif
     endif
-    u = null
 endfunction
 function Trig_Learn_Fighting_Skills_Conditions returns boolean
     return GetLearnedSkill() == 'A0EU' and GetUnitTypeId(GetLearningUnit()) != 'h00U'
@@ -21352,7 +20546,6 @@ function Trig_Ram_Board_Move_Actions
     Picked = null
     dammi = null
     RemoveRect(r)
-    r = null
 endfunction
 function Trig_Ram_Board_Actions
     unit caster = GetSpellAbilityUnit()
@@ -21422,8 +20615,6 @@ function Trig_Ram_Board_Actions
     target = null
     gdamage = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Ram_Board_Conditions returns boolean
     return GetSpellAbilityId() == 'A0EZ'
@@ -21454,8 +20645,6 @@ function Trig_Warcry_Buff_Removes_Actions
     SaveInteger(udg_hash, h, 1, 0)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    target = null
 endfunction
 function Trig_Warcry_Actions
     unit caster = GetSpellAbilityUnit()
@@ -21510,10 +20699,6 @@ function Trig_Warcry_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
-    dammi = null
-    t = null
 endfunction
 function Trig_Warcry_Conditions returns boolean
     return GetSpellAbilityId() == 'A0EY'
@@ -21649,9 +20834,6 @@ function Trig_Axe_Throw_move_Actions
     g = null
     dammi = null
     RemoveRect(r)
-    r = null
-    caster = null
-    p = null
 endfunction
 function Trig_Axe_Throw_Actions
     unit caster = GetSpellAbilityUnit()
@@ -21695,10 +20877,6 @@ function Trig_Axe_Throw_Actions
     SaveInteger(udg_hash, h, 5, wait)
     SaveUnitHandle(udg_hash, h, 6, caster)
     TimerStart(t, .03, true, function Trig_Axe_Throw_move_Actions)
-    caster = null
-    t = null
-    axe = null
-    g = null
 endfunction
 function Trig_Axe_Throw_Conditions returns boolean
     return GetSpellAbilityId() == 'A0B1'
@@ -21778,7 +20956,6 @@ function Trig_Violent_Roar_periodic
     t = null
     caster = null
     DestroyGroup(g)
-    g = null
 endfunction
 function Trig_Violent_Roar_Actions
     unit caster = GetSpellAbilityUnit()
@@ -21859,9 +21036,6 @@ function Trig_Learn_Spell_Rage_Actions_Timer
         SetTextTagText(txt, "|cFFF0692D" + I2S(udg_DrenorBugaiRage) + "|r|cFF969696/|r|cFFF0692D" + I2S('}' * GetUnitAbilityLevel(hero, 'A0B2') + 75 * GetUnitAbilityLevel(hero, 'A0AZ')) + "|r", .027)
         SetTextTagPos(txt, GetUnitX(hero) - 40., GetUnitY(hero) + 100., .0)
     endif
-    t = null
-    hero = null
-    txt = null
 endfunction
 function Trig_Learn_Spell_Rage_Actions
     integer lvl = GetUnitAbilityLevel(GetLearningUnit(), 'A0B2')
@@ -22120,11 +21294,6 @@ function Trig_Reflection_perodic_Actions
     g = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
-    gdamage = null
-    Picked = null
-    dammi = null
-    dammi2 = null
-    target = null
 endfunction
 function Trig_Reflection_Actions
     unit caster = GetSpellAbilityUnit()
@@ -22146,9 +21315,6 @@ function Trig_Reflection_Actions
     TimerStart(t, .3, true, function Trig_Reflection_perodic_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    r = null
-    t = null
 endfunction
 function Trig_Reflection_Conditions returns boolean
     return GetSpellAbilityId() == 'A0F6'
@@ -22191,10 +21357,6 @@ function Trig_Illusory_Attack_Actions
     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\FreezingBreath\\FreezingBreathMissile.mdl", target, "overhead"))
     UnitDamageTarget(caster, target, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS)
     IssueTargetOrderById(caster, $D000F, target)
-    caster = null
-    target = null
-    dammi = null
-    dammi2 = null
 endfunction
 function Trig_Illusory_Attack_Conditions returns boolean
     return GetSpellAbilityId() == 'A0F5'
@@ -22238,9 +21400,6 @@ function Trig_Summon_Illusions_with_Reflection_Actions
             SaveInteger(udg_hash, GetHandleId(illusion), 1, $A)
         endif
     endif
-    dammi = null
-    illusion = null
-    target = null
 endfunction
 function Trig_Summon_Illusions_with_Reflection_Conditions returns boolean
     return GetUnitTypeId(GetSummonedUnit()) == 'E004' and GetUnitAbilityLevel(GetSummoningUnit(), 'A0AY') > 0
@@ -22322,9 +21481,6 @@ function Trig_Dissection_Periodic_Damage_Target_Actions
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    Picked = null
-    caster = null
 endfunction
 function Trig_Dissection_Periodic_Move_Actions
     timer t = GetExpiredTimer()
@@ -22457,11 +21613,6 @@ function Trig_Dissection_Periodic_Move_Actions
     gdamage = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
-    dammi = null
-    tPicked = null
-    p = null
 endfunction
 function Trig_Dissection_Actions
     unit caster = GetSpellAbilityUnit()
@@ -22525,7 +21676,6 @@ function Trig_Dissection_Actions
     t = null
     target = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_Dissection_Conditions returns boolean
     return GetSpellAbilityId() == 'A0FG'
@@ -22579,9 +21729,6 @@ function Trig_Whirlwind_Periodic_Damage_Actions
     caster = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
 endfunction
 function Trig_Whirlwind_Actions
     unit caster = GetSpellAbilityUnit()
@@ -22596,9 +21743,6 @@ function Trig_Whirlwind_Actions
     SaveInteger(udg_hash, h, 3, wait)
     SaveEffectHandle(udg_hash, h, 4, ef)
     TimerStart(t, .05, true, function Trig_Whirlwind_Periodic_Damage_Actions)
-    caster = null
-    t = null
-    ef = null
 endfunction
 function Trig_Whirlwind_Conditions returns boolean
     return GetSpellAbilityId() == 'A0FH'
@@ -22735,10 +21879,6 @@ function Trig_Imboweling_Periodic_Damage_Actions
     gdamage = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
-    dammi = null
-    p = null
 endfunction
 function Trig_Imboweling_Actions
     unit caster = GetSpellAbilityUnit()
@@ -22788,7 +21928,6 @@ function Trig_Imboweling_Actions
     gdamage = null
     t = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_Imboweling_Conditions returns boolean
     return GetSpellAbilityId() == 'A0G2'
@@ -22843,7 +21982,6 @@ function Trig_Thundercloud_lightning_Actions
     endloop
     FlushChildHashtable(udg_hash, hl)
     DestroyTimer(tl)
-    tl = null
 endfunction
 function Trig_Thundercloud_move_Actions
     timer t = GetExpiredTimer()
@@ -22963,7 +22101,6 @@ function Trig_Thundercloud_move_Actions
     caster = null
     p = null
     RemoveLocation(loccloudz)
-    loccloudz = null
 endfunction
 function Trig_Thundercloud_Actions
     unit caster = GetSpellAbilityUnit()
@@ -23017,11 +22154,6 @@ function Trig_Thundercloud_Actions
     caster = null
     caster2 = null
     RemoveLocation(loc)
-    loc = null
-    cloud = null
-    efcloud = null
-    t = null
-    p = null
 endfunction
 function Trig_Thundercloud_Conditions returns boolean
     return GetSpellAbilityId() == 'A07N'
@@ -23128,7 +22260,6 @@ function Trig_Power_of_Lightnings_periodic_Actions
     t = null
     ward = null
     RemoveLocation(locwardz)
-    locwardz = null
 endfunction
 function Trig_Power_of_Lightnings_Actions
     unit caster = GetSpellAbilityUnit()
@@ -23210,10 +22341,6 @@ function Trig_Power_of_Lightnings_Actions
     g = null
     GroupClear(grup)
     DestroyGroup(grup)
-    grup = null
-    Picked = null
-    wef = null
-    t = null
 endfunction
 function Trig_Power_of_Lightnings_Conditions returns boolean
     return GetSpellAbilityId() == 'A07O'
@@ -23274,7 +22401,6 @@ function Trig_Electric_Field_periodic_lightning_move_Actions
     tl = null
     caster = null
     RemoveLocation(loccasterz)
-    loccasterz = null
 endfunction
 function Trig_Electric_Field_periodic_Actions
     timer t = GetExpiredTimer()
@@ -23350,8 +22476,6 @@ function Trig_Electric_Field_periodic_Actions
         Picked = null
         target = null
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Learn_Skill_Electric_Field_Actions
     unit caster = GetLearningUnit()
@@ -23366,8 +22490,6 @@ function Trig_Learn_Skill_Electric_Field_Actions
     t = LoadTimerHandle(udg_hash, GetHandleId(caster), $B)
     SaveUnitHandle(udg_hash, h, 1, caster)
     TimerStart(t, 4. - .25 * lvl, true, function Trig_Electric_Field_periodic_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Learn_Skill_Electric_Field_Conditions returns boolean
     return GetLearnedSkill() == 'A07Q' and GetUnitTypeId(GetLearningUnit()) != 'h00U'
@@ -23397,7 +22519,6 @@ function Trig_Thundercloud_lightning2_Actions
     endloop
     FlushChildHashtable(udg_hash, hl)
     DestroyTimer(tl)
-    tl = null
 endfunction
 function Trig_Thundercloud2_move_Actions
     timer t = GetExpiredTimer()
@@ -23517,7 +22638,6 @@ function Trig_Thundercloud2_move_Actions
     caster = null
     p = null
     RemoveLocation(loccloudz)
-    loccloudz = null
 endfunction
 function Trig_Storm_periodic_Actions
     timer t = GetExpiredTimer()
@@ -23596,8 +22716,6 @@ function Trig_Storm_periodic_Actions
         DestroyTimer(t)
         RemoveUnit(LoadUnitHandle(udg_hash, GetHandleId(caster), 'u'))
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Storm_Actions
     unit caster = GetSpellAbilityUnit()
@@ -23619,8 +22737,6 @@ function Trig_Storm_Actions
         AddProgressBar(caster, 240. + 3. * lvlultup, .9 + .1 * lvl, .5 * 4 * lvlultup, false, true, 'u', $96, $96, $AF)
     endif
     TimerStart(t, .5, true, function Trig_Storm_periodic_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Storm_Conditions returns boolean
     return GetSpellAbilityId() == 'A07P' or GetSpellAbilityId() == 'A0Q6'
@@ -23697,8 +22813,6 @@ function Trig_MultiShotSwitch_Actions
     if GetIssuedOrderId() == orderId then
         UnitRemoveAbility(caster, id)
     endif
-    caster = null
-    death = null
 endfunction
 function Trig_MultiShotSwitch_Conditions returns boolean
     return GetUnitAbilityLevel(GetTriggerUnit(), 'A0EE') > 0 or GetUnitAbilityLevel(GetDyingUnit(), 'A0EE') > 0
@@ -23730,7 +22844,6 @@ function Trig_Learn_Release_of_Arrows_Actions
         SetUnitAbilityLevel(u, 'A0EL', lvl)
         SetUnitAbilityLevel(u, 'A0EG', lvl)
     endif
-    u = null
 endfunction
 function Trig_Learn_Release_of_Arrows_Conditions returns boolean
     return GetLearnedSkill() == 'A0EH' and GetUnitTypeId(GetLearningUnit()) != 'h00U'
@@ -23851,8 +22964,6 @@ function Trig_Release_of_Arrows_periodic_Actions
     g = null
     GroupClear(gr)
     DestroyGroup(gr)
-    gr = null
-    Picked = null
 endfunction
 function Trig_Release_of_Arrows_Actions
     unit caster = GetSpellAbilityUnit()
@@ -23956,10 +23067,6 @@ function Trig_Release_of_Arrows_Actions
     caster = null
     target = null
     RemoveLocation(loc)
-    loc = null
-    p = null
-    gdamage = null
-    t = null
 endfunction
 function Trig_Release_of_Arrows_Conditions returns boolean
     return GetSpellAbilityId() == 'A0EK' or GetSpellAbilityId() == 'A0EL' or GetSpellAbilityId() == 'A0EG'
@@ -23987,9 +23094,6 @@ function Trig_Dexterity_of_the_Ranger_Remove_Agility_Actions
     RemoveUnit(LoadUnitHandle(udg_hash, GetHandleId(caster), 'u'))
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    ef = null
-    caster = null
 endfunction
 function Trig_Dexterity_of_the_Ranger_Actions
     unit caster = GetSpellAbilityUnit()
@@ -24014,9 +23118,6 @@ function Trig_Dexterity_of_the_Ranger_Actions
     TimerStart(t, 10., false, function Trig_Dexterity_of_the_Ranger_Remove_Agility_Actions)
     AddProgressBar(caster, 150. + 2. * lvl, .9 + .05 * lvl, 1., true, false, 'u', 20, 'n', $E6)
     ProgressBarAddPercentComplete(LoadUnitHandle(udg_hash, GetHandleId(caster), 'u'), agility * 100. / (30 * GetUnitAbilityLevel(caster, 'A0EN') - 5))
-    caster = null
-    ef = null
-    t = null
 endfunction
 function Trig_Dexterity_of_the_Ranger_Conditions returns boolean
     return GetSpellAbilityId() == 'A0EN'
@@ -24112,7 +23213,6 @@ function Trig_Good_Healing_Actions
     dammi = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
 endfunction
 function Trig_Good_Healing_Conditions returns boolean
     return GetSpellAbilityId() == 'A006'
@@ -24172,7 +23272,6 @@ function Trig_Spiritual_Communication_Ligtning_Move_Actions
     RemoveLocation(locc)
     locc = null
     RemoveLocation(loct)
-    loct = null
 endfunction
 function Trig_Spiritual_Communication_Actions
     unit caster = GetSpellAbilityUnit()
@@ -24234,10 +23333,6 @@ function Trig_Spiritual_Communication_Actions
     RemoveLocation(locc)
     locc = null
     RemoveLocation(loct)
-    loct = null
-    l = null
-    p = null
-    t = null
 endfunction
 function Trig_Spiritual_Communication_Conditions returns boolean
     return (GetSpellAbilityId() == 'A04P' and IsUnitType(GetSpellAbilityUnit(), UNIT_TYPE_HERO)) != null
@@ -24337,9 +23432,6 @@ function Trig_Curing_Light_Heal_Actions
     gcurrent = null
     GroupClear(copygheal)
     DestroyGroup(copygheal)
-    copygheal = null
-    dammi = null
-    Picked = null
 endfunction
 function Trig_Curing_Light_Actions
     unit caster = GetSpellAbilityUnit()
@@ -24386,12 +23478,6 @@ function Trig_Curing_Light_Actions
     sphere = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gheal = null
-    Picked = null
-    ef = null
-    t = null
-    dammi = null
 endfunction
 function Trig_Curing_Light_Conditions returns boolean
     return GetSpellAbilityId() == 'A0AC'
@@ -24439,9 +23525,6 @@ function Trig_Guardian_Angel_10sec_Actions
     t = null
     GroupClear(gheal)
     DestroyGroup(gheal)
-    gheal = null
-    ef = null
-    Picked = null
 endfunction
 function Trig_Guardian_Angel_Actions
     unit caster = GetSpellAbilityUnit()
@@ -24503,11 +23586,6 @@ function Trig_Guardian_Angel_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gheal = null
-    Picked = null
-    ef = null
-    t = null
 endfunction
 function Trig_Guardian_Angel_Conditions returns boolean
     return GetSpellAbilityId() == 'A0AE' or GetSpellAbilityId() == 'A0Q3'
@@ -24563,9 +23641,6 @@ function Trig_Spiral_of_Light_Remove_Bonus_Armor_Actions
     DestroyEffect(ef)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    target = null
-    ef = null
 endfunction
 function Trig_Spiral_of_Light_Periodic_Actions
     timer t = GetExpiredTimer()
@@ -24757,8 +23832,6 @@ function Trig_Spiral_of_Light_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Spiral_of_Light_Actions
     unit caster = GetSpellAbilityUnit()
@@ -24805,11 +23878,6 @@ function Trig_Spiral_of_Light_Actions
     SaveReal(udg_hash, h, 8, damage)
     SaveReal(udg_hash, h, $A, time)
     TimerStart(t, .03, true, function Trig_Spiral_of_Light_Periodic_Actions)
-    caster = null
-    target = null
-    t = null
-    dammi = null
-    ef = null
 endfunction
 function Trig_Spiral_of_Light_Conditions returns boolean
     return GetSpellAbilityId() == 'A0M6'
@@ -24863,10 +23931,6 @@ function Trig_Keeper_Seal_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    target = null
-    dammi = null
 endfunction
 function Trig_Keeper_Seal_Actions
     unit caster = GetSpellAbilityUnit()
@@ -24934,11 +23998,6 @@ function Trig_Keeper_Seal_Actions
         SaveReal(udg_hash, h, 8, angle)
         TimerStart(t, .03, true, function Trig_Keeper_Seal_Periodic_Actions)
     endif
-    caster = null
-    target = null
-    t = null
-    dammi = null
-    p = null
 endfunction
 function Trig_Keeper_Seal_Conditions returns boolean
     return GetSpellAbilityId() == 'A0M7'
@@ -24972,8 +24031,6 @@ function Trig_Light_Hammer_Periodic_Actions
         SetAttackAbilityLevel(hero, newdamage)
         SaveInteger(udg_hash, h, 2, newdamage)
     endif
-    hero = null
-    t = null
 endfunction
 function Trig_Light_Hammer_Actions
     unit hero = GetLearningUnit()
@@ -24986,8 +24043,6 @@ function Trig_Light_Hammer_Actions
     SaveBoolean(udg_hash, h, 3, first)
     TimerStart(t, .0, false, function Trig_Light_Hammer_Periodic_Actions)
     AddProgressBar(hero, 235. + 3., .9 + .05, 1., true, false, 'v', $F8, $9A, 0)
-    hero = null
-    t = null
 endfunction
 function Trig_Light_Hammer_Conditions returns boolean
     return GetLearnedSkill() == 'A0M8' and GetUnitAbilityLevel(GetLearningUnit(), 'A0M8') == 1 and GetUnitTypeId(GetLearningUnit()) != 'h00U'
@@ -25022,9 +24077,6 @@ function Trig_God_Hand_Remove_Bonus_Actions
         SaveInteger(udg_hash, h, 4, 0)
         TimerStart(t, 4.5, false, function Trig_God_Hand_Remove_Bonus_Actions)
     endif
-    t = null
-    target = null
-    ef = null
 endfunction
 function Trig_God_Hand_periodic_Actions
     timer t = GetExpiredTimer()
@@ -25091,9 +24143,6 @@ function Trig_God_Hand_periodic_Actions
             DestroyTimer(t)
         endif
     endif
-    t = null
-    caster = null
-    target = null
 endfunction
 function Trig_God_Hand_Actions
     unit caster = GetSpellAbilityUnit()
@@ -25136,9 +24185,6 @@ function Trig_God_Hand_Actions
     DestroyEffect(AddSpecialEffectTarget("Effects\\Consecrate.mdl", target, "origin"))
     TimerStart(t, .05, true, function Trig_God_Hand_periodic_Actions)
     AddProgressBar(caster, 185. + 3. * lvl, .9 + .1 * lvl, wait * .05, false, true, 'u', $F8, $9A, 0)
-    caster = null
-    target = null
-    t = null
 endfunction
 function Trig_God_Hand_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MA'
@@ -25354,8 +24400,6 @@ function Trig_Boulder_Throw_Move_Actions
             DestroyTimer(t)
         endif
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Boulder_Throw_Actions
     unit caster = GetSpellAbilityUnit()
@@ -25402,10 +24446,6 @@ function Trig_Boulder_Throw_Actions
     TimerStart(t, .03, true, function Trig_Boulder_Throw_Move_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    stone = null
-    ef = null
 endfunction
 function Trig_Boulder_Throw_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MI'
@@ -25454,9 +24494,6 @@ function Trig_Boulder_Earth_Shiver_Actions
     r = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    caster = null
-    Picked = null
 endfunction
 function Trig_Earth_Shiver_Actions
     unit caster = GetSpellAbilityUnit()
@@ -25509,10 +24546,6 @@ function Trig_Earth_Shiver_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gdamage = null
-    Picked = null
-    dammief = null
 endfunction
 function Trig_Earth_Shiver_Conditions returns boolean
     return GetSpellAbilityId() == 'A0ML'
@@ -25535,7 +24568,6 @@ function Trig_Learn_Stone_Armor_Actions
     else
         SetArmorAbilityLevel(u, 2)
     endif
-    u = null
 endfunction
 function Trig_Learn_Stone_Armor_Conditions returns boolean
     return GetLearnedSkill() == 'A0MK' and GetUnitTypeId(GetLearningUnit()) != 'h00U'
@@ -25703,9 +24735,6 @@ function Trig_Rock_Strike_Move_Actions
         RemoveRect(r)
         r = null
     endif
-    t = null
-    caster = null
-    gdamage = null
 endfunction
 function Trig_Rock_Strike_Actions
     unit caster = GetSpellAbilityUnit()
@@ -25752,10 +24781,6 @@ function Trig_Rock_Strike_Actions
     SaveReal(udg_hash, h, $C, yt)
     SaveReal(udg_hash, h, $F, stuntime)
     TimerStart(t, .03, true, function Trig_Rock_Strike_Move_Actions)
-    caster = null
-    t = null
-    target = null
-    gdamage = null
 endfunction
 function Trig_Rock_Strike_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MM'
@@ -25867,9 +24892,6 @@ function Trig_Energy_of_Nature_Move_Actions
         Picked = null
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    caster = null
-    orb = null
 endfunction
 function Trig_Energy_of_Nature_Actions
     unit caster = GetSpellAbilityUnit()
@@ -25911,10 +24933,6 @@ function Trig_Energy_of_Nature_Actions
     TimerStart(t, .03, true, function Trig_Energy_of_Nature_Move_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    orb = null
-    ef = null
 endfunction
 function Trig_Energy_of_Nature_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MN'
@@ -25939,9 +24957,6 @@ function Trig_Life_Chain_Remove_Effect_Actions
     SetUnitLifeAndManaRegeneration(target, "life", -regen)
     FlushChildHashtable(udg_hash, hef)
     DestroyEffect(ef)
-    tef = null
-    ef = null
-    target = null
 endfunction
 function Trig_Life_Chain_Move_Actions
     timer t = GetExpiredTimer()
@@ -26091,10 +25106,6 @@ function Trig_Life_Chain_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    orb = null
-    target = null
 endfunction
 function Trig_Life_Chain_Actions
     unit caster = GetSpellAbilityUnit()
@@ -26135,13 +25146,6 @@ function Trig_Life_Chain_Actions
     SaveInteger(udg_hash, h, $D, regen)
     SaveGroupHandle(udg_hash, h, $E, gdamage)
     TimerStart(t, .03, true, function Trig_Life_Chain_Move_Actions)
-    caster = null
-    t = null
-    orb = null
-    ef = null
-    p = null
-    target = null
-    gdamage = null
 endfunction
 function Trig_Life_Chain_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MP'
@@ -26216,10 +25220,6 @@ function Trig_Ent_Creation_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    orb = null
-    target = null
 endfunction
 function Trig_Ent_Creation_Actions
     unit caster = GetSpellAbilityUnit()
@@ -26250,12 +25250,6 @@ function Trig_Ent_Creation_Actions
     SaveEffectHandle(udg_hash, h, 7, ef)
     SaveUnitHandle(udg_hash, h, 8, target)
     TimerStart(t, .03, true, function Trig_Ent_Creation_Move_Actions)
-    caster = null
-    t = null
-    orb = null
-    ef = null
-    p = null
-    target = null
 endfunction
 function Trig_Ent_Creation_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MQ'
@@ -26469,9 +25463,6 @@ function Trig_Nature_Wrath_Periodic_Actions
     g2 = null
     GroupClear(g3)
     DestroyGroup(g3)
-    g3 = null
-    dammi = null
-    Picked = null
 endfunction
 function Trig_Nature_Wrath_Actions
     unit caster = GetSpellAbilityUnit()
@@ -26545,11 +25536,6 @@ function Trig_Nature_Wrath_Actions
     SaveInteger(udg_hash, h, $A, 0)
     SaveEffectHandle(udg_hash, h, $B, ef)
     TimerStart(t, .1, true, function Trig_Nature_Wrath_Periodic_Actions)
-    caster = null
-    p = null
-    gheal = null
-    ef = null
-    t = null
 endfunction
 function Trig_Nature_Wrath_Conditions returns boolean
     return GetSpellAbilityId() == 'A0MS' or GetSpellAbilityId() == 'A0Q2'
@@ -26629,8 +25615,6 @@ function Trig_Falling_Star_Move_Actions
     gdamage = null
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    caster = null
 endfunction
 function Trig_Falling_Star_Actions
     unit caster = GetSpellAbilityUnit()
@@ -26703,9 +25687,6 @@ function Trig_Falling_Star_Actions
     TimerStart(t, .5, false, function Trig_Falling_Star_Move_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    p = null
 endfunction
 function Trig_Falling_Star_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NR'
@@ -26751,9 +25732,6 @@ function Trig_Moon_Chackram_Actions
     SaveEffectHandle(udg_hash, h, 2, ef)
     SaveBoolean(udg_hash, h, 3, true)
     TimerStart(t, 3., false, function Trig_Moon_Chackram_Periodic_Actions)
-    caster = null
-    t = null
-    ef = null
 endfunction
 function Trig_Moon_Chackram_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NS'
@@ -26930,9 +25908,6 @@ function Trig_Moon_Wind_Periodic_Actions
     g2 = null
     GroupClear(g3)
     DestroyGroup(g3)
-    g3 = null
-    dammi = null
-    Picked = null
 endfunction
 function Trig_Moon_Wind_Actions
     unit caster = GetSpellAbilityUnit()
@@ -27000,7 +25975,6 @@ function Trig_Moon_Wind_Actions
     gheal = null
     t = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_Moon_Wind_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NT'
@@ -27029,7 +26003,6 @@ function Trig_Night_Heart_Periodic_Actions
     t = null
     caster = null
     DestroyEffect(ef)
-    ef = null
 endfunction
 function Trig_Night_Heart_Actions
     unit caster = GetSpellAbilityUnit()
@@ -27051,9 +26024,6 @@ function Trig_Night_Heart_Actions
     SaveEffectHandle(udg_hash, h, 2, ef)
     SaveInteger(udg_hash, h, 3, bonus)
     TimerStart(t, 20., false, function Trig_Night_Heart_Periodic_Actions)
-    caster = null
-    t = null
-    ef = null
 endfunction
 function Trig_Night_Heart_Conditions returns boolean
     return GetSpellAbilityId() == 'A0NV'
@@ -27162,7 +26132,6 @@ function Trig_Ancient_Communication_Ligtning_Move_Actions
     RemoveLocation(locc)
     locc = null
     RemoveLocation(loct)
-    loct = null
 endfunction
 function Trig_Ancient_Communication_Actions
     unit caster = GetSpellAbilityUnit()
@@ -27244,10 +26213,6 @@ function Trig_Ancient_Communication_Actions
     RemoveLocation(locc)
     locc = null
     RemoveLocation(loct)
-    loct = null
-    p = null
-    t = null
-    g = null
 endfunction
 function Trig_Ancient_Communication_Conditions returns boolean
     return GetSpellAbilityId() == 'A0OM'
@@ -27277,7 +26242,6 @@ function Trig_Learn_Power_of_Ancestors_Actions
         SetUnitAbilityLevel(u, 'A0OT', lvl)
         SetUnitAbilityLevel(u, 'A0OO', lvl)
     endif
-    u = null
 endfunction
 function Trig_Learn_Power_of_Ancestors_Conditions returns boolean
     return GetLearnedSkill() == 'A0OP' and GetUnitTypeId(GetLearningUnit()) != 'h00U'
@@ -27353,8 +26317,6 @@ function Trig_Switch_Power_of_Ancestors_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Switch_Power_of_Ancestors_Actions
     unit caster = GetSpellAbilityUnit()
@@ -27499,8 +26461,6 @@ function Trig_Switch_Power_of_Ancestors_Actions
     endif
     g = null
     DestroyGroup(g2)
-    g2 = null
-    caster = null
 endfunction
 function Trig_Switch_Power_of_Ancestors_Conditions returns boolean
     return GetSpellAbilityId() == 'A0OR' or GetSpellAbilityId() == 'A0OS' or GetSpellAbilityId() == 'A0OO' or GetSpellAbilityId() == 'A0OT'
@@ -27560,7 +26520,6 @@ function Trig_Earth_Split_Actions
     DestroyGroup(g3)
     g3 = null
     DestroyGroup(g4)
-    g4 = null
 endfunction
 function Trig_Earth_Split_Conditions returns boolean
     return GetSpellAbilityId() == 'A0OQ'
@@ -27663,11 +26622,6 @@ function Trig_Ancient_Help_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    p = null
-    Picked = null
-    dammi = null
 endfunction
 function Trig_Ancient_Help_Actions
     unit caster = GetSpellAbilityUnit()
@@ -27734,9 +26688,6 @@ function Trig_Ancient_Help_Actions
     target = null
     gdamage = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    dammi = null
 endfunction
 function Trig_Ancient_Help_Conditions returns boolean
     return GetSpellAbilityId() == 'A0OV' or GetSpellAbilityId() == 'A0PX'
@@ -27850,7 +26801,6 @@ function Trig_Dash_Move_Actions
     Picked = null
     dammi = null
     RemoveRect(r)
-    r = null
 endfunction
 function Trig_Dash_Actions
     unit caster = GetSpellAbilityUnit()
@@ -27899,8 +26849,6 @@ function Trig_Dash_Actions
     target = null
     gdamage = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Dash_Conditions returns boolean
     return GetSpellAbilityId() == 'A0P0'
@@ -27926,9 +26874,6 @@ function Trig_Dash_Remove_Damge_Actions
     DestroyEffect(ef)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    ef = null
-    t = null
-    caster = null
 endfunction
 function Trig_Dagger_Throw_Dest_Actions
     KillDestructable(GetEnumDestructable())
@@ -28018,8 +26963,6 @@ function Trig_Dagger_Throw_Move_Actions
     p = null
     Picked = null
     RemoveRect(r)
-    r = null
-    dagger = null
 endfunction
 function Trig_Dagger_Throw_Actions
     unit caster = GetSpellAbilityUnit()
@@ -28074,8 +27017,6 @@ function Trig_Dagger_Throw_Actions
     target = null
     gdamage = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Dagger_Throw_Conditions returns boolean
     return GetSpellAbilityId() == 'A0P2'
@@ -28139,11 +27080,6 @@ function Trig_Kara_Justice_perodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    gdamage = null
-    gdamage2 = null
-    Picked = null
 endfunction
 function Trig_Kara_Justice_Actions
     unit caster = GetSpellAbilityUnit()
@@ -28185,11 +27121,6 @@ function Trig_Kara_Justice_Actions
     caster = null
     p = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    g = null
-    gdamage = null
-    gdamage2 = null
 endfunction
 function Trig_Kara_Justice_Conditions returns boolean
     return GetSpellAbilityId() == 'A0P5'
@@ -28250,7 +27181,6 @@ function Trig_Strength_Fist_Move_Actions
     caster = null
     orb = null
     FlushChildHashtable(udg_hash, h)
-    t = null
 endfunction
 function Trig_Strength_Fist_Actions
     unit caster = GetSpellAbilityUnit()
@@ -28277,10 +27207,6 @@ function Trig_Strength_Fist_Actions
     TimerStart(t, .5, false, function Trig_Strength_Fist_Move_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    p = null
-    orb = null
 endfunction
 function Trig_Strength_Fist_Conditions returns boolean
     return GetSpellAbilityId() == 'A0P7'
@@ -28337,10 +27263,6 @@ function Trig_Fighting_Impact_14sec_Actions
     t = null
     ef = null
     DestroyGroup(g)
-    g = null
-    Picked = null
-    p = null
-    caster = null
 endfunction
 function Trig_Fighting_Impact_Actions
     unit caster = GetSpellAbilityUnit()
@@ -28396,9 +27318,6 @@ function Trig_Fighting_Impact_Actions
     SaveUnitHandle(udg_hash, h, 1, target)
     SaveInteger(udg_hash, h, 2, as)
     TimerStart(t, 14., false, function Trig_Fighting_Impact_14sec_Actions)
-    caster = null
-    ef = null
-    t = null
 endfunction
 function Trig_Fighting_Impact_Conditions returns boolean
     return GetSpellAbilityId() == 'A0P6'
@@ -28436,9 +27355,6 @@ function Trig_Learn_Marshal_Armor_Actions_Timer
         SetTextTagText(txt, "|cFFDCDC32" + I2S(stack) + "|r|cFF969696/|r|cFFDCDC32" + I2S(5 * GetUnitAbilityLevel(hero, 'A0P9')) + "|r", .027)
         SetTextTagPos(txt, GetUnitX(hero) - 40., GetUnitY(hero) + 50., .0)
     endif
-    t = null
-    hero = null
-    txt = null
 endfunction
 function Trig_Learn_Marshal_Armor_Actions
     integer lvl = GetUnitAbilityLevel(GetLearningUnit(), 'A0P9')
@@ -28530,8 +27446,6 @@ function Trig_Illusive_Army_Periodic_Damage_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    knight = null
-    t = null
 endfunction
 function Trig_Illusive_Army_Periodic_Actions
     timer t = GetExpiredTimer()
@@ -28599,8 +27513,6 @@ function Trig_Illusive_Army_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Illusive_Army_Actions
     timer t = CreateTimer()
@@ -28636,8 +27548,6 @@ function Trig_Illusive_Army_Actions
     SaveReal(udg_hash, h, 9, stuntime)
     SaveInteger(udg_hash, h, $A, 1)
     TimerStart(t, .4, true, function Trig_Illusive_Army_Periodic_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Illusive_Army_Conditions returns boolean
     return GetSpellAbilityId() == 'A0PA'
@@ -28705,8 +27615,6 @@ function Trig_Remove_Lightning_From_Chain_Lightning_Actions
     l = null
     RemoveLocation(locr)
     RemoveLocation(locd)
-    locr = null
-    locd = null
 endfunction
 function Trig_Chain_Lightning_Move_Actions
     timer t = GetExpiredTimer()
@@ -28788,11 +27696,6 @@ function Trig_Chain_Lightning_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    gdamage = null
-    t = null
-    p = null
-    caster = null
-    target = null
 endfunction
 function Trig_Chain_Lightning_Actions
     unit caster = GetSpellAbilityUnit()
@@ -28839,10 +27742,6 @@ function Trig_Chain_Lightning_Actions
     SaveGroupHandle(udg_hash, h, $E, gdamage)
     SaveBoolean(udg_hash, h, $F, true)
     TimerStart(t, .3, true, function Trig_Chain_Lightning_Move_Actions)
-    caster = null
-    t = null
-    target = null
-    gdamage = null
 endfunction
 function Trig_Chain_Lightning_Conditions returns boolean
     return GetSpellAbilityId() == 'A0PP'
@@ -28958,7 +27857,6 @@ function Trig_Magic_Trap_periodic_Actions
     p = null
     Picked = null
     RemoveLocation(loc)
-    loc = null
 endfunction
 function Trig_Magic_Trap_Actions
     unit caster = GetSpellAbilityUnit()
@@ -29017,10 +27915,6 @@ function Trig_Magic_Trap_Actions
     caster = null
     t = null
     RemoveLocation(loc)
-    loc = null
-    gdamage = null
-    orb = null
-    ef = null
 endfunction
 function Trig_Magic_Trap_Conditions returns boolean
     return GetSpellAbilityId() == 'A0PM'
@@ -29138,8 +28032,6 @@ function Trig_EnergyWave_periodic_Actions
     p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
 endfunction
 function Trig_EnergyWave_Actions
     unit caster = GetSpellAbilityUnit()
@@ -29214,10 +28106,6 @@ function Trig_EnergyWave_Actions
     caster = null
     target = null
     RemoveLocation(loc)
-    loc = null
-    p = null
-    gdamage = null
-    t = null
 endfunction
 function Trig_EnergyWave_Conditions returns boolean
     return GetSpellAbilityId() == 'A0PJ'
@@ -29271,8 +28159,6 @@ function Trig_Magic_Epicenter_Move_Actions
     p = null
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
-    t = null
-    caster = null
 endfunction
 function Trig_Magic_Epicenter_Actions
     unit caster = GetSpellAbilityUnit()
@@ -29304,8 +28190,6 @@ function Trig_Magic_Epicenter_Actions
     TimerStart(t, 6.5, false, function Trig_Magic_Epicenter_Move_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Magic_Epicenter_Conditions returns boolean
     return GetSpellAbilityId() == 'A0PO' or GetSpellAbilityId() == 'A0PW'
@@ -29454,11 +28338,6 @@ function Trig_Toxic_Field_Move_Actions
     g2 = null
     GroupClear(g3)
     DestroyGroup(g3)
-    g3 = null
-    p = null
-    gdamage = null
-    t = null
-    caster = null
 endfunction
 function Trig_Toxic_Field_Actions
     unit caster = GetSpellAbilityUnit()
@@ -29487,12 +28366,6 @@ function Trig_Toxic_Field_Actions
     TimerStart(t, .0, false, function Trig_Toxic_Field_Move_Actions)
     caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
-    p = null
-    orb = null
-    ef = null
-    g = null
 endfunction
 function Trig_Toxic_Field_Conditions returns boolean
     return GetSpellAbilityId() == 'A0QD'
@@ -29637,10 +28510,6 @@ function Trig_Poison_Bomb_MOVE_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    orb = null
-    target = null
 endfunction
 function Trig_Poison_Bomb_Actions
     unit caster = GetSpellAbilityUnit()
@@ -29680,12 +28549,6 @@ function Trig_Poison_Bomb_Actions
     SaveReal(udg_hash, h, 16, xt)
     SaveReal(udg_hash, h, 17, yt)
     TimerStart(t, .03, true, function Trig_Poison_Bomb_MOVE_Actions)
-    caster = null
-    t = null
-    orb = null
-    ef = null
-    p = null
-    target = null
 endfunction
 function Trig_Poison_Bomb_Conditions returns boolean
     return GetSpellAbilityId() == 'A0QF'
@@ -29746,9 +28609,6 @@ function Trig_Learn_Ogre_Rage_Actions_Timer
         SetTextTagText(txt, "|cff006400" + I2S(hpstack) + "|r|cFF969696/|r|cff00640010|r", .033)
         SetTextTagPos(txt, GetUnitX(hero) - 40., GetUnitY(hero) + 50., .0)
     endif
-    t = null
-    hero = null
-    txt = null
 endfunction
 function Trig_Learn_Ogre_Rage_Actions
     integer lvl = GetUnitAbilityLevel(GetLearningUnit(), 'A0QG')
@@ -29771,7 +28631,6 @@ function Trig_Learn_Ogre_Rage_Actions
         t = null
         txt = null
     endif
-    hero = null
 endfunction
 function Trig_Learn_Ogre_Rage_Conditions returns boolean
     return GetUnitTypeId(GetLearningUnit()) != 'h00U' and GetLearnedSkill() == 'A0QG'
@@ -29822,8 +28681,6 @@ function Trig_Potion_of_Growth_Periodic_Actions
             DestroyTimer(t)
         endif
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Potion_of_Growth_Actions
     unit caster = GetSpellAbilityUnit()
@@ -29838,8 +28695,6 @@ function Trig_Potion_of_Growth_Actions
     SaveInteger(udg_hash, h, 3, wait)
     SaveInteger(udg_hash, h, 4, 20)
     TimerStart(t, 1., true, function Trig_Potion_of_Growth_Periodic_Actions)
-    caster = null
-    t = null
 endfunction
 function Trig_Potion_of_Growth_Conditions returns boolean
     return GetSpellAbilityId() == 'A0QH'
@@ -29952,12 +28807,6 @@ function Trig_Case_Shot_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    gdamage = null
-    p = null
-    Picked = null
-    dagger = null
 endfunction
 function Trig_Case_Shot_Actions
     unit caster = GetSpellAbilityUnit()
@@ -30010,8 +28859,6 @@ function Trig_Case_Shot_Actions
     dagger = null
     ef = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Case_Shot_Conditions returns boolean
     return GetSpellAbilityId() == 'A0QR'
@@ -30114,8 +28961,6 @@ function Trig_Learn_Fire_Position_Actions_Timer
             SaveReal(udg_hash, h, 2, time)
         endif
     endif
-    t = null
-    hero = null
 endfunction
 function Trig_Learn_Fire_Position_Actions
     integer lvl = GetUnitAbilityLevel(GetLearningUnit(), 'A0QV')
@@ -30135,7 +28980,6 @@ function Trig_Learn_Fire_Position_Actions
         TimerStart(t, .1, true, function Trig_Learn_Fire_Position_Actions_Timer)
         t = null
     endif
-    hero = null
 endfunction
 function Trig_Learn_Fire_Position_Conditions returns boolean
     return GetUnitTypeId(GetLearningUnit()) != 'h00U' and GetLearnedSkill() == 'A0QV' and IsUnitIllusion(GetLearningUnit()) == false
@@ -30255,8 +29099,6 @@ function Trig_Dwarf_Cannon_Move_Actions
         DestroyTimer(t)
         dagger = null
     endif
-    t = null
-    caster = null
 endfunction
 function Trig_Dwarf_Cannon_Actions
     unit caster = GetSpellAbilityUnit()
@@ -30301,8 +29143,6 @@ function Trig_Dwarf_Cannon_Actions
     target = null
     gdamage = null
     RemoveLocation(loc)
-    loc = null
-    t = null
 endfunction
 function Trig_Dwarf_Cannon_Conditions returns boolean
     return GetSpellAbilityId() == 'A0QU'

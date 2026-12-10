@@ -898,7 +898,6 @@ function KillSummonsAndIllusions takes group g
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -954,7 +953,6 @@ function DestroyEffectWithWaitActions
     integer h = GetHandleId(t)
     effect ef = LoadEffectHandle(udg_hash, h, 1)
     DestroyEffect(ef)
-    ef = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -1806,8 +1804,6 @@ function CreatePotion takes real x, real y, integer potionmin, integer potionmax
         SaveRectHandle(udg_hash, h, 4, rct)
         TimerStart(t, 60., false, function RemovePotionAfterMinute)
     endif
-    dammi = null
-    ef = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -1832,7 +1828,6 @@ function TimerToFunction takes real time, string s, code funcname
         TimerDialogDisplay(td, true)
         TimerDialogSetTimeColor(td, $FF, 45, 45, 20)
         SaveTimerDialogHandle(udg_hash, h2, 2, td)
-        td = null
     endif
     TimerStart(t, time, false, funcname)
     TimerStart(t2, time + 1., false, function TimerToFunctionDestroy)
@@ -1885,7 +1880,6 @@ function ProgressBarAddPercentComplete takes unit dammi, real percent
         SaveInteger(udg_hash, h, 3, 1)
         SetUnitTimeScale(dammi, .1 * percent)
         TimerStart(t, .1, false, function ProgressBarAddPercentComplete_Stop_Animation)
-        t = null
     endif
 endfunction
 function AddProgressBarMovingPeriodic
@@ -1943,7 +1937,6 @@ function AddProgressBar takes unit target, real height, real size, real time, bo
         SaveInteger(udg_hash, h, 5, green)
         SaveInteger(udg_hash, h, 6, blue)
         TimerStart(t, .03, true, function AddProgressBarMovingPeriodic)
-        t = null
     endif
 endfunction
 function ShowAndFlushAllPlayerDamage takes boolean flushonly
@@ -1992,7 +1985,6 @@ function ShowAndFlushAllPlayerDamage takes boolean flushonly
                 percent = udg_Player_Received_Damage_Current[GetPlayerId(p)] / allreceiveddamage * 'd'
                 DisplayTimedTextToPlayer(p, .0, .0, 20., "Ваш полученный урон: ( |cff99ccff" + I2S(R2I(udg_Player_Received_Damage_Current[GetPlayerId(p)])) + "|r урона - |cff99ccff" + SubString(R2S(percent), 0, StringLength(R2S(percent)) - 2) + "%|r )")
             endif
-            p = null
         endif
         lopa = 0
     endif
@@ -2126,7 +2118,6 @@ function RemoveUnitAttack takes unit target, real time
         SaveUnitHandle(udg_hash, h, 1, target)
         SaveEffectHandle(udg_hash, h, 2, ef)
         SaveTimerHandle(udg_hash, GetHandleId(target), $A4, t)
-        ef = null
         newtime = time
     else
         t = LoadTimerHandle(udg_hash, GetHandleId(target), $A4)
@@ -2165,7 +2156,6 @@ function HaveAnyTimeTalisman returns real
         endif
         GroupRemoveUnit(grp, Picked)
     endloop
-    Picked = null
     GroupClear(grp)
     DestroyGroup(grp)
     return respawn
@@ -2952,10 +2942,6 @@ function Trig_Nachalo_Eiti_aren2_Actions
     TimerDialogSetTimeColor(td, $FF, 30, 30, $A)
     SaveTimerDialogHandle(udg_hash, GetHandleId(gg_rct_Event_Bonus_Etei_arena_1), $B, td)
     TimerStart(t, .5, true, function Trig_Nachalo_Eiti_aren_Actions_Periodic)
-    Picked = null
-    t = null
-    t2 = null
-    td = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -3036,11 +3022,6 @@ function Trig_Nachalo_Eiti_aren_Actions
     SaveTimerDialogHandle(udg_hash, h3, 3, td)
     udg_Is_Eiti_Arena_Already_Go = true
     TimerStart(t3, 5., false, function Trig_Nachalo_Eiti_aren2_Actions)
-    Picked = null
-    t = null
-    t2 = null
-    t3 = null
-    td = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -3573,16 +3554,12 @@ function Trig_IceBoss_onbase_Actions
     if TriggerEvaluate(gg_trg_GameEndWin) then
         TriggerExecute(gg_trg_GameEndWin)
     endif
-    Picked = null
     RemoveWeatherEffect(udg_BossFightWeather)
     udg_BossFightWeather = null
     FlushChildHashtable(udg_hash, GetHandleId(boss))
     RemoveUnit(boss)
-    boss = null
     DestroyFogModifier(fm)
-    fm = null
     DestroyGroup(gruppa)
-    gruppa = null
     FlushChildHashtable(udg_hash, honbase)
     DestroyTimer(tonbase)
 endfunction
@@ -3621,16 +3598,11 @@ function Trig_IceBoss_end_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
     endif
     CinematicModeExBJ(true, bj_FORCE_ALL_PLAYERS, bj_CINEMODE_INTERFACEFADE)
     CinematicFadeBJ(1, 6., "ReplaceableTextures\\CameraMasks\\White_mask.blp", 0, 0, 0, 1)
     FlushChildHashtable(udg_hash, hend)
     DestroyTimer(tend)
-    tend = null
-    boss = null
-    fm = null
-    tonbase = null
     DestroyGroup(g)
 endfunction
 function Trig_IceBoss_ActionWithWait_Actions
@@ -3639,7 +3611,6 @@ function Trig_IceBoss_ActionWithWait_Actions
     unit boss = LoadUnitHandle(udg_hash, hwact, 1)
     IssueImmediateOrderById(boss, $D00FC)
     DestroyTimer(twact)
-    twact = null
     FlushChildHashtable(udg_hash, hwact)
 endfunction
 function Trig_IceBoss_No_zaniat_Actions
@@ -3765,7 +3736,6 @@ function Trig_IceBoss_hpcheck_Actions
             SaveInteger(udg_hash, GetHandleId(boss), $C, 20)
             SaveUnitHandle(udg_hash, GetHandleId(tcd), 1, boss)
             TimerStart(tcd, 6., false, function Trig_IceBoss_No_zaniat_Actions)
-            tcd = null
         endif
         if random == 4 and cdpunishment <= 0 and udg_Unit_FilterMostNearUnit != null then
             TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, boss, "FrostLich the Freezing in Ice", gg_snd_HeroLichYesAttack1, udg_ColorString[GetPlayerId(GetOwningPlayer(udg_Unit_FilterMostNearUnit)) + 1] + GetPlayerName(GetOwningPlayer(udg_Unit_FilterMostNearUnit)) + "|r, |cFFAFE6FFПочувствуй Зов Могилы!!!...|r", 0, 2.2, false)
@@ -3807,7 +3777,6 @@ function Trig_IceBoss_hpcheck_Actions
         endif
         GroupRemoveUnit(geroi, Picked)
     endloop
-    Picked = null
     if kolvo >= CountUnitsInGroup(udg_Gruppa_HeroUnitov_Geroev) then
         tend = CreateTimer()
         hend = GetHandleId(tend)
@@ -3818,15 +3787,10 @@ function Trig_IceBoss_hpcheck_Actions
         DestroyTimer(taltars)
         TimerStart(tend, 3., false, function Trig_IceBoss_end_Actions)
         DestroyTimer(thpcheck)
-        tend = null
         FlushChildHashtable(udg_hash, hhpcheck)
     endif
-    thpcheck = null
-    boss = null
-    twact = null
     GroupClear(grp)
     DestroyGroup(grp)
-    grp = null
     GroupClear(heroes)
     DestroyGroup(heroes)
     GroupClear(geroi)
@@ -3897,12 +3861,6 @@ function Trig_IceBoss_5sec_Actions
     TimerStart(thpcheck, 1., true, function Trig_IceBoss_hpcheck_Actions)
     DestroyTimer(t5sec)
     FlushChildHashtable(udg_hash, h5sec)
-    t5sec = null
-    boss = null
-    Picked = null
-    tfrasa = null
-    thpcheck = null
-    taltars = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -3996,8 +3954,6 @@ function Trig_IceBoss_Actions
         end = end + 1
         xp = xc - 1216.
     endloop
-    Picked = null
-    boss = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -4073,14 +4029,8 @@ function Trig_Ice_Wall_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    ef = null
-    Picked = null
-    p = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
-    gdamage = null
     GroupClear(gdamage2)
     DestroyGroup(gdamage2)
 endfunction
@@ -4138,7 +4088,6 @@ function Trig_Ice_Wall_Actions
     SaveInteger(udg_hash, h, 2, wait)
     SaveReal(udg_hash, h, 3, damage)
     TimerStart(t, .1, true, function Trig_Ice_Wall_Periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Ice_Wall_Conditions returns boolean
@@ -4212,10 +4161,6 @@ function Trig_Ice_Storm_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    Picked = null
-    p = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
 endfunction
@@ -4389,20 +4334,11 @@ function Trig_Ice_Rain_Periodic_Actions
         endif
         GroupClear(gmissile)
         DestroyGroup(gmissile)
-        gmissile = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    ef = null
-    Picked = null
-    Picked2 = null
-    missile = null
-    p = null
     GroupClear(gmissile2)
     DestroyGroup(gmissile2)
-    gmissile2 = null
     GroupClear(gdamage2)
     DestroyGroup(gdamage2)
 endfunction
@@ -4443,7 +4379,6 @@ function Trig_Ice_Rain_Actions
     SaveGroupHandle(udg_hash, h, 7, gmissile)
     SaveInteger(udg_hash, h, 8, waitcreate)
     TimerStart(t, .04, true, function Trig_Ice_Rain_Periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Ice_Rain_Conditions returns boolean
@@ -4571,11 +4506,6 @@ function Trig_Cold_Punishment_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    Picked = null
-    target = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -4722,7 +4652,6 @@ function Trig_Ice_Restoration_Periodic_Actions
         SetTextTagColor(txt, $FF, $FF, $FF, $C8)
         SetTextTagLifespan(txt, 4.)
         SetTextTagFadepoint(txt, 2.)
-        txt = null
         DestroyEffect(AddSpecialEffectTarget("war3mapImported\\Shiva'sWrath.mdl", caster, "origin"))
         DestroyTextTag(txtxp)
         DestroyTextTag(txttime)
@@ -4731,7 +4660,6 @@ function Trig_Ice_Restoration_Periodic_Actions
         SetUnitAnimation(caster, "stand")
         ef = LoadEffectHandle(udg_hash, h, 18)
         DestroyEffect(ef)
-        ef = null
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
         SaveBoolean(udg_hash, GetHandleId(caster), $A, false)
@@ -4923,16 +4851,12 @@ function Trig_BossStart_onbase_Actions
     udg_TimerDialog_Nomera_Volni = bj_lastCreatedTimerDialog
     TimerDialogSetTimeColorBJ(udg_TimerDialog_Nomera_Volni, 'd', 90., 30., 20.)
     udg_Is_Fast_Wave_Start_On_Off = true
-    Picked = null
     RemoveWeatherEffect(udg_BossFightWeather)
     udg_BossFightWeather = null
     FlushChildHashtable(udg_hash, GetHandleId(boss))
     RemoveUnit(boss)
-    boss = null
     DestroyFogModifier(fm)
-    fm = null
     DestroyGroup(gruppa)
-    gruppa = null
     FlushChildHashtable(udg_hash, honbase)
     DestroyTimer(tonbase)
 endfunction
@@ -4971,16 +4895,11 @@ function Trig_BossStart_end_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
     endif
     CinematicModeExBJ(true, bj_FORCE_ALL_PLAYERS, bj_CINEMODE_INTERFACEFADE)
     CinematicFadeBJ(1, 6., "ReplaceableTextures\\CameraMasks\\White_mask.blp", 0, 0, 0, 1)
     FlushChildHashtable(udg_hash, hend)
     DestroyTimer(tend)
-    tend = null
-    boss = null
-    fm = null
-    tonbase = null
     DestroyGroup(g)
 endfunction
 function Trig_BossStart_altars_periodic_Actions
@@ -5006,7 +4925,6 @@ function Trig_BossStart_altars_periodic_Actions
         ef = LoadEffectHandle(udg_hash, GetHandleId(altar), 1)
         DestroyEffect(ef)
         FlushChildHashtable(udg_hash, GetHandleId(altar))
-        ef = null
     endif
     altar = null
     end = end - 1
@@ -5115,14 +5033,12 @@ function Trig_BossStart_hprestore_Actions
             SetTextTagVelocity(txt, .0101875 * Cos(GetRandomReal(.0, 360.) * bj_DEGTORAD), .0301875 * Sin(GetRandomReal(.0, 360.) * bj_DEGTORAD))
             SetTextTagLifespan(txt, 3.5)
             SetTextTagFadepoint(txt, .0)
-            txt = null
         endif
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MarkOfChaos\\MarkOfChaosTarget.mdl", GetUnitX(boss), GetUnitY(boss)))
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\Doom\\DoomDeath.mdl", GetUnitX(boss), GetUnitY(boss)))
         UnitRemoveAbility(boss, 'Avul')
         ef = LoadEffectHandle(udg_hash, GetHandleId(boss), $F)
         DestroyEffect(ef)
-        ef = null
         DestroyTimer(thprestore)
         FlushChildHashtable(udg_hash, hhprestore)
         PauseUnit(boss, false)
@@ -5170,9 +5086,7 @@ function Trig_BossStart_ActionWithWait_Actions
         u[lop] = null
     endloop
     DestroyTimer(twact)
-    twact = null
     FlushChildHashtable(udg_hash, hwact)
-    boss = null
     DestroyEffect(ef)
 endfunction
 function Trig_BossStart_golems_Actions
@@ -5267,11 +5181,8 @@ function Trig_BossStart_hpcheck_Actions
         IssuePointOrderById(dammi, $D0201, GetUnitX(targethero), GetUnitY(targethero))
         GroupClear(heroes2dummi)
         DestroyGroup(heroes2dummi)
-        heroes2dummi = null
         GroupClear(heroes2)
         DestroyGroup(heroes2)
-        heroes2 = null
-        targethero = null
         dammi = null
     endif
     if dammicheck == $A or dammicheck == 20 then
@@ -5298,7 +5209,6 @@ function Trig_BossStart_hpcheck_Actions
             SaveInteger(udg_hash, GetHandleId(boss), $C, 20)
             SaveUnitHandle(udg_hash, GetHandleId(tgol), 1, boss)
             TimerStart(tgol, 4., false, function Trig_BossStart_golems_Actions)
-            tgol = null
         endif
         if random == 4 and SquareRoot(dx * dx + dy * dy) < 700 then
             IssueImmediateOrderById(boss, $D00B1)
@@ -5332,7 +5242,6 @@ function Trig_BossStart_hpcheck_Actions
         endif
         GroupRemoveUnit(geroi, Picked)
     endloop
-    Picked = null
     if kolvo >= CountUnitsInGroup(udg_Gruppa_HeroUnitov_Geroev) then
         tend = CreateTimer()
         hend = GetHandleId(tend)
@@ -5343,15 +5252,10 @@ function Trig_BossStart_hpcheck_Actions
         DestroyTimer(taltars)
         TimerStart(tend, 3., false, function Trig_BossStart_end_Actions)
         DestroyTimer(thpcheck)
-        tend = null
         FlushChildHashtable(udg_hash, hhpcheck)
     endif
-    thpcheck = null
-    boss = null
-    twact = null
     GroupClear(grp)
     DestroyGroup(grp)
-    grp = null
     GroupClear(heroes)
     DestroyGroup(heroes)
     GroupClear(geroi)
@@ -5423,12 +5327,6 @@ function Trig_BossStart_5sec_Actions
     TimerStart(taltars, 61., true, function Trig_BossStart_altars_Actions)
     DestroyTimer(t5sec)
     FlushChildHashtable(udg_hash, h5sec)
-    t5sec = null
-    boss = null
-    Picked = null
-    tfrasa = null
-    thpcheck = null
-    taltars = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -5520,8 +5418,6 @@ function Trig_BossStart_Actions
         end = end + 1
         xp = xc - 1216.
     endloop
-    Picked = null
-    boss = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -5590,7 +5486,6 @@ function Trig_FlameSpells_Actions
         SaveInteger(udg_hash, h, 4, 0)
         SaveUnitHandle(udg_hash, h, 5, u)
         TimerStart(t, 1., true, function Trig_FlameSpells_Periodic_Actions)
-        ef = null
     endif
     if GetSpellAbilityId() == 'A05U' then
         loc = GetSpellTargetLoc()
@@ -5605,7 +5500,6 @@ function Trig_FlameSpells_Actions
             angle = angle + 72
         endloop
         RemoveLocation(loc)
-        loc = null
     endif
 endfunction
 function InitTrig_FlameSpells
@@ -5689,14 +5583,8 @@ function Trig_Fire_Circle_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    ef = null
-    Picked = null
-    p = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
-    gdamage = null
     GroupClear(gdamage2)
     DestroyGroup(gdamage2)
 endfunction
@@ -5763,7 +5651,6 @@ function Trig_Fire_Meteor_Move_Actions
         circle = LoadUnitHandle(udg_hash, h, 6)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         RemoveUnit(circle)
         damage = LoadReal(udg_hash, h, 2)
         stuntime = LoadReal(udg_hash, h, 3)
@@ -5789,16 +5676,9 @@ function Trig_Fire_Meteor_Move_Actions
         endloop
         ef = LoadEffectHandle(udg_hash, h, $E)
         DestroyEffect(ef)
-        ef = null
-        p = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         DestroyTimer(t)
-        Picked = null
-        caster = null
-        circle = null
-        dammi = null
         FlushChildHashtable(udg_hash, h)
     endif
 endfunction
@@ -5824,7 +5704,6 @@ function Trig_Fire_Meteor_Actions
     SaveReal(udg_hash, h, $B, xt)
     SaveReal(udg_hash, h, $C, yt)
     TimerStart(t, .03, true, function Trig_Fire_Meteor_Move_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Fire_Meteor_Conditions returns boolean
@@ -5915,7 +5794,6 @@ function Trig_UseBeornSpells_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -5945,7 +5823,6 @@ function Trig_UseBeornSpells_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -5972,10 +5849,8 @@ function Trig_UseBeornSpells_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gall)
     DestroyGroup(gall)
 endfunction
@@ -6104,7 +5979,6 @@ function Trig_Beorn_Den_onbase_Actions
         GroupRemoveUnit(g4, Picked)
     endloop
     DestroyGroup(g4)
-    g4 = null
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
@@ -6118,14 +5992,10 @@ function Trig_Beorn_Den_onbase_Actions
     udg_TimerDialog_Nomera_Volni = bj_lastCreatedTimerDialog
     TimerDialogSetTimeColorBJ(udg_TimerDialog_Nomera_Volni, 'd', 90., 30., 20.)
     udg_Is_Fast_Wave_Start_On_Off = true
-    Picked = null
     RemoveUnit(boss)
-    boss = null
     DestroyGroup(gruppa)
-    gruppa = null
     FlushChildHashtable(udg_hash, honbase)
     DestroyTimer(tonbase)
-    tonbase = null
     DisableTrigger(gg_trg_Start_Beorn_Den)
 endfunction
 function Trig_Beorn_Den_end_Actions
@@ -6174,7 +6044,6 @@ function Trig_Beorn_Den_end_Actions
             GroupRemoveUnit(gg, Picked)
         endloop
         DestroyGroup(gg)
-        gg = null
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
@@ -6183,7 +6052,6 @@ function Trig_Beorn_Den_end_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
     endif
     g22 = CreateGroup()
     GroupEnumUnitsInRange(g22, 0, 0, 99999, null)
@@ -6192,9 +6060,6 @@ function Trig_Beorn_Den_end_Actions
     CinematicFadeBJ(1, 5., "ReplaceableTextures\\CameraMasks\\White_mask.blp", 0, 0, 0, 1)
     FlushChildHashtable(udg_hash, hend)
     DestroyTimer(tend)
-    tend = null
-    boss = null
-    tonbase = null
     DestroyGroup(g)
 endfunction
 function Trig_Beorn_Den_Boss_hpcheck_Actions
@@ -6226,7 +6091,6 @@ function Trig_Beorn_Den_Boss_hpcheck_Actions
             SaveInteger(udg_hash, h, 2, 0)
             beorn = CreateUnit(Player($B), 'n01R', itemx, itemy, GetRandomReal(.0, 360.))
             UnitApplyTimedLife(beorn, 'BTLF', 60.)
-            beorn = null
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\FeralSpirit\\feralspiritdone.mdl", itemx, itemy))
         endif
     else
@@ -6258,7 +6122,6 @@ function Trig_Beorn_Den_HeroInHeroArea_Check_Actions
         CreateEnergyWall($A, $B)
         GroupClear(gruppa)
         DestroyGroup(gruppa)
-        gruppa = null
         g2 = CreateGroup()
         GroupEnumUnitsInRange(g2, 0, 0, 99999, null)
         KillSummonsAndIllusions(g2)
@@ -6294,9 +6157,7 @@ function Trig_Beorn_Den_HeroInHeroArea_Check_Actions
         SaveInteger(udg_hash, h, 2, 0)
         SaveInteger(udg_hash, h, 3, 0)
         TimerStart(t, 1., true, function Trig_Beorn_Den_Boss_hpcheck_Actions)
-        t = null
     endif
-    t = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -6320,7 +6181,6 @@ function Trig_Beorn_Den_Shamans_HP_Check_Actions
         endloop
         t = CreateTimer()
         TimerStart(t, 1., true, function Trig_Beorn_Den_HeroInHeroArea_Check_Actions)
-        t = null
     endif
 endfunction
 function Trig_Beorn_Shamans_Animation_Check_Actions
@@ -6358,7 +6218,6 @@ function Trig_Beorn_Den_HP_Check_Actions
         h1 = GetHandleId(t1)
         SaveUnitHandle(udg_hash, h1, 1, u)
         TimerStart(t1, 1., true, function Trig_Beorn_Shamans_Animation_Check_Actions)
-        t1 = null
         SaveUnitHandle(udg_hash, h, 1, u)
         loop
             exitwhen lopa > countmelee
@@ -6382,7 +6241,6 @@ function Trig_Beorn_Den_HP_Check_Actions
         h1 = GetHandleId(t1)
         SaveUnitHandle(udg_hash, h1, 1, u)
         TimerStart(t1, 1., true, function Trig_Beorn_Shamans_Animation_Check_Actions)
-        t1 = null
         SaveUnitHandle(udg_hash, h, 2, u)
         loop
             exitwhen lopa > countmelee
@@ -6407,7 +6265,6 @@ function Trig_Beorn_Den_HP_Check_Actions
         h1 = GetHandleId(t1)
         SaveUnitHandle(udg_hash, h1, 1, u)
         TimerStart(t1, 1., true, function Trig_Beorn_Shamans_Animation_Check_Actions)
-        t1 = null
         loop
             exitwhen lopa > countmelee
             CreateUnit(Player($B), 'n01R', 850. + dist, -8700., .0)
@@ -6421,7 +6278,6 @@ function Trig_Beorn_Den_HP_Check_Actions
         lopa = 1
         dist = 1.
         TimerStart(t, 1., true, function Trig_Beorn_Den_Shamans_HP_Check_Actions)
-        t = null
     endif
 endfunction
 function Trig_Beorn_Den_Create_Beorns2_Actions
@@ -6442,7 +6298,6 @@ function Trig_Beorn_Den_Create_Beorns2_Actions
             RandomUnitFromGroup(1, g)
             hero = FirstOfGroup(udg_GroupRandomUnitFromGroup)
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
-            u = null
             u = CreateUnit(Player($B), 'n01P', 70. + dist, -9000., 90.)
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\FeralSpirit\\feralspiritdone.mdl", GetUnitX(u), GetUnitY(u)))
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
@@ -6480,7 +6335,6 @@ function Trig_Beorn_Den_Create_Beorns_Actions
             RandomUnitFromGroup(1, g)
             hero = FirstOfGroup(udg_GroupRandomUnitFromGroup)
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
-            u = null
             u = CreateUnit(Player($B), 'n01P', 300., -8400. + dist, .0)
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\FeralSpirit\\feralspiritdone.mdl", GetUnitX(u), GetUnitY(u)))
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
@@ -6527,8 +6381,6 @@ function Trig_Start_Beorn_Den_5sec_Actions
     TimerStart(tbeorn2, 17., false, function Trig_Beorn_Den_Create_Beorns2_Actions)
     DestroyTimer(t5sec)
     FlushChildHashtable(udg_hash, h5sec)
-    t5sec = null
-    Picked = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -6620,8 +6472,6 @@ function Trig_Start_Beorn_Den_Check_Rects_Actions
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    t = null
-    Picked = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -6654,8 +6504,6 @@ function Trig_Start_Beorn_Den_Check_Alive_Units_Actions
         t = CreateTimer()
         TimerStart(t, 1., false, function Trig_Beorn_Den_end_Actions)
     endif
-    t = null
-    Picked = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -6713,8 +6561,6 @@ function Trig_Start_Beorn_Den_Actions
     SaveUnitHandle(udg_hash, hobl, 1, boss)
     TimerStart(tobl, 1., true, function Trig_Start_Beorn_Den_Check_Rects_Actions)
     TimerStart(talive, 1., true, function Trig_Start_Beorn_Den_Check_Alive_Units_Actions)
-    Picked = null
-    boss = null
     GroupClear(gruppa)
     DestroyGroup(gruppa)
 endfunction
@@ -6778,8 +6624,6 @@ function Trig_Beorn_Stomp_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    caster = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -7303,9 +7147,7 @@ function Trig_Duel_Timer_Dialog_Destroy_Actions
         AddHeroXP(hero2, xp, false)
         SetPlayerState(pd, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(pd, PLAYER_STATE_RESOURCE_GOLD) + gold)
     endif
-    rct = null
     DestroyTimer(t)
-    t = null
     FlushChildHashtable(udg_hash, ht)
 endfunction
 function Trig_Duel_Start_Fight_Actions
@@ -7612,9 +7454,7 @@ function Trig_Hero_Death_On_Duel_2secwait_Actions
     ExecuteFunc("Trig_Duel_Round_Actions")
     DestroyTimerDialog(td)
     DestroyTimer(tdialog)
-    rct = null
     DestroyTimer(t)
-    t = null
     FlushChildHashtable(udg_hash, ht)
 endfunction
 function Trig_Hero_Death_On_Duel_Actions
@@ -7862,8 +7702,6 @@ function Trig_go_mochiytb_portal_Actions
     endloop
     GroupClear(g2)
     DestroyGroup(g2)
-    g2 = null
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -8226,8 +8064,6 @@ function Trig_MobsAttackBase_Actions
     p[1] = null
     p[2] = null
     p[3] = null
-    mob = null
-    dammi = null
     udg_Wave_Progress_for_MultiBoard = udg_Wave_Progress_for_MultiBoard + 1
     MultiboardSetItemValueBJ(udg_MultiBoard, 3, udg_CountPlayers + 3, "|Cfffed312" + I2S(udg_Wave_Progress_for_MultiBoard) + "|r|cFF969696/|r|Cfffed3129|r")
     StartTimerBJ(udg_TimerMobsAttackBase, false, udg_Time_Before_Creeps_Spawn)
@@ -8398,7 +8234,6 @@ function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_Actions
         else
             SetTextTagVisibility(txt, false)
         endif
-        txt = null
         if pnumber <= 9 then
             udg_MultiBoard_Player_Kills_Count[pnumber] = udg_MultiBoard_Player_Kills_Count[pnumber] + 1
             MultiboardSetItemValueBJ(udg_MultiBoard, 3, udg_PlayerNumberInMB[pnumber], udg_ColorString[20] + I2S(udg_MultiBoard_Player_Kills_Count[pnumber]) + "|r")
@@ -8801,7 +8636,6 @@ function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Actions
             GroupRemoveUnit(g, Picked)
         endloop
     endif
-    creep = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -8980,7 +8814,6 @@ function Trig_InitSystem_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     DestroyGroup(g)
 endfunction
 function InitTrig_InitSystem
@@ -9049,10 +8882,6 @@ function Trig_Remove_Lightning_From_Staff_Of_Lightning_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    Picked = null
-    damaged = null
-    l = null
     RemoveLocation(locr)
     RemoveLocation(locd)
 endfunction
@@ -9063,10 +8892,8 @@ function Trig_Beorn_Rage_Remove_Effects_Actions
     effect ef
     ef = LoadEffectHandle(udg_hash, h, 2)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 3)
     DestroyEffect(ef)
-    ef = null
     SaveBoolean(udg_hash, GetHandleId(damaged), $84, false)
     SetAttackSpeedAbilityLevel(damaged, -50)
     SetAttackAbilityLevel(damaged, -$A)
@@ -9080,10 +8907,8 @@ function Trig_Blood_Bow_Remove_Effects_Actions
     unit damager = LoadUnitHandle(udg_hash, h, 2)
     effect ef = LoadEffectHandle(udg_hash, h, 3)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 4)
     DestroyEffect(ef)
-    ef = null
     SetAttackSpeedAbilityLevel(damager, -attackspeed)
     SetAttackAbilityLevel(damager, -R2I(attackspeed / 2))
     SaveInteger(udg_hash, GetHandleId(damager), $82, 0)
@@ -9171,13 +8996,11 @@ function Trig_Moon_Chackrum_Periodic_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         RandomUnitFromGroup(1, grup)
         target2 = FirstOfGroup(udg_GroupRandomUnitFromGroup)
         p = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         if target2 != null then
             x = GetUnitX(glaive)
             y = GetUnitY(glaive)
@@ -9206,15 +9029,9 @@ function Trig_Moon_Chackrum_Periodic_Actions
             SaveUnitHandle(udg_hash, h, $A, orb2)
             SaveEffectHandle(udg_hash, h, $B, ef2)
             SaveUnitHandle(udg_hash, h, $C, target2)
-            p = null
-            orb2 = null
-            ef2 = null
-            target2 = null
         else
             remove = true
         endif
-        target2 = null
-        p = null
         gdamage = null
     endif
     if count <= 0 or GetUnitState(target, UNIT_STATE_LIFE) < .405 then
@@ -9222,16 +9039,12 @@ function Trig_Moon_Chackrum_Periodic_Actions
     endif
     if remove then
         RemoveUnit(glaive)
-        glaive = null
         ef = LoadEffectHandle(udg_hash, h, $B)
         DestroyEffect(ef)
-        ef = null
         gdamage = LoadGroupHandle(udg_hash, h, 9)
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
         DestroyTimer(t)
-        Picked = null
         FlushChildHashtable(udg_hash, h)
     endif
 endfunction
@@ -9276,7 +9089,6 @@ function Trig_Stone_Armor_Periodic_Actions
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\AncientProtectorMissile\\AncientProtectorMissile.mdl", target, "chest"))
             DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\AncientProtectorMissile\\AncientProtectorMissile.mdl", GetUnitX(target), GetUnitY(target)))
             MoveUnit(target, .3, 600., 900., angle, .0, true)
-            caster = null
         endif
     else
         destroy = true
@@ -9285,7 +9097,6 @@ function Trig_Stone_Armor_Periodic_Actions
         RemoveUnit(dammi)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -9333,10 +9144,8 @@ function Trig_Wind_Bow_Remove_Attack_Speed_Actions
     unit damager = LoadUnitHandle(udg_hash, h, 2)
     effect ef = LoadEffectHandle(udg_hash, h, 3)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 4)
     DestroyEffect(ef)
-    ef = null
     SetAttackSpeedAbilityLevel(damager, -attackspeed)
     SaveTimerHandle(udg_hash, GetHandleId(damager), 92, null)
     FlushChildHashtable(udg_hash, h)
@@ -9387,15 +9196,10 @@ function Trig_Pancir_Iachera_Periodic_Actions
     if destroy then
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         KillUnit(dammi)
-        dammi = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    damaged = null
-    t = null
-    dammi = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -9443,19 +9247,14 @@ function Trig_Spirit_of_Absorption_Actions
         SetUnitTimeScale(dammi, 1.)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\OrbOfDeath\\OrbOfDeathMissile.mdl", x, y))
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\OrbOfDeath\\AnnihilationMissile.mdl", x, y))
         RemoveUnit(dammi)
-        dammi = null
         GroupClear(gdamage)
         DestroyGroup(gdamage)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    damager = null
-    t = null
-    dammi = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -9533,9 +9332,6 @@ function Trig_Triple_Strike_Move_And_Attack_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    damager = null
-    damaged = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -9608,7 +9404,6 @@ function Trig_Varmosar_Lightning_Destroy_Actions
     integer h = GetHandleId(t)
     lightning l = LoadLightningHandle(udg_hash, h, 1)
     DestroyLightning(l)
-    l = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -9821,7 +9616,6 @@ function Trig_AddDamage_Actions
             SetTextTagFadepoint(txt, .0)
             SetTextTagPermanent(txt, false)
             TimerStart(t, .04, false, function Trig_Trolls_Evasion_Salto_Actions)
-            t = null
             t = CreateTimer()
             h = GetHandleId(t)
             SaveUnitHandle(udg_hash, h, 1, damaged)
@@ -9841,7 +9635,6 @@ function Trig_AddDamage_Actions
                 i = 1
                 ef = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Bloodlust\\BloodlustTarget.mdl", damager, "hand, left")
                 SaveEffectHandle(udg_hash, h, 55, ef)
-                ef = null
                 ef = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Bloodlust\\BloodlustTarget.mdl", damager, "hand, right")
                 SaveEffectHandle(udg_hash, h, 56, ef)
                 ef = null
@@ -9939,7 +9732,6 @@ function Trig_AddDamage_Actions
             endif
             ef = AddSpecialEffectTarget("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile_mini.mdl", damager, "weapon")
             SaveEffectHandle(udg_hash, h, 6, ef)
-            ef = null
             ef = AddSpecialEffectTarget("Abilities\\Weapons\\ZigguratMissile\\ZigguratMissile.mdl", damager, "weapon")
             SaveEffectHandle(udg_hash, h, 7, ef)
             ef = null
@@ -10026,7 +9818,6 @@ function Trig_AddDamage_Actions
                 SaveReal(udg_hash, h, 2, r1)
                 TimerStart(t, .0, false, function Trig_Hil_Unit_Actions)
             endif
-            t = null
             t = CreateTimer()
             h = GetHandleId(t)
             if r3 <= 225. then
@@ -10149,7 +9940,6 @@ function Trig_AddDamage_Actions
                     if ef == null then
                         ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl", damager, "weapon")
                         SaveEffectHandle(udg_hash, GetHandleId(t), 3, ef)
-                        ef = null
                         ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl", damager, "chest")
                         SaveEffectHandle(udg_hash, GetHandleId(t), 4, ef)
                     endif
@@ -10288,7 +10078,6 @@ function Trig_AddDamage_Actions
                     SaveReal(udg_hash, hdr, 'p', .0)
                     ef = AddSpecialEffectTarget("Abilities\\Spells\\Human\\slow\\slowtarget.mdl", damager, "weapon")
                     SaveEffectHandle(udg_hash, hdr, 'r', ef)
-                    ef = null
                     ef = AddSpecialEffectTarget("Effects\\LifeHigh.mdx", damager, "weapon")
                     SaveEffectHandle(udg_hash, hdr, 's', ef)
                     ef = null
@@ -10317,7 +10106,6 @@ function Trig_AddDamage_Actions
                 DestroyEffect(AddSpecialEffectTarget("Effects\\DivineRage.mdx", damager, "weapon"))
                 ef = LoadEffectHandle(udg_hash, hdr, 'r')
                 DestroyEffect(ef)
-                ef = null
                 ef = LoadEffectHandle(udg_hash, hdr, 's')
                 DestroyEffect(ef)
                 ef = null
@@ -10416,7 +10204,6 @@ function Trig_AddDamage_Actions
             SaveUnitHandle(udg_hash, h, 1, damaged)
             SaveReal(udg_hash, h, 2, r3 * damage)
             TimerStart(t, .0, false, function Trig_Hil_Unit_Actions)
-            t = null
             t = CreateTimer()
             h = GetHandleId(t)
             angle = bj_RADTODEG * Atan2(yr - yd, xr - xd)
@@ -10462,7 +10249,6 @@ function Trig_AddDamage_Actions
             Picked = null
             GroupClear(g)
             DestroyGroup(g)
-            g = null
             RandomUnitFromGroup(2, g2)
             g = CreateGroup()
             GroupAddGroup(udg_GroupRandomUnitFromGroup, g)
@@ -10552,8 +10338,6 @@ function Trig_AddDamage_Actions
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\SentinelMissile\\SentinelMissile.mdl", damaged, "chest"))
                 DestroyEffect(AddSpecialEffectTarget("Effects\\BlueGlaivie.mdl", damaged, "chest"))
             endif
-            g = null
-            g2 = null
             g = CreateGroup()
             g2 = CreateGroup()
             GroupEnumUnitsInRange(g, xd, yd, 350., null)
@@ -10627,7 +10411,6 @@ function Trig_AddDamage_Actions
                     if ef == null then
                         ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl", damager, "weapon")
                         SaveEffectHandle(udg_hash, GetHandleId(t), 3, ef)
-                        ef = null
                         ef = AddSpecialEffectTarget("Effects\\Spellorb.mdl", damager, "origin")
                         SaveEffectHandle(udg_hash, GetHandleId(t), 4, ef)
                     endif
@@ -10652,7 +10435,6 @@ function Trig_AddDamage_Actions
             t = CreateTimer()
             ef = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\TrollBerserk\\HeadhunterWEAPONSLeft.mdl", damaged, "overhead")
             SaveEffectHandle(udg_hash, GetHandleId(t), 2, ef)
-            ef = null
             ef = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Bloodlust\\BloodlustTarget.mdl", damaged, "hand,left")
             SaveEffectHandle(udg_hash, GetHandleId(t), 3, ef)
             ef = null
@@ -10739,7 +10521,6 @@ function Trig_AddDamage_Actions
                 Picked = null
                 GroupClear(g)
                 DestroyGroup(g)
-                g = null
                 RandomUnitFromGroup(3, g2)
                 g = CreateGroup()
                 GroupAddGroup(udg_GroupRandomUnitFromGroup, g)
@@ -10777,7 +10558,6 @@ function Trig_AddDamage_Actions
                 g = null
                 GroupClear(g2)
                 DestroyGroup(g2)
-                g2 = null
                 Picked = null
             endif
         endif
@@ -10843,7 +10623,6 @@ function Trig_AddDamage_Actions
                     SetUnitLifeAndManaRegeneration(damaged, "life", 1)
                     SetArmorAbilityLevel(damaged, 1)
                     TimerStart(t, 5. * GetUnitAbilityLevel(damaged, 'A0P9'), false, function Trig_Remove_Bonus_Marshal_Armor_Actions)
-                    t = null
                 endif
             endif
             SaveInteger(udg_hash, hdd, $98, i)
@@ -10856,7 +10635,6 @@ function Trig_AddDamage_Actions
             if i == 2 then
                 ef = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\TrollBerserk\\HeadhunterWEAPONSLeft.mdl", damager, "hand,left")
                 SaveEffectHandle(udg_hash, hdr, $A8, ef)
-                ef = null
                 ef = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\TrollBerserk\\HeadhunterWEAPONSRight.mdl", damager, "weapon,right")
                 SaveEffectHandle(udg_hash, hdr, $A9, ef)
                 ef = null
@@ -10997,7 +10775,6 @@ function Trig_AddDamage_Actions
             if IsPlayerInForce(pr, players) == false then
                 ForceAddPlayer(players, pr)
             endif
-            t = null
             t = LoadTimerHandle(udg_hash, hdd, 73 + GetPlayerId(pr))
             if t == null then
                 t = CreateTimer()
@@ -11009,7 +10786,6 @@ function Trig_AddDamage_Actions
             SaveInteger(udg_hash, h, 3, hdd)
             TimerStart(t, 7., false, function Trig_AddDamage_Refresh_Creep_Assists_Actions)
             SaveForceHandle(udg_hash, hdd, 72, players)
-            players = null
             t = null
         endif
         if damage > 5. and GetUnitAbilityLevel(damaged, 'A09G') > 0 and GetRandomInt(1, 'd') <= 25 then
@@ -11192,21 +10968,14 @@ function Trig_AddDamage_Actions
                 h2 = GetHandleId(t2)
                 ef = LoadEffectHandle(udg_hash, h2, 4)
                 DestroyEffect(ef)
-                ef = null
                 ef = LoadEffectHandle(udg_hash, h2, 5)
                 DestroyEffect(ef)
-                ef = null
                 ef = LoadEffectHandle(udg_hash, h2, 6)
                 DestroyEffect(ef)
-                ef = null
                 SetAttackSpeedAbilityLevel(damaged, -LoadInteger(udg_hash, GetHandleId(damaged), $94))
                 FlushChildHashtable(udg_hash, h2)
                 DestroyTimer(t2)
-                t2 = null
-                u = null
-                p = null
                 DestroyGroup(g)
-                g = null
             endif
             t = CreateTimer()
             h = GetHandleId(t)
@@ -11265,7 +11034,6 @@ function Trig_AddDamage_Actions
             udg_IsMinimapPingGuardsAttacked = true
             t = CreateTimer()
             TimerStart(t, 6., false, function Trig_IsMinimapPingGuardsAttacked_Refresh_Actions)
-            t = null
         endif
         if damage > .0 then
             i = GetPlayerId(pr)
@@ -11292,7 +11060,6 @@ function Trig_AddDamage_Actions
     Picked = null
     GroupClear(gdamagefromdamaged)
     DestroyGroup(gdamagefromdamaged)
-    gdamagefromdamaged = null
     loop
         Picked = FirstOfGroup(gdamagefromdamager)
         exitwhen Picked == null
@@ -11303,7 +11070,6 @@ function Trig_AddDamage_Actions
         endif
         GroupRemoveUnit(gdamagefromdamager, Picked)
     endloop
-    Picked = null
     GroupClear(gdamagefromdamager)
     DestroyGroup(gdamagefromdamager)
 endfunction
@@ -11340,7 +11106,6 @@ function Trig_TimeTalisman_Actions
     UnitApplyTimedLife(dammi, 'BTLF', 1.)
     UnitAddAbility(dammi, 'A0QQ')
     IssueTargetOrderById(dammi, $D0085, target)
-    dammi = null
     if id == 'A0QI' then
         as = 30
     endif
@@ -11364,7 +11129,6 @@ function Trig_TimeTalisman_Actions
         SaveInteger(udg_hash, h, 2, as)
         SaveEffectHandle(udg_hash, h, 5, ef)
         TimerStart(t, 10., false, function Trig_TimeTalisman_Remove_Bonuses_Actions)
-        ef = null
     else
         SimError(GetOwningPlayer(caster), "На этого воина уже наложено заклинание: 'Обгоняя Время'.")
     endif
@@ -11409,7 +11173,6 @@ function Trig_Take_Paladin_Armor_Periodic_Wave_Move_Actions
         SetUnitScale(dammi, .6, .6, .6)
         ef = LoadEffectHandle(udg_hash, h, 3)
         DestroyEffect(ef)
-        ef = null
         if GetUnitState(target, UNIT_STATE_LIFE) > .405 then
             heal = LoadReal(udg_hash, h, 2)
             SetUnitState(target, UNIT_STATE_LIFE, GetUnitState(target, UNIT_STATE_LIFE) + heal)
@@ -11464,7 +11227,6 @@ function Trig_Take_Paladin_Armor_Periodic_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         RandomUnitFromGroup(1, grup)
         GroupAddGroup(udg_GroupRandomUnitFromGroup, g)
         target = FirstOfGroup(udg_GroupRandomUnitFromGroup)
@@ -11485,13 +11247,9 @@ function Trig_Take_Paladin_Armor_Periodic_Actions
             SaveEffectHandle(udg_hash, h2, 3, ef)
             SaveUnitHandle(udg_hash, h2, 4, dammi)
             TimerStart(t2, .03, true, function Trig_Take_Paladin_Armor_Periodic_Wave_Move_Actions)
-            ef = null
-            dammi = null
-            t2 = null
         endif
         GroupClear(g)
         DestroyGroup(g)
-        g = null
     endif
     if CountItemOfTypeOnUnit(hero, 'I02P') <= 0 then
         DestroyTimer(t)
@@ -11735,7 +11493,6 @@ function Trig_Armageddon_Staff_Periodic_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         SaveGroupHandle(udg_hash, h, 41, gdamage)
     else
         loop
@@ -11753,13 +11510,8 @@ function Trig_Armageddon_Staff_Periodic_Actions
         GroupClear(gdamage)
         DestroyGroup(gdamage)
     endif
-    t = null
-    caster = null
-    gdamage = null
-    p = null
     GroupClear(gdammi)
     DestroyGroup(gdammi)
-    gdammi = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -11790,7 +11542,6 @@ function Trig_Armageddon_Staff_Actions
         xt = GetLocationX(loc)
         yt = GetLocationY(loc)
         RemoveLocation(loc)
-        loc = null
     else
         xt = GetUnitX(GetSpellTargetUnit())
         yt = GetUnitY(GetSpellTargetUnit())
@@ -11891,7 +11642,6 @@ function Trig_Sargeras_Crown_Actions
         SaveInteger(udg_hash, h, 4, bonusint)
         SaveEffectHandle(udg_hash, h, 5, ef)
         TimerStart(t, time, false, function Trig_Sargeras_Crown_Remove_Bonuses_Actions)
-        ef = null
     else
         SimError(GetOwningPlayer(caster), "На этого героя уже наложено Благославление Саргераса.")
     endif
@@ -12181,7 +11931,6 @@ function Trig_Sorcerers_Talisman_Dead_Unit_Actions
             lop = lop + 1
         endloop
     endif
-    enemy = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -12305,15 +12054,8 @@ function Trig_Orc_Banner_Periodic_Actions
     else
         SaveGroupHandle(udg_hash, h, 2, gmain)
     endif
-    t = null
-    hero = null
-    gmain = null
-    it = null
-    p = null
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(g2)
     DestroyGroup(g2)
 endfunction
@@ -12372,7 +12114,6 @@ function Trig_Orc_Banner_Actions
     SaveInteger(udg_hash, h, 6, lvl)
     SaveItemHandle(udg_hash, h, 7, it)
     TimerStart(t, .3, true, function Trig_Orc_Banner_Periodic_Actions)
-    hero = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -12399,10 +12140,8 @@ function Trig_Devil_Axe_Remove_Stregnth_Actions
     SetHeroStr(caster, GetHeroStr(caster, false) - strenght, true)
     ef = LoadEffectHandle(udg_hash, h, 2)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 3)
     DestroyEffect(ef)
-    ef = null
     SaveBoolean(udg_hash, GetHandleId(caster), 99, false)
     SaveInteger(udg_hash, GetHandleId(caster), 'd', 0)
     DestroyTimer(t)
@@ -12420,10 +12159,8 @@ function Trig_Devil_Axe_Actions
     SaveUnitHandle(udg_hash, h, 1, caster)
     ef = AddSpecialEffectTarget("Effects\\EvilMissileofShadowyDOOMV2.mdx", caster, "weapon")
     SaveEffectHandle(udg_hash, h, 2, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Effects\\BloodCloudTarget.mdx", caster, "overhead")
     SaveEffectHandle(udg_hash, h, 3, ef)
-    ef = null
     SaveBoolean(udg_hash, GetHandleId(caster), 99, true)
     TimerStart(t, 30., false, function Trig_Devil_Axe_Remove_Stregnth_Actions)
 endfunction
@@ -12547,7 +12284,6 @@ function Trig_Kings_Armor_Remove_Buffs_Actions
     endloop
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -12596,9 +12332,6 @@ function Trig_Kings_Armor_Actions
     SaveGroupHandle(udg_hash, h, 2, g2)
     SaveInteger(udg_hash, h, 3, count)
     TimerStart(t, 10., false, function Trig_Kings_Armor_Remove_Buffs_Actions)
-    caster = null
-    p = null
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -12692,7 +12425,6 @@ function Trig_Archimagus_Staff_Periodic_Actions
             GroupAddGroup(gdammi, g)
             lopa = lopa + 1
             dammi = null
-            ef = null
         endloop
         loop
             Picked = FirstOfGroup(g)
@@ -12705,7 +12437,6 @@ function Trig_Archimagus_Staff_Periodic_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         SaveGroupHandle(udg_hash, h, 24, gdamage)
     else
         loop
@@ -12723,7 +12454,6 @@ function Trig_Archimagus_Staff_Periodic_Actions
         SetUnitScale(dammi, 4., 4., 1.)
         DestroyEffect(AddSpecialEffectTarget("Effects\\Fireworksblue.mdl", dammi, "chest"))
         DestroyEffect(AddSpecialEffectTarget("Effects\\Fireworksblue.mdl", dammi, "chest"))
-        dammi = null
         DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\NightElf\\NEDeathMedium\\NEDeath.mdl", xt, yt))
         DestroyEffect(AddSpecialEffect("Effects\\MagicStomp.mdl", xt, yt))
         loop
@@ -12737,19 +12467,13 @@ function Trig_Archimagus_Staff_Periodic_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
         GroupClear(gdamage)
         DestroyGroup(gdamage)
     endif
-    t = null
-    caster = null
-    gdamage = null
-    p = null
     GroupClear(gdammi)
     DestroyGroup(gdammi)
-    gdammi = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -12800,10 +12524,6 @@ function Trig_Archimagus_Staff_Actions
     SaveReal(udg_hash, h, 28, xt)
     SaveReal(udg_hash, h, 29, yt)
     TimerStart(t, .03, true, function Trig_Archimagus_Staff_Periodic_Actions)
-    caster = null
-    p = null
-    t = null
-    gdamage = null
     RemoveLocation(loc)
 endfunction
 function Trig_Archimagus_Staff_Conditions returns boolean
@@ -12858,11 +12578,7 @@ function Trig_Isidors_Scepter_Actions
     endloop
     SaveUnitHandle(udg_hash, h, 1, caster)
     TimerStart(t, .0, false, function Trig_Isidors_Scepter_Add_Mana_Caster_Actions)
-    caster = null
-    p = null
     RemoveLocation(loc)
-    loc = null
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -12905,8 +12621,6 @@ function Trig_Detached_Shield_Use_Remove_Agr_Actions
     DestroyEffect(ef)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    caster = null
     DestroyGroup(g)
     GroupClear(g)
 endfunction
@@ -12948,8 +12662,6 @@ function Trig_Detached_Shield_Use_Actions
     SaveInteger(udg_hash, h, 4, damage)
     SaveInteger(udg_hash, h, 5, armor)
     TimerStart(t, 7., false, function Trig_Detached_Shield_Use_Remove_Agr_Actions)
-    caster = null
-    p = null
     DestroyGroup(g)
     GroupClear(g)
 endfunction
@@ -12992,8 +12704,6 @@ function Trig_Cuirass_of_Invulnerable_Use2_Remove_Agr_Actions
     DestroyEffect(ef)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    caster = null
     DestroyGroup(g)
     GroupClear(g)
 endfunction
@@ -13035,8 +12745,6 @@ function Trig_Cuirass_of_Invulnerable_Use2_Actions
     SaveInteger(udg_hash, h, 4, damage)
     SaveInteger(udg_hash, h, 5, armor)
     TimerStart(t, 8., false, function Trig_Cuirass_of_Invulnerable_Use2_Remove_Agr_Actions)
-    caster = null
-    p = null
     DestroyGroup(g)
     GroupClear(g)
 endfunction
@@ -13138,7 +12846,6 @@ function Trig_Fire_Staff_Periodic_Actions
         SetUnitPosition(dammi, xdammi, ydammi)
         GroupEnumUnitsInRange(gdammi, xdammi, ydammi, 125., null)
         GroupAddGroup(gdammi, g)
-        dammi = null
         dammiangle = -dammiangle
         dammi = LoadUnitHandle(udg_hash, h, 3)
         xdammi = GetUnitX(dammi) + 15. * Cos((angle + dammiangle) * bj_DEGTORAD)
@@ -13146,7 +12853,6 @@ function Trig_Fire_Staff_Periodic_Actions
         SetUnitPosition(dammi, xdammi, ydammi)
         GroupEnumUnitsInRange(gdammi, xdammi, ydammi, 125., null)
         GroupAddGroup(gdammi, g)
-        dammi = null
         dammi = LoadUnitHandle(udg_hash, h, 2)
         xdammi = GetUnitX(dammi) + 13.2 * Cos(angle * bj_DEGTORAD)
         ydammi = GetUnitY(dammi) + 13.2 * Sin(angle * bj_DEGTORAD)
@@ -13187,13 +12893,8 @@ function Trig_Fire_Staff_Periodic_Actions
         GroupClear(gdamage)
         DestroyGroup(gdamage)
     endif
-    t = null
-    caster = null
-    gdamage = null
-    p = null
     GroupClear(gdammi)
     DestroyGroup(gdammi)
-    gdammi = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -13222,7 +12923,6 @@ function Trig_Fire_Staff_Actions
         xt = GetLocationX(loc)
         yt = GetLocationY(loc)
         RemoveLocation(loc)
-        loc = null
     else
         xt = GetUnitX(GetSpellTargetUnit())
         yt = GetUnitY(GetSpellTargetUnit())
@@ -13411,10 +13111,7 @@ function Trig_Astral_Staff_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    caster = null
-    p = null
     RemoveLocation(loc)
-    loc = null
     DestroyGroup(g)
     GroupClear(g)
 endfunction
@@ -13681,7 +13378,6 @@ function Trig_Glove_of_Midas_Periodic_Actions
             KillUnit(target)
             SetUnitVertexColor(target, 0, 0, 0, 0)
             PauseUnit(target, true)
-            p = null
         endif
     else
         destroy = true
@@ -13690,7 +13386,6 @@ function Trig_Glove_of_Midas_Periodic_Actions
         KillUnit(dammi)
         ef = LoadEffectHandle(udg_hash, h, 4)
         DestroyEffect(ef)
-        ef = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -13864,7 +13559,6 @@ function Trig_System_Personal_Items_Buy_Item_Actions
             DisplayTextToPlayer(GetLocalPlayer(), .0, .0, "|cff99ccffВНИМАНИЕ|r: ЛЮБОЙ предмет (даже сборный) вы можете купить |cFFFF0000Одним Нажатием|r (при достаточном количестве золота и места).")
             udg_Count_Item_Tips_Message[GetPlayerId(p) + 1] = udg_Count_Item_Tips_Message[GetPlayerId(p) + 1] + 1
         endif
-        it = null
     endif
 endfunction
 function InitTrig_System_Personal_Items_Buy_Item
@@ -14027,8 +13721,6 @@ function Trig_RedMarkToUnit_Actions
         SaveUnitHandle(udg_hash, h, 1, u)
         SaveUnitHandle(udg_hash, h, 2, mark)
         TimerStart(t, .1, true, function Trig_RedMarkToUnit_Periodic_Move_Actions)
-        mark = null
-        t = null
     endif
 endfunction
 function InitTrig_RedMarkToUnit
@@ -14247,8 +13939,6 @@ function Trig_PlayerEnterGameCommand_Actions
         PauseUnit(hero, true)
         SaveUnitHandle(udg_hash, GetHandleId(t), 1, hero)
         TimerStart(t, 15., false, function Trig_Unstuck_15sec_Actions)
-        hero = null
-        t = null
     endif
     if s == "-shh" or s == "-show hero hints" then
         end = false
@@ -14338,8 +14028,6 @@ function Trig_PlayerUseSpellGameCommand_Actions
         PauseUnit(hero, true)
         SaveUnitHandle(udg_hash, GetHandleId(t), 1, hero)
         TimerStart(t, 15., false, function Trig_Unstuck_Ability_15sec_Actions)
-        hero = null
-        t = null
     endif
     if id == 'A0MF' then
         end = false
@@ -14396,8 +14084,6 @@ function Trig_GuardsExorcistDead_Removes_Buffs_Actions
     endloop
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    Picked = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -14481,7 +14167,6 @@ function Trig_GuardsExorcistDead_Actions
         endloop
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         Picked = null
         g = CreateGroup()
         g2 = CreateGroup()
@@ -14500,10 +14185,8 @@ function Trig_GuardsExorcistDead_Actions
         h1 = GetHandleId(t1)
         SaveGroupHandle(udg_hash, h1, 1, g)
         TimerStart(t1, 10., false, function Trig_GuardsExorcistDead_Removes_Buffs_Actions)
-        t1 = null
         GroupClear(g2)
         DestroyGroup(g2)
-        g2 = null
         Picked = null
     endif
     if udg_CountGuardsExorcist <= 0 then
@@ -14897,16 +14580,12 @@ function Trig_Rune_PickedUp_End_Damage_Actions
     SetAttackAbilityLevel(hero, -damage)
     ef = LoadEffectHandle(udg_hash, h, 2)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 3)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 4)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 5)
     DestroyEffect(ef)
-    ef = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -14973,16 +14652,12 @@ function Trig_Rune_PickedUp_Actions
         SaveUnitHandle(udg_hash, h, 1, hero)
         ef = AddSpecialEffectTarget("Effects\\Prismatic Missile Fixed.mdl", hero, "hand,left")
         SaveEffectHandle(udg_hash, h, 2, ef)
-        ef = null
         ef = AddSpecialEffectTarget("Effects\\Prismatic Missile Fixed.mdl", hero, "hand,right")
         SaveEffectHandle(udg_hash, h, 3, ef)
-        ef = null
         ef = AddSpecialEffectTarget("Effects\\Prismatic Missile Fixed.mdl", hero, "weapon")
         SaveEffectHandle(udg_hash, h, 4, ef)
-        ef = null
         ef = AddSpecialEffectTarget("Effects\\Prismatic Missile Fixed.mdl", hero, "overhead")
         SaveEffectHandle(udg_hash, h, 5, ef)
-        ef = null
         SaveInteger(udg_hash, h, 6, damage)
         TimerStart(t, 20., false, function Trig_Rune_PickedUp_End_Damage_Actions)
         t = null
@@ -15004,8 +14679,6 @@ function Trig_Rune_PickedUp_Actions
         SetArmorAbilityLevel(hero, 50)
         SaveUnitHandle(udg_hash, h, 1, hero)
         TimerStart(t, 12., false, function Trig_Rune_PickedUp_End_Immunity_Actions)
-        t = null
-        dammi = null
     endif
     udg_Is_Rune_On_Position[runepos] = false
     RemoveItem(rune)
@@ -15146,7 +14819,6 @@ function Trig_Reincarnation_Skeletons_2sec_Actions
         SetUnitAnimation(u, "stand")
         IssuePointOrderById(u, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
     endif
-    u = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -15219,7 +14891,6 @@ function Trig_BossSkeletRaise2sec_Actions
         skelet = null
         lop = lop + 1
     endloop
-    caster = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -15329,16 +15000,13 @@ function Trig_Fire_Arrow_Move_Actions
             UnitApplyTimedLife(dammi, 'BTLF', 1.)
             UnitAddAbility(dammi, 'A0NG')
             IssueTargetOrderById(dammi, $D02B6, target)
-            dammi = null
         endif
-        p = null
         destroy = true
     endif
     if destroy then
         KillUnit(orb)
         ef = LoadEffectHandle(udg_hash, h, 4)
         DestroyEffect(ef)
-        ef = null
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
@@ -15430,7 +15098,6 @@ function Trig_Use_UnholyFrenzy_and_Fire_Arrow_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -15457,10 +15124,8 @@ function Trig_Use_UnholyFrenzy_and_Fire_Arrow_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gall)
     DestroyGroup(gall)
 endfunction
@@ -15486,7 +15151,6 @@ function Trig_Create_Tombstone_Wait_Actions
     IssuePointOrderById(zombie, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
     KillUnit(tomb)
     DestroyEffect(ef)
-    ef = null
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
@@ -15506,11 +15170,6 @@ function Trig_Create_Tombstone_Actions
     SaveEffectHandle(udg_hash, h, 2, ef)
     SaveReal(udg_hash, h, 3, angle)
     TimerStart(t, 4., false, function Trig_Create_Tombstone_Wait_Actions)
-    caster = null
-    t = null
-    tomb = null
-    ef = null
-    p = null
     RemoveLocation(loc)
 endfunction
 function Trig_Create_Tombstone_Conditions returns boolean
@@ -15548,11 +15207,8 @@ function Trig_ZombieExploadDeathMove_Actions
         ef = LoadEffectHandle(udg_hash, h, 3)
         DestroyEffect(ef)
         KillUnit(meat)
-        ef = null
-        meat = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        t = null
     else
         if IsTerrainPathable(xm + 20. * Cos(angle * bj_DEGTORAD), ym + 20. * Sin(angle * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) == false then
             SetUnitPosition(meat, xm + 20. * Cos(angle * bj_DEGTORAD), ym + 20. * Sin(angle * bj_DEGTORAD))
@@ -15606,7 +15262,6 @@ function Trig_ZombieExploadDeath_Actions
     endloop
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(grup)
     DestroyGroup(grup)
 endfunction
@@ -15673,19 +15328,15 @@ function Trig_Damned_Soul_move_Actions
         SetUnitScale(dammi, 1.2, 1.2, 1.2)
         DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\Possession\\PossessionMissile.mdl", dammi, "origin"))
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\DeathCoil\\DeathCoilSpecialArt.mdl", x, y))
-        dammi = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         KillUnit(soul)
         RemoveUnit(soul)
         GroupClear(g)
         DestroyGroup(g)
-        g = null
     endif
-    Picked = null
     GroupClear(grup)
     DestroyGroup(grup)
 endfunction
@@ -15709,7 +15360,6 @@ function Trig_Damned_Soul_Actions
         xt = GetLocationX(loc)
         yt = GetLocationY(loc)
         RemoveLocation(loc)
-        loc = null
     else
         xt = GetUnitX(GetSpellTargetUnit())
         yt = GetUnitY(GetSpellTargetUnit())
@@ -15793,7 +15443,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -15823,7 +15472,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -15853,7 +15501,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -15883,7 +15530,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -15913,7 +15559,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     if GetRandomInt(1, 40) == 1 and udg_Is_Fast_Wave_Start_On_Off == false then
         g2 = CreateGroup()
         GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev, g2)
@@ -15963,7 +15608,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -15993,7 +15637,6 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -16020,10 +15663,8 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gall)
     DestroyGroup(gall)
 endfunction
@@ -16045,7 +15686,6 @@ function Trig_Throw_Meat_Move2_Actions
         SetUnitAnimation(u, "stand")
         IssuePointOrderById(u, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
     endif
-    u = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -16084,12 +15724,9 @@ function Trig_Throw_Meat_Move_Actions
         SetUnitAnimation(zombie, "Birth")
         SaveUnitHandle(udg_hash, h2, 1, zombie)
         TimerStart(t2, 2.33, false, function Trig_Throw_Meat_Move2_Actions)
-        t2 = null
-        zombie = null
         RemoveUnit(dagger)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        caster = null
     endif
 endfunction
 function Trig_Throw_Meat_Actions
@@ -16169,10 +15806,6 @@ function Trig_Earth_Clap_WAIT_Actions
     DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl", xc, yc))
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    caster = null
-    t = null
-    dammi = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -16222,7 +15855,6 @@ function Trig_Ghoul_Jump_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
         RemoveRect(r)
-        r = null
     endif
 endfunction
 function Trig_Ghoul_Jump_Actions
@@ -16258,8 +15890,6 @@ function Trig_Ghoul_Jump_Actions
     SaveInteger(udg_hash, h, 5, R2I(dist / 15.))
     SaveReal(udg_hash, h, 6, angle)
     TimerStart(t, .03, true, function Trig_Ghoul_Jump_Move_Actions)
-    caster = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_Ghoul_Jump_Conditions returns boolean
@@ -16324,7 +15954,6 @@ function Trig_BurrowStrike_Move_Actions
             UnitApplyTimedLife(dammief, 'BTLF', 1.)
             SetUnitScale(dammief, 2., 2., 2.5)
             DestroyEffect(AddSpecialEffectTarget("Effects\\ImpaleMissTarget.mdl", dammief, "origin"))
-            dammief = null
         endif
         SaveInteger(udg_hash, h, 9, impale)
         r = Rect(x - 100., y - 100., x + 100., y + 100.)
@@ -16358,10 +15987,7 @@ function Trig_BurrowStrike_Move_Actions
         endloop
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         RemoveRect(r)
-        r = null
-        Picked = null
         SaveGroupHandle(udg_hash, h, 2, gdamage)
     endif
     if wait <= 0 and wait2 > 0 then
@@ -16435,9 +16061,6 @@ function Trig_BurrowStrike_Actions
     SetUnitAnimationByIndex(caster, 8)
     PauseUnit(caster, true)
     SetUnitAnimationByIndex(caster, 8)
-    caster = null
-    target = null
-    gdamage = null
     RemoveLocation(loc)
 endfunction
 function Trig_BurrowStrike_Conditions returns boolean
@@ -16505,7 +16128,6 @@ function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Gho
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -16535,7 +16157,6 @@ function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Gho
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -16565,7 +16186,6 @@ function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Gho
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -16595,7 +16215,6 @@ function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Gho
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -16626,7 +16245,6 @@ function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Gho
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -16653,10 +16271,8 @@ function Trig_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Gho
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gall)
     DestroyGroup(gall)
 endfunction
@@ -16741,13 +16357,10 @@ function Trig_Cocoon_periodic_Creation_Actions
             spider = CreateUnit(GetOwningPlayer(cocoon), 'n00R', GetUnitX(cocoon), GetUnitY(cocoon), GetUnitFacing(cocoon))
             IssuePointOrderById(spider, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
             DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Demon\\DemonLargeDeathExplode\\DemonLargeDeathExplode.mdl", GetUnitX(cocoon), GetUnitY(cocoon)))
-            spider = null
         endif
         KillUnit(cocoon)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        cocoon = null
-        t = null
     endif
 endfunction
 function Trig_Cocoon_Creation_Actions
@@ -16819,7 +16432,6 @@ function Trig_Holes_Of_Grave_Diggers_AttackBase_Actions
     SetUnitAnimation(spider, "stand")
     SetUnitMoveSpeed(spider, GetUnitDefaultMoveSpeed(spider))
     IssuePointOrderById(spider, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
-    spider = null
     FlushChildHashtable(udg_hash, hsp)
     DestroyTimer(tsp)
 endfunction
@@ -16846,20 +16458,14 @@ function Trig_Holes_Of_Grave_Diggers_periodic_Actions
         SetUnitMoveSpeed(spider, .0)
         SaveUnitHandle(udg_hash, hsp, 1, spider)
         TimerStart(tsp, 1., false, function Trig_Holes_Of_Grave_Diggers_AttackBase_Actions)
-        spider = null
-        tsp = null
     else
         dammi = LoadUnitHandle(udg_hash, h, 4)
         ef = LoadEffectHandle(udg_hash, h, 5)
         DestroyEffect(ef)
-        ef = null
         KillUnit(dammi)
-        dammi = null
         KillUnit(hole)
-        hole = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        t = null
     endif
 endfunction
 function Trig_Holes_Of_Grave_Diggers_Cast_Actions
@@ -16885,7 +16491,6 @@ function Trig_Holes_Of_Grave_Diggers_Cast_Actions
     SaveInteger(udg_hash, h, 6, check)
     SavePlayerHandle(udg_hash, h, 7, GetOwningPlayer(caster))
     TimerStart(t, 1.5, true, function Trig_Holes_Of_Grave_Diggers_periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Holes_Of_Grave_Diggers_Cast_Conditions returns boolean
@@ -16920,13 +16525,8 @@ function Trig_Nerub_Spider_Actions
     endif
     dammi = CreateUnit(p, 'n00Z', xt, yt, GetRandomReal(.0, 360.))
     IssuePointOrderById(dammi, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
-    dammi = null
     dammi = CreateUnit(p, 'n00Z', xt, yt, GetRandomReal(.0, 360.))
     IssuePointOrderById(dammi, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
-    dammi = null
-    caster = null
-    p = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_Nerub_Spider_Conditions returns boolean
@@ -16990,7 +16590,6 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17020,7 +16619,6 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17050,7 +16648,6 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17080,7 +16677,6 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17110,7 +16706,6 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17137,10 +16732,8 @@ function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_Posio
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gall)
     DestroyGroup(gall)
 endfunction
@@ -17190,9 +16783,6 @@ function Trig_Damned_Ents_Reincarnation_Recovery_Actions
     endloop
     TimerStart(t, 1.5, false, function Trig_Damned_Ents_Reincarnation_End_Actions)
     RemoveUnit(ent)
-    t = null
-    ent = null
-    damnedent = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -17311,11 +16901,7 @@ function Trig_Rage_of_Decay_periodic_Actions
         DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\NightElf\\NECancelDeath\\NECancelDeath.mdl", x, y))
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        t = null
     endif
-    t = null
-    caster = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -17421,10 +17007,8 @@ function Trig_Troll_Dead_Remove_Bugs_Actions
     integer h = GetHandleId(GetDyingUnit())
     effect ef = LoadEffectHandle(udg_hash, h, 55)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 56)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 57)
     DestroyEffect(ef)
 endfunction
@@ -17479,14 +17063,9 @@ function Trig_Boss_Troll_Entangle_Throw_periodic_Actions
         endloop
         GroupClear(g)
         DestroyGroup(g)
-        g = null
-        Picked = null
-        p = null
         ef = LoadEffectHandle(udg_hash, h, 4)
         DestroyEffect(ef)
-        ef = null
         KillUnit(entangle)
-        entangle = null
         DestroyTimer(t)
     endif
 endfunction
@@ -17513,7 +17092,6 @@ function Trig_Boss_Troll_Entangle_Throw_Actions
     SaveUnitHandle(udg_hash, h, 3, entangle)
     SaveEffectHandle(udg_hash, h, 4, ef)
     TimerStart(t, .04, true, function Trig_Boss_Troll_Entangle_Throw_periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Boss_Troll_Entangle_Throw_Conditions returns boolean
@@ -17688,9 +17266,6 @@ function Trig_Metka_Dreneev_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    caster = null
-    target = null
-    p = null
     DestroyGroup(g)
 endfunction
 function Trig_Metka_Dreneev_Conditions returns boolean
@@ -17754,13 +17329,10 @@ function Trig_Fast_Attack_Actions
     SetUnitTimeScale(caster, 2.)
     ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl", caster, "origin")
     SaveEffectHandle(udg_hash, h, 8, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl", caster, "chest")
     SaveEffectHandle(udg_hash, h, 9, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl", caster, "head")
     SaveEffectHandle(udg_hash, h, $A, ef)
-    ef = null
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveUnitHandle(udg_hash, h, 4, target)
     SaveInteger(udg_hash, h, 2, 0)
@@ -17854,7 +17426,6 @@ function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17884,7 +17455,6 @@ function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17914,7 +17484,6 @@ function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17944,7 +17513,6 @@ function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     g = CreateGroup()
     GroupToGroup(gall, g)
     loop
@@ -17971,10 +17539,8 @@ function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gall)
     DestroyGroup(gall)
 endfunction
@@ -17994,10 +17560,8 @@ function Trig_Blink_Strike_Remove_Buff_Actions
     effect ef
     ef = LoadEffectHandle(udg_hash, h, 2)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 3)
     DestroyEffect(ef)
-    ef = null
     SetAttackSpeedAbilityLevel(caster, -$C8)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
@@ -18019,10 +17583,8 @@ function Trig_Blink_Strike_Actions
     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\DeathandDecay\\DeathandDecayDamage.mdl", target, "origin"))
     ef = AddSpecialEffectTarget("Abilities\\Weapons\\DruidoftheTalonMissile\\DruidoftheTalonMissile.mdl", caster, "hand,left")
     SaveEffectHandle(udg_hash, h, 2, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Weapons\\DruidoftheTalonMissile\\DruidoftheTalonMissile.mdl", caster, "weapon")
     SaveEffectHandle(udg_hash, h, 3, ef)
-    ef = null
     SaveUnitHandle(udg_hash, h, 1, caster)
     TimerStart(t, 2., false, function Trig_Blink_Strike_Remove_Buff_Actions)
 endfunction
@@ -18211,13 +17773,6 @@ function Trig_Black_Hole_Periodic_Actions
             RemoveUnit(dammi)
         endif
     endif
-    t = null
-    caster = null
-    dammi = null
-    ef = null
-    gdamage = null
-    Picked = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -18265,7 +17820,6 @@ function Trig_Black_Hole_Actions
     SaveReal(udg_hash, h, 9, y)
     SaveReal(udg_hash, h, 35, periodicdamage)
     TimerStart(t, .03, true, function Trig_Black_Hole_Periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Black_Hole_Conditions returns boolean
@@ -18513,18 +18067,11 @@ function Trig_Astral_Dispersal_Periodic_Actions
         PauseUnit(caster, false)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
-    dammi = null
     RemoveRect(r)
 endfunction
 function Trig_Astral_Dispersal_Actions
@@ -18565,8 +18112,6 @@ function Trig_Astral_Dispersal_Actions
     SaveReal(udg_hash, h, 6, angle)
     SaveEffectHandle(udg_hash, h, 7, ef)
     TimerStart(t, .03, true, function Trig_Astral_Dispersal_Periodic_Actions)
-    caster = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_Astral_Dispersal_Conditions returns boolean
@@ -18649,25 +18194,16 @@ function Trig_Infernal_Ram_Periodic_Actions
         PauseUnit(caster, false)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         ef = LoadEffectHandle(udg_hash, h, 8)
         DestroyEffect(ef)
-        ef = null
         GroupClear(gdamage)
         DestroyGroup(gdamage)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
         IssuePointOrderById(caster, $D0079, x + 50. * Cos(face * bj_DEGTORAD), y + 50. * Sin(face * bj_DEGTORAD))
     endif
-    t = null
-    caster = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gdamage = null
-    p = null
-    Picked = null
-    dammi = null
     RemoveRect(r)
 endfunction
 function Trig_Infernal_Ram_Actions
@@ -18708,12 +18244,9 @@ function Trig_Infernal_Ram_Actions
     SaveReal(udg_hash, h, 6, angle)
     ef = AddSpecialEffectTarget("Environment\\LargeBuildingFire\\LargeBuildingFire1.mdl", caster, "chest")
     SaveEffectHandle(udg_hash, h, 7, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Environment\\LargeBuildingFire\\LargeBuildingFire1.mdl", caster, "head")
     SaveEffectHandle(udg_hash, h, 8, ef)
     TimerStart(t, .03, true, function Trig_Infernal_Ram_Periodic_Actions)
-    caster = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_Infernal_Ram_Conditions returns boolean
@@ -18758,11 +18291,7 @@ function Trig_Fiery_Blow_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    caster = null
     RemoveLocation(loc)
-    loc = null
-    dammi = null
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -18834,7 +18363,6 @@ function Trig_Bloody_Jump_Periodic_Actions
             SetUnitAnimationByIndex(dammivoid, 6)
             SaveUnitHandle(udg_hash, hvoid, 1, dammivoid)
             TimerStart(tvoid, .7, false, function Trig_Bloody_Jump_Delete_Dammi_Actions)
-            tvoid = null
             dammivoid = null
             DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl", dammivoid, "chest"))
             DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodPeasant.mdl", GetUnitX(caster), GetUnitY(caster)))
@@ -18855,7 +18383,6 @@ function Trig_Bloody_Jump_Periodic_Actions
                 UnitApplyTimedLife(dammi, 'BTLF', 1.)
                 UnitAddAbility(dammi, 'A0GN')
                 IssueTargetOrderById(dammi, $D006B, Picked)
-                dammi = null
                 dammi = CreateUnit(p, 'h00U', xnew, ynew, .0)
                 UnitApplyTimedLife(dammi, 'BTLF', 1.)
                 UnitAddAbility(dammi, 'A0GO')
@@ -18878,15 +18405,8 @@ function Trig_Bloody_Jump_Periodic_Actions
         DestroyTimer(t)
         IssueImmediateOrderById(caster, $D0080)
     endif
-    t = null
-    caster = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    gdamage = null
-    p = null
-    Picked = null
-    dammi = null
     RemoveRect(r)
 endfunction
 function Trig_Bloody_Jump_Actions
@@ -18925,8 +18445,6 @@ function Trig_Bloody_Jump_Actions
     SaveReal(udg_hash, h, 4, angle)
     SaveGroupHandle(udg_hash, h, 5, gdamage)
     TimerStart(t, .03, true, function Trig_Bloody_Jump_Periodic_Actions)
-    caster = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_Bloody_Jump_Conditions returns boolean
@@ -18949,13 +18467,10 @@ function Trig_Blood_Absorption_Destroy_Effects_Actions
     effect ef
     ef = LoadEffectHandle(udg_hash, h, 1)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 2)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 3)
     DestroyEffect(ef)
-    ef = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -18976,13 +18491,10 @@ function Trig_Blood_Absorption_Actions
     DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl", caster, "chest"))
     ef = AddSpecialEffect("Abilities\\Spells\\Items\\VampiricPotion\\VampPotionCaster.mdl", x + radius * Cos(120. * bj_DEGTORAD), y + radius * Sin(120. * bj_DEGTORAD))
     SaveEffectHandle(udg_hash, h, 1, ef)
-    ef = null
     ef = AddSpecialEffect("Abilities\\Spells\\Items\\VampiricPotion\\VampPotionCaster.mdl", x + radius * Cos(240. * bj_DEGTORAD), y + radius * Sin(240. * bj_DEGTORAD))
     SaveEffectHandle(udg_hash, h, 2, ef)
-    ef = null
     ef = AddSpecialEffect("Abilities\\Spells\\Items\\VampiricPotion\\VampPotionCaster.mdl", x + radius * Cos(360. * bj_DEGTORAD), y + radius * Sin(360. * bj_DEGTORAD))
     SaveEffectHandle(udg_hash, h, 3, ef)
-    ef = null
     TimerStart(t, 1.2, false, function Trig_Blood_Absorption_Destroy_Effects_Actions)
     SetUnitState(caster, UNIT_STATE_LIFE, GetUnitState(caster, UNIT_STATE_LIFE) + heal)
     GroupEnumUnitsInRange(g, x, y, radius, null)
@@ -18998,8 +18510,6 @@ function Trig_Blood_Absorption_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    caster = null
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -19248,8 +18758,6 @@ function Trig_the_creation_of_the_image_Actions
     PauseUnit(dammi, true)
     UnitApplyTimedLife(dammi, 'BTLF', 1.85)
     SetUnitAnimation(dammi, "Spell Slam")
-    dammi = null
-    u = null
     RemoveLocation(locs)
 endfunction
 function InitTrig_the_creation_of_the_image
@@ -19368,7 +18876,6 @@ function Trig_Breathoffire_Actions
     SaveReal(udg_hash, h, 4, yt)
     SaveBoolean(udg_hash, h, 5, first)
     TimerStart(t, .04, true, function Trig_Breathoffire_Periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Breathoffire_Conditions returns boolean
@@ -19429,7 +18936,6 @@ function Trig_Fire_Explosions_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -19446,7 +18952,6 @@ function Trig_Fire_Explosions_Actions
     SaveReal(udg_hash, h, 3, yt)
     SaveReal(udg_hash, h, 4, damage)
     TimerStart(t, .2, true, function Trig_Fire_Explosions_Periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Fire_Explosions_Conditions returns boolean
@@ -19476,7 +18981,6 @@ function Trig_BossStomp_Remove_DisArmor_Actions
     endloop
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
 endfunction
@@ -19517,9 +19021,6 @@ function Trig_BossStomp_Actions
     endloop
     SaveGroupHandle(udg_hash, h, 1, gdamage)
     TimerStart(t, 12., false, function Trig_BossStomp_Remove_DisArmor_Actions)
-    caster = null
-    t = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -19575,18 +19076,12 @@ function Trig_Mark_of_Fire_Periodic_Actions
         endloop
         GroupClear(g)
         DestroyGroup(g)
-        g = null
-        p = null
-        Picked = null
         ef = LoadEffectHandle(udg_hash, h, 3)
         DestroyEffect(ef)
-        ef = null
         ef = LoadEffectHandle(udg_hash, h, 5)
         DestroyEffect(ef)
-        ef = null
         ef = LoadEffectHandle(udg_hash, h, 6)
         DestroyEffect(ef)
-        ef = null
         RemoveUnit(dammi)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
@@ -19607,15 +19102,11 @@ function Trig_Mark_of_Fire_Actions
     SaveInteger(udg_hash, h, 4, wait)
     ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Doom\\DoomTarget.mdl", dammi, "origin")
     SaveEffectHandle(udg_hash, h, 3, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Doom\\DoomTarget.mdl", dammi, "origin")
     SaveEffectHandle(udg_hash, h, 5, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Spells\\Other\\Doom\\DoomTarget.mdl", dammi, "origin")
     SaveEffectHandle(udg_hash, h, 6, ef)
-    ef = null
     TimerStart(t, .03, true, function Trig_Mark_of_Fire_Periodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Mark_of_Fire_Conditions returns boolean
@@ -19912,7 +19403,6 @@ function Trig_Opening_Streams_unit_Actions
         DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodFootman.mdl", pilot, "origin"))
         SetUnitPathing(pilot, true)
         RemoveRect(r)
-        r = null
         FlushChildHashtable(udg_hash, ht)
         DestroyTimer(tu)
     endif
@@ -20054,8 +19544,6 @@ function Trig_Opening_Streams_Actions
     SaveInteger(udg_hash, hper, 4, wait)
     SaveReal(udg_hash, hper, 5, damage)
     TimerStart(tper, .04, true, function Trig_Opening_Streams_periodic_Actions)
-    caster = null
-    p = null
     RemoveLocation(loc)
 endfunction
 function Trig_Opening_Streams_Conditions returns boolean
@@ -20145,8 +19633,6 @@ function Trig_water_explosion_periodic_Actions
     else
         TimerStart(t, .75, false, function Trig_water_explosion_periodic_Actions)
     endif
-    t = null
-    caster = null
     GroupClear(gmain)
     DestroyGroup(gmain)
 endfunction
@@ -20186,8 +19672,6 @@ function Trig_water_explosion_Actions
     SaveReal(udg_hash, h, 5, damage)
     SaveReal(udg_hash, h, 6, stuntime)
     TimerStart(t, .06, false, function Trig_water_explosion_periodic_Actions)
-    t = null
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_water_explosion_Conditions returns boolean
@@ -20283,7 +19767,6 @@ function Trig_Tsunami_periodic_Actions
         endloop
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -20347,8 +19830,6 @@ function Trig_Tsunami_Actions
     SaveBoolean(udg_hash, h, 5, create)
     SaveGroupHandle(udg_hash, h, 4, g)
     TimerStart(t, .04, true, function Trig_Tsunami_periodic_Actions)
-    caster = null
-    p = null
     RemoveLocation(loc)
 endfunction
 function Trig_Tsunami_Conditions returns boolean
@@ -20536,15 +20017,8 @@ function Trig_Ram_Board_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    gdamage = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
-    dammi = null
     RemoveRect(r)
 endfunction
 function Trig_Ram_Board_Actions
@@ -20602,7 +20076,6 @@ function Trig_Ram_Board_Actions
             SetUnitAbilityLevel(caster, 'A0EZ', lvl)
             CreateTexttag("|cFFFF4B00Refresh Ability|r", .023, $FF, x - 75., y, .0, .0, .035, 3.5)
         endif
-        tstuck = null
     endif
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveGroupHandle(udg_hash, h, 2, gdamage)
@@ -20611,9 +20084,6 @@ function Trig_Ram_Board_Actions
     SaveInteger(udg_hash, h, 5, R2I(dist / 15.))
     SaveReal(udg_hash, h, 6, angle)
     TimerStart(t, .03, true, function Trig_Ram_Board_Move_Actions)
-    caster = null
-    target = null
-    gdamage = null
     RemoveLocation(loc)
 endfunction
 function Trig_Ram_Board_Conditions returns boolean
@@ -20695,8 +20165,6 @@ function Trig_Warcry_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    caster = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -20824,15 +20292,8 @@ function Trig_Axe_Throw_move_Actions
         RemoveUnit(dammi)
         GroupClear(g)
         DestroyGroup(g)
-        g = null
     endif
-    Picked = null
     DestroyGroup(grup)
-    grup = null
-    t = null
-    axe = null
-    g = null
-    dammi = null
     RemoveRect(r)
 endfunction
 function Trig_Axe_Throw_Actions
@@ -20855,7 +20316,6 @@ function Trig_Axe_Throw_Actions
         xt = GetLocationX(loc)
         yt = GetLocationY(loc)
         RemoveLocation(loc)
-        loc = null
     else
         xt = GetUnitX(GetSpellTargetUnit())
         yt = GetUnitY(GetSpellTargetUnit())
@@ -20948,13 +20408,10 @@ function Trig_Violent_Roar_periodic
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
     else
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
     DestroyGroup(g)
 endfunction
 function Trig_Violent_Roar_Actions
@@ -21062,9 +20519,6 @@ function Trig_Learn_Spell_Rage_Actions
         SaveTextTagHandle(udg_hash, h, 2, txt)
         SaveBoolean(udg_hash, h, 3, true)
         TimerStart(t, .03, true, function Trig_Learn_Spell_Rage_Actions_Timer)
-        t = null
-        hero = null
-        txt = null
     endif
 endfunction
 function Trig_Learn_Spell_Rage_Conditions returns boolean
@@ -21285,13 +20739,8 @@ function Trig_Reflection_perodic_Actions
         DestroyTimer(t)
         RemoveUnit(LoadUnitHandle(udg_hash, GetHandleId(caster), 'u'))
     endif
-    t = null
-    caster = null
-    r = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
 endfunction
@@ -21313,7 +20762,6 @@ function Trig_Reflection_Actions
     AddProgressBar(caster, 215. + 1.5 * lvl, .9 + .1 * lvl, .3 * wait, false, true, 'u', $B4, $96, $AF)
     SetUnitVertexColor(caster, $C8, $C8, $C8, 'd')
     TimerStart(t, .3, true, function Trig_Reflection_perodic_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Reflection_Conditions returns boolean
@@ -21608,9 +21056,6 @@ function Trig_Dissection_Periodic_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    gdamage = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -21655,10 +21100,8 @@ function Trig_Dissection_Actions
     endif
     ef = AddSpecialEffectTarget("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile_mini.mdl", caster, "weapon")
     SaveEffectHandle(udg_hash, h, 7, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Weapons\\ZigguratMissile\\ZigguratMissile.mdl", caster, "weapon")
     SaveEffectHandle(udg_hash, h, 8, ef)
-    ef = null
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveReal(udg_hash, h, 2, xt)
     SaveReal(udg_hash, h, 3, yt)
@@ -21671,10 +21114,6 @@ function Trig_Dissection_Actions
     SaveReal(udg_hash, h, $C, periodicdamage)
     UnitPeriodicPostionMove(caster, .02, jumps * .075)
     TimerStart(t, .075, true, function Trig_Dissection_Periodic_Move_Actions)
-    caster = null
-    gdamage = null
-    t = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_Dissection_Conditions returns boolean
@@ -21721,12 +21160,9 @@ function Trig_Whirlwind_Periodic_Damage_Actions
     else
         ef = LoadEffectHandle(udg_hash, h, 4)
         DestroyEffect(ef)
-        ef = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -21853,7 +21289,6 @@ function Trig_Imboweling_Periodic_Damage_Actions
                 endif
                 GroupRemoveUnit(g, Picked)
             endloop
-            Picked = null
             DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl", xc + 100. * Cos(anglejump * bj_DEGTORAD), yc + 100. * Sin(anglejump * bj_DEGTORAD)))
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Thunderclap\\ThunderClapCaster.mdl", xc + 100. * Cos(anglejump * bj_DEGTORAD), yc + 100. * Sin(anglejump * bj_DEGTORAD)))
             TimerStart(t, .1, false, function Trig_Imboweling_Periodic_Damage_Actions)
@@ -21874,9 +21309,6 @@ function Trig_Imboweling_Periodic_Damage_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    gdamage = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -21909,10 +21341,8 @@ function Trig_Imboweling_Actions
     endif
     ef = AddSpecialEffectTarget("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile_mini.mdl", caster, "weapon")
     SaveEffectHandle(udg_hash, h, $A, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Weapons\\ZigguratMissile\\ZigguratMissile.mdl", caster, "weapon")
     SaveEffectHandle(udg_hash, h, $B, ef)
-    ef = null
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveReal(udg_hash, h, 2, xt)
     SaveReal(udg_hash, h, 3, yt)
@@ -21924,9 +21354,6 @@ function Trig_Imboweling_Actions
     SaveInteger(udg_hash, h, 9, jumps)
     UnitPeriodicPostionMove(caster, .02, jumps * .1 + 1.5)
     TimerStart(t, .1, false, function Trig_Imboweling_Periodic_Damage_Actions)
-    caster = null
-    gdamage = null
-    t = null
     RemoveLocation(loc)
 endfunction
 function Trig_Imboweling_Conditions returns boolean
@@ -22030,15 +21457,12 @@ function Trig_Thundercloud_move_Actions
             RemoveLocation(locz)
             locz = null
         endloop
-        l = null
         locz = Location(xt, yt)
         l = AddLightningEx("FORK", true, xu, yu, 425. + GetLocationZ(loccloudz), xp, yp, -50. + GetLocationZ(locz))
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl", xp, yp))
         DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Bolt\\BoltImpact.mdl", xp, yp))
         SaveLightningHandle(udg_hash, hl, 5, l)
-        l = null
         RemoveLocation(locz)
-        locz = null
         g = CreateGroup()
         GroupEnumUnitsInRange(g, xp, yp, $E1, null)
         loop
@@ -22059,25 +21483,18 @@ function Trig_Thundercloud_move_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         TimerStart(tl, .6, false, function Trig_Thundercloud_lightning_Actions)
         xp = x + GetRandomReal(200., 250.) * Cos((stage * 120. + angle) * bj_DEGTORAD)
         yp = y + GetRandomReal(200., 250.) * Sin((stage * 120. + angle) * bj_DEGTORAD)
         SaveReal(udg_hash, h, 8, xp)
         SaveReal(udg_hash, h, 9, yp)
-        tl = null
-        Picked = null
         DestroyGroup(g)
-        g = null
         if stage >= 4 then
             efcloud = LoadEffectHandle(udg_hash, h, 6)
             DestroyEffect(efcloud)
-            efcloud = null
             KillUnit(cloud)
-            cloud = null
             FlushChildHashtable(udg_hash, h)
             DestroyTimer(t)
-            t = null
         endif
     else
         between = bj_RADTODEG * Atan2(yp - yu, xp - xu)
@@ -22088,18 +21505,11 @@ function Trig_Thundercloud_move_Actions
         else
             efcloud = LoadEffectHandle(udg_hash, h, 6)
             DestroyEffect(efcloud)
-            efcloud = null
             KillUnit(cloud)
-            cloud = null
             FlushChildHashtable(udg_hash, h)
             DestroyTimer(t)
-            t = null
         endif
     endif
-    t = null
-    cloud = null
-    caster = null
-    p = null
     RemoveLocation(loccloudz)
 endfunction
 function Trig_Thundercloud_Actions
@@ -22151,8 +21561,6 @@ function Trig_Thundercloud_Actions
     SaveReal(udg_hash, h, $A, damage)
     SavePlayerHandle(udg_hash, h, $B, p)
     TimerStart(t, .04, true, function Trig_Thundercloud_move_Actions)
-    caster = null
-    caster2 = null
     RemoveLocation(loc)
 endfunction
 function Trig_Thundercloud_Conditions returns boolean
@@ -22232,7 +21640,6 @@ function Trig_Power_of_Lightnings_periodic_Actions
         lop = 1
         wef = LoadEffectHandle(udg_hash, h, $E)
         DestroyEffect(wef)
-        wef = null
         KillUnit(ward)
         loop
             exitwhen lop > count
@@ -22247,7 +21654,6 @@ function Trig_Power_of_Lightnings_periodic_Actions
         endloop
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        t = null
     endif
     SaveInteger(udg_hash, h, $B, stage)
     lop = 1
@@ -22257,8 +21663,6 @@ function Trig_Power_of_Lightnings_periodic_Actions
         l[lop] = null
         lop = lop + 1
     endloop
-    t = null
-    ward = null
     RemoveLocation(locwardz)
 endfunction
 function Trig_Power_of_Lightnings_Actions
@@ -22332,13 +21736,9 @@ function Trig_Power_of_Lightnings_Actions
         ef[lop] = null
         lop = lop + 1
     endloop
-    caster = null
     RemoveLocation(loc)
-    loc = null
-    ward = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(grup)
     DestroyGroup(grup)
 endfunction
@@ -22398,8 +21798,6 @@ function Trig_Electric_Field_periodic_lightning_move_Actions
         FlushChildHashtable(udg_hash, hl)
         DestroyTimer(tl)
     endif
-    tl = null
-    caster = null
     RemoveLocation(loccasterz)
 endfunction
 function Trig_Electric_Field_periodic_Actions
@@ -22465,16 +21863,10 @@ function Trig_Electric_Field_periodic_Actions
         SaveInteger(udg_hash, hl, 22, count)
         TimerStart(tl, .04, true, function Trig_Electric_Field_periodic_lightning_move_Actions)
         RemoveLocation(loccasterz)
-        loccasterz = null
-        tl = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         GroupClear(grup)
         DestroyGroup(grup)
-        grup = null
-        Picked = null
-        target = null
     endif
 endfunction
 function Trig_Learn_Skill_Electric_Field_Actions
@@ -22567,15 +21959,12 @@ function Trig_Thundercloud2_move_Actions
             RemoveLocation(locz)
             locz = null
         endloop
-        l = null
         locz = Location(xt, yt)
         l = AddLightningEx("FORK", true, xu, yu, 425. + GetLocationZ(loccloudz), xp, yp, -50. + GetLocationZ(locz))
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl", xp, yp))
         DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Bolt\\BoltImpact.mdl", xp, yp))
         SaveLightningHandle(udg_hash, hl, 5, l)
-        l = null
         RemoveLocation(locz)
-        locz = null
         g = CreateGroup()
         GroupEnumUnitsInRange(g, xp, yp, $E1, null)
         loop
@@ -22596,25 +21985,18 @@ function Trig_Thundercloud2_move_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         TimerStart(tl, .6, false, function Trig_Thundercloud_lightning2_Actions)
         xp = x + GetRandomReal(200., 250.) * Cos((stage * 120. + angle) * bj_DEGTORAD)
         yp = y + GetRandomReal(200., 250.) * Sin((stage * 120. + angle) * bj_DEGTORAD)
         SaveReal(udg_hash, h, 8, xp)
         SaveReal(udg_hash, h, 9, yp)
-        tl = null
-        Picked = null
         DestroyGroup(g)
-        g = null
         if stage >= 4 then
             efcloud = LoadEffectHandle(udg_hash, h, 6)
             DestroyEffect(efcloud)
-            efcloud = null
             KillUnit(cloud)
-            cloud = null
             FlushChildHashtable(udg_hash, h)
             DestroyTimer(t)
-            t = null
         endif
     else
         between = bj_RADTODEG * Atan2(yp - yu, xp - xu)
@@ -22625,18 +22007,11 @@ function Trig_Thundercloud2_move_Actions
         else
             efcloud = LoadEffectHandle(udg_hash, h, 6)
             DestroyEffect(efcloud)
-            efcloud = null
             KillUnit(cloud)
-            cloud = null
             FlushChildHashtable(udg_hash, h)
             DestroyTimer(t)
-            t = null
         endif
     endif
-    t = null
-    cloud = null
-    caster = null
-    p = null
     RemoveLocation(loccloudz)
 endfunction
 function Trig_Storm_periodic_Actions
@@ -22699,11 +22074,6 @@ function Trig_Storm_periodic_Actions
         TimerStart(t2, .04, true, function Trig_Thundercloud2_move_Actions)
         caster = null
         RemoveLocation(loc)
-        loc = null
-        cloud = null
-        efcloud = null
-        t2 = null
-        p = null
         DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Purge\\PurgeBuffTarget.mdl", caster, "origin"))
         DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\Bolt\\BoltImpact.mdl", caster, "origin"))
         DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Orc\\LightningBolt\\LightningBoltMissile.mdl", caster, "overhead"))
@@ -22950,18 +22320,11 @@ function Trig_Release_of_Arrows_periodic_Actions
         endloop
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        t = null
     endif
-    t = null
-    caster = null
-    gdamage = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gr)
     DestroyGroup(gr)
 endfunction
@@ -23064,8 +22427,6 @@ function Trig_Release_of_Arrows_Actions
     SaveInteger(udg_hash, h, 24, abiltype)
     SaveGroupHandle(udg_hash, h, 25, gdamage)
     TimerStart(t, .04, true, function Trig_Release_of_Arrows_periodic_Actions)
-    caster = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_Release_of_Arrows_Conditions returns boolean
@@ -23204,13 +22565,7 @@ function Trig_Good_Healing_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    dammi = null
-    caster = null
-    p = null
     RemoveLocation(loc)
-    loc = null
-    Picked = null
-    dammi = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -23265,12 +22620,7 @@ function Trig_Spiritual_Communication_Ligtning_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    target = null
-    l = null
     RemoveLocation(locc)
-    locc = null
     RemoveLocation(loct)
 endfunction
 function Trig_Spiritual_Communication_Actions
@@ -23307,14 +22657,12 @@ function Trig_Spiritual_Communication_Actions
         UnitAddAbility(dammi, 'A0ER')
         SetUnitAbilityLevel(dammi, 'A0ER', lvl)
         IssueTargetOrderById(dammi, $D0085, target)
-        dammi = null
     endif
     dammi = CreateUnit(p, 'h00U', xt, yt, .0)
     UnitApplyTimedLife(dammi, 'BTLF', 1.5)
     UnitAddAbility(dammi, 'A032')
     SetUnitAbilityLevel(dammi, 'A032', lvl)
     IssueTargetOrderById(dammi, $D0062, caster)
-    dammi = null
     dammi = CreateUnit(p, 'h00U', xt, yt, .0)
     UnitApplyTimedLife(dammi, 'BTLF', 1.5)
     UnitAddAbility(dammi, 'A032')
@@ -23327,11 +22675,7 @@ function Trig_Spiritual_Communication_Actions
     SaveInteger(udg_hash, h, 5, liferegen)
     SaveInteger(udg_hash, h, 6, manaregen)
     TimerStart(t, .04, true, function Trig_Spiritual_Communication_Ligtning_Move_Actions)
-    caster = null
-    target = null
-    dammi = null
     RemoveLocation(locc)
-    locc = null
     RemoveLocation(loct)
 endfunction
 function Trig_Spiritual_Communication_Conditions returns boolean
@@ -23394,7 +22738,6 @@ function Trig_Curing_Light_Heal_Actions
             endif
             GroupRemoveUnit(maingroup, Picked)
         endloop
-        Picked = null
         SaveGroupHandle(udg_hash, h, 2, gheal)
         GroupAddGroup(gheal, copygheal)
         RandomUnitFromGroup(1, copygheal)
@@ -23416,20 +22759,12 @@ function Trig_Curing_Light_Heal_Actions
             GroupRemoveUnit(gheal, Picked)
         endloop
     endif
-    t = null
-    ef = null
-    sphere = null
-    p = null
-    gheal = null
     GroupClear(maingroup)
     DestroyGroup(maingroup)
-    maingroup = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(gcurrent)
     DestroyGroup(gcurrent)
-    gcurrent = null
     GroupClear(copygheal)
     DestroyGroup(copygheal)
 endfunction
@@ -23471,11 +22806,7 @@ function Trig_Curing_Light_Actions
     SaveInteger(udg_hash, h, 5, lvl)
     SaveEffectHandle(udg_hash, h, 6, ef)
     TimerStart(t, 1., true, function Trig_Curing_Light_Heal_Actions)
-    caster = null
-    p = null
     RemoveLocation(loc)
-    loc = null
-    sphere = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -23522,7 +22853,6 @@ function Trig_Guardian_Angel_10sec_Actions
     endloop
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
     GroupClear(gheal)
     DestroyGroup(gheal)
 endfunction
@@ -23582,8 +22912,6 @@ function Trig_Guardian_Angel_Actions
     SaveInteger(udg_hash, h, 3, addarmor)
     SaveInteger(udg_hash, h, 5, liferegen)
     TimerStart(t, 12., false, function Trig_Guardian_Angel_10sec_Actions)
-    caster = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -23697,7 +23025,6 @@ function Trig_Spiral_of_Light_Periodic_Actions
         KillUnit(dammi)
         ef = LoadEffectHandle(udg_hash, h, 4)
         DestroyEffect(ef)
-        ef = null
         stage = 1
         SaveInteger(udg_hash, h, 5, stage)
         heal = LoadReal(udg_hash, h, 6)
@@ -23715,7 +23042,6 @@ function Trig_Spiral_of_Light_Periodic_Actions
         SaveEffectHandle(udg_hash, harmor, 3, ef)
         TimerStart(tarmor, time, false, function Trig_Spiral_of_Light_Remove_Bonus_Armor_Actions)
         ef = null
-        tarmor = null
         p = GetOwningPlayer(caster)
         g = CreateGroup()
         gdammi = CreateGroup()
@@ -23758,9 +23084,7 @@ function Trig_Spiral_of_Light_Periodic_Actions
         SaveGroupHandle(udg_hash, h, 9, gdammi)
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         gdammi = null
-        p = null
     endif
     if stage == 1 then
         p = GetOwningPlayer(caster)
@@ -23812,23 +23136,19 @@ function Trig_Spiral_of_Light_Periodic_Actions
             GroupRemoveUnit(gdammi2, dammi2)
             target = null
         endloop
-        dammi2 = null
         SaveGroupHandle(udg_hash, h, 9, gdammi)
         if CountUnitsInGroup(gdammi) == 0 then
             stage = 2
             SaveInteger(udg_hash, h, 5, stage)
         endif
-        p = null
         gdammi = null
         GroupClear(gdammi2)
         DestroyGroup(gdammi2)
-        gdammi2 = null
     endif
     if stage == 2 then
         gdammi = LoadGroupHandle(udg_hash, h, 9)
         GroupClear(gdammi)
         DestroyGroup(gdammi)
-        gdammi = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -23863,10 +23183,8 @@ function Trig_Spiral_of_Light_Actions
         SaveBoolean(udg_hash, hcaster, 'q', true)
         hammeref = AddSpecialEffectTarget("Abilities\\Spells\\Human\\slow\\slowtarget.mdl", caster, "weapon")
         SaveEffectHandle(udg_hash, hcaster, 'r', hammeref)
-        hammeref = null
         hammeref = AddSpecialEffectTarget("Effects\\LifeHigh.mdx", caster, "weapon")
         SaveEffectHandle(udg_hash, hcaster, 's', hammeref)
-        hammeref = null
     endif
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveUnitHandle(udg_hash, h, 2, target)
@@ -23923,10 +23241,8 @@ function Trig_Keeper_Seal_Periodic_Actions
         SaveUnitHandle(udg_hash, GetHandleId(target), 'o', null)
         ef = LoadEffectHandle(udg_hash, h, 4)
         DestroyEffect(ef)
-        ef = null
         ef = LoadEffectHandle(udg_hash, h, $B)
         DestroyEffect(ef)
-        ef = null
         KillUnit(dammi)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
@@ -23975,19 +23291,15 @@ function Trig_Keeper_Seal_Actions
         UnitRemoveAbility(dammi, 'Amrf')
         ef = AddSpecialEffectTarget("Effects\\OrbLightX.mdx", dammi, "chest")
         SaveEffectHandle(udg_hash, h, 4, ef)
-        ef = null
         ef = AddSpecialEffectTarget("Effects\\HolyArmor.MDX", target, "chest")
         SaveEffectHandle(udg_hash, h, $B, ef)
-        ef = null
         if GetRandomInt(1, 'd') <= 6 + GetUnitAbilityLevel(caster, 'A0M8') * 4 and GetUnitAbilityLevel(caster, 'A0M8') > 0 and LoadBoolean(udg_hash, hcaster, 'q') == false then
             SaveReal(udg_hash, hcaster, 'p', .0)
             SaveBoolean(udg_hash, hcaster, 'q', true)
             hammeref = AddSpecialEffectTarget("Abilities\\Spells\\Human\\slow\\slowtarget.mdl", caster, "weapon")
             SaveEffectHandle(udg_hash, hcaster, 'r', hammeref)
-            hammeref = null
             hammeref = AddSpecialEffectTarget("Effects\\LifeHigh.mdx", caster, "weapon")
             SaveEffectHandle(udg_hash, hcaster, 's', hammeref)
-            hammeref = null
         endif
         SaveUnitHandle(udg_hash, h, 1, caster)
         SaveUnitHandle(udg_hash, h, 2, target)
@@ -24073,7 +23385,6 @@ function Trig_God_Hand_Remove_Bonus_Actions
         DestroyTimer(t)
     else
         DestroyEffect(ef)
-        ef = null
         SaveInteger(udg_hash, h, 4, 0)
         TimerStart(t, 4.5, false, function Trig_God_Hand_Remove_Bonus_Actions)
     endif
@@ -24133,9 +23444,7 @@ function Trig_God_Hand_periodic_Actions
             SaveInteger(udg_hash, hbonus, 2, regen)
             SaveEffectHandle(udg_hash, hbonus, 3, ef)
             SaveInteger(udg_hash, hbonus, 4, 1)
-            ef = null
             TimerStart(tbonus, 2.5, false, function Trig_God_Hand_Remove_Bonus_Actions)
-            tbonus = null
         endif
         if (order != orderId and wait > 0) or (wait <= 0 and delay <= 0) then
             RemoveUnit(LoadUnitHandle(udg_hash, GetHandleId(caster), 'u'))
@@ -24168,10 +23477,8 @@ function Trig_God_Hand_Actions
         SaveBoolean(udg_hash, hcaster, 'q', true)
         hammeref = AddSpecialEffectTarget("Abilities\\Spells\\Human\\slow\\slowtarget.mdl", caster, "weapon")
         SaveEffectHandle(udg_hash, hcaster, 'r', hammeref)
-        hammeref = null
         hammeref = AddSpecialEffectTarget("Effects\\LifeHigh.mdx", caster, "weapon")
         SaveEffectHandle(udg_hash, hcaster, 's', hammeref)
-        hammeref = null
     endif
     SaveReal(udg_hash, GetHandleId(target), 't', fastresp)
     SaveUnitHandle(udg_hash, h, 1, caster)
@@ -24313,7 +23620,6 @@ function Trig_Boulder_Throw_Move_Actions
             RemoveRect(r)
             r = null
         endif
-        stone = null
     endif
     if wait2 > 0 and wait <= 0 then
         wait2 = wait2 - 1
@@ -24390,12 +23696,9 @@ function Trig_Boulder_Throw_Move_Actions
                 endif
                 GroupRemoveUnit(g, Picked)
             endloop
-            p = null
             GroupClear(g)
             DestroyGroup(g)
-            g = null
             RemoveRect(r)
-            r = null
             FlushChildHashtable(udg_hash, h)
             DestroyTimer(t)
         endif
@@ -24444,7 +23747,6 @@ function Trig_Boulder_Throw_Actions
     SaveReal(udg_hash, h, $B, xt)
     SaveReal(udg_hash, h, $C, yt)
     TimerStart(t, .03, true, function Trig_Boulder_Throw_Move_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Boulder_Throw_Conditions returns boolean
@@ -24486,12 +23788,9 @@ function Trig_Boulder_Earth_Shiver_Actions
         GroupRemoveUnit(gdamage, Picked)
     endloop
     RemoveUnit(dammief)
-    dammief = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
-    gdamage = null
     RemoveRect(r)
-    r = null
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
 endfunction
@@ -24537,13 +23836,8 @@ function Trig_Earth_Shiver_Actions
     SaveReal(udg_hash, h, 5, yt)
     SaveUnitHandle(udg_hash, h, 6, dammief)
     TimerStart(t, time, false, function Trig_Boulder_Earth_Shiver_Actions)
-    caster = null
     RemoveLocation(loc)
-    loc = null
-    t = null
     RemoveRect(r)
-    r = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -24632,7 +23926,6 @@ function Trig_Rock_Strike_Move_Actions
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\AncientProtectorMissile\\AncientProtectorMissile.mdl", dammief, "chest"))
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\CannonTowerMissile\\CannonTowerMissile.mdl", dammief, "chest"))
             DestroyEffectWithWait(AddSpecialEffect("Abilities\\Spells\\Orc\\EarthQuake\\EarthQuakeTarget.mdl", xt, yt), 2.)
-            dammief = null
             r = Rect(xt - 175., yt - 175., xt + 175., yt + 175.)
             EnumDestructablesInRect(r, null, function Trig_Rock_Strike_Move_Dest_Actions)
             loop
@@ -24708,7 +24001,6 @@ function Trig_Rock_Strike_Move_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        p = null
         GroupClear(g)
         DestroyGroup(g)
         g = null
@@ -24722,18 +24014,13 @@ function Trig_Rock_Strike_Move_Actions
             DestroyEffect(ef)
             DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\AncientProtectorMissile\\AncientProtectorMissile.mdl", x, y))
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\Volcano\\VolcanoDeath.mdl", x, y))
-            ef = null
             RemoveUnit(stone)
             FlushChildHashtable(udg_hash, h)
             DestroyTimer(t)
-            stone = null
         endif
-        p = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         RemoveRect(r)
-        r = null
     endif
 endfunction
 function Trig_Rock_Strike_Actions
@@ -24762,7 +24049,6 @@ function Trig_Rock_Strike_Actions
         xt = GetLocationX(loc)
         yt = GetLocationY(loc)
         RemoveLocation(loc)
-        loc = null
     endif
     angle = bj_RADTODEG * Atan2(yt - y, xt - x)
     xt = x + 100. * Cos(angle * bj_DEGTORAD)
@@ -24883,13 +24169,9 @@ function Trig_Energy_of_Nature_Move_Actions
         ShowUnit(orb, false)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
-        p = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         DestroyTimer(t)
-        Picked = null
         FlushChildHashtable(udg_hash, h)
     endif
 endfunction
@@ -24931,7 +24213,6 @@ function Trig_Energy_of_Nature_Actions
     SaveReal(udg_hash, h, $B, xt)
     SaveReal(udg_hash, h, $C, yt)
     TimerStart(t, .03, true, function Trig_Energy_of_Nature_Move_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Energy_of_Nature_Conditions returns boolean
@@ -25026,7 +24307,6 @@ function Trig_Life_Chain_Move_Actions
                 SaveInteger(udg_hash, hef, 3, regen)
                 SetUnitLifeAndManaRegeneration(target, "life", regen)
                 TimerStart(tef, 8., false, function Trig_Life_Chain_Remove_Effect_Actions)
-                tef = null
                 ef = null
                 GroupAddUnit(gdamage, target)
             endif
@@ -25075,20 +24355,14 @@ function Trig_Life_Chain_Move_Actions
             SaveUnitHandle(udg_hash, h, 8, target2)
             SaveReal(udg_hash, h, 9, dist / 3)
             SaveInteger(udg_hash, h, $A, R2I(dist / 2000.))
-            p = null
-            orb2 = null
-            ef2 = null
         else
             remove = true
         endif
-        target2 = null
         GroupClear(g)
         DestroyGroup(g)
         g = null
         GroupClear(grup)
         DestroyGroup(grup)
-        grup = null
-        gdamage = null
     endif
     if count <= 0 then
         remove = true
@@ -25097,12 +24371,9 @@ function Trig_Life_Chain_Move_Actions
         KillUnit(orb)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         DestroyTimer(t)
-        Picked = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -25202,7 +24473,6 @@ function Trig_Ent_Creation_Move_Actions
             UnitAddAbility(dammi, 'A0MR')
             SetUnitAbilityLevel(dammi, 'A0MR', lvl)
             IssueTargetOrderById(dammi, $D006B, target)
-            dammi = null
         endif
         dammi = CreateUnit(p, 'e006', xt - 60. * Cos(angle * bj_DEGTORAD), yt - 60. * Sin(angle * bj_DEGTORAD), angle)
         UnitApplyTimedLife(dammi, 'BTLF', lifetime)
@@ -25210,12 +24480,9 @@ function Trig_Ent_Creation_Move_Actions
         SetUnitScale(dammi, .75 + .05 * lvl, .75 + .05 * lvl, .75 + .05 * lvl)
         SetUnitMaxState(dammi, UNIT_STATE_MAX_LIFE, hp)
         SetAttackAbilityLevel(dammi, damage)
-        dammi = null
-        p = null
         KillUnit(orb)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
@@ -25325,7 +24592,6 @@ function Trig_Nature_Wrath_Periodic_Actions
             Picked = null
             GroupClear(g)
             DestroyGroup(g)
-            g = null
             g = CreateGroup()
         endif
         loop
@@ -25405,7 +24671,6 @@ function Trig_Nature_Wrath_Periodic_Actions
             endif
             GroupRemoveUnit(g2, Picked)
         endloop
-        Picked = null
         GroupClear(g2)
         DestroyGroup(g2)
         g2 = null
@@ -25413,7 +24678,6 @@ function Trig_Nature_Wrath_Periodic_Actions
     else
         ef = LoadEffectHandle(udg_hash, h, $B)
         DestroyEffect(ef)
-        ef = null
         loop
             Picked = FirstOfGroup(gheal)
             exitwhen Picked == null
@@ -25424,8 +24688,6 @@ function Trig_Nature_Wrath_Periodic_Actions
         endloop
         GroupClear(gheal)
         DestroyGroup(gheal)
-        gheal = null
-        Picked = null
         lopa = 0
         lopb = 0
         dammicounter = $F
@@ -25451,16 +24713,10 @@ function Trig_Nature_Wrath_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    p = null
-    gheal = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(g2)
     DestroyGroup(g2)
-    g2 = null
     GroupClear(g3)
     DestroyGroup(g3)
 endfunction
@@ -25609,10 +24865,8 @@ function Trig_Falling_Star_Move_Actions
         g = null
         lopa = lopa + 1
     endloop
-    p = null
     GroupClear(gdamage)
     DestroyGroup(gdamage)
-    gdamage = null
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
 endfunction
@@ -25685,7 +24939,6 @@ function Trig_Falling_Star_Actions
     SaveUnitHandle(udg_hash, h, 7, caster)
     SaveInteger(udg_hash, h, 8, count)
     TimerStart(t, .5, false, function Trig_Falling_Star_Move_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Falling_Star_Conditions returns boolean
@@ -25711,15 +24964,12 @@ function Trig_Moon_Chackram_Periodic_Actions
         SaveBoolean(udg_hash, h, 3, false)
         ef = LoadEffectHandle(udg_hash, h, 2)
         DestroyEffect(ef)
-        ef = null
         TimerStart(t, 5., false, function Trig_Moon_Chackram_Periodic_Actions)
     else
         caster = LoadUnitHandle(udg_hash, h, 1)
         SaveBoolean(udg_hash, GetHandleId(caster), $80, false)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        t = null
-        caster = null
     endif
 endfunction
 function Trig_Moon_Chackram_Actions
@@ -25851,7 +25101,6 @@ function Trig_Moon_Wind_Periodic_Actions
             endif
             GroupRemoveUnit(g2, Picked)
         endloop
-        Picked = null
         GroupClear(g2)
         DestroyGroup(g2)
         g2 = null
@@ -25880,8 +25129,6 @@ function Trig_Moon_Wind_Periodic_Actions
         endloop
         GroupClear(gheal)
         DestroyGroup(gheal)
-        gheal = null
-        Picked = null
         lopa = 1
         loop
             exitwhen lopa >= 7
@@ -25896,16 +25143,10 @@ function Trig_Moon_Wind_Periodic_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    p = null
-    gheal = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(g2)
     DestroyGroup(g2)
-    g2 = null
     GroupClear(g3)
     DestroyGroup(g3)
 endfunction
@@ -25970,10 +25211,6 @@ function Trig_Moon_Wind_Actions
     SaveBoolean(udg_hash, h, $E, halfbonus)
     SaveBoolean(udg_hash, h, $F, isultimate)
     TimerStart(t, .5, true, function Trig_Moon_Wind_Periodic_Actions)
-    caster = null
-    p = null
-    gheal = null
-    t = null
     RemoveLocation(loc)
 endfunction
 function Trig_Moon_Wind_Conditions returns boolean
@@ -26000,8 +25237,6 @@ function Trig_Night_Heart_Periodic_Actions
     SaveBoolean(udg_hash, GetHandleId(caster), $7F, false)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    caster = null
     DestroyEffect(ef)
 endfunction
 function Trig_Night_Heart_Actions
@@ -26015,8 +25250,6 @@ function Trig_Night_Heart_Actions
     UnitApplyTimedLife(dammi, 'BTLF', 10.)
     UnitAddItem(dammi, it)
     UnitUseItem(dammi, GetItemOfTypeFromUnitBJ(dammi, 'I010'))
-    dammi = null
-    it = null
     PlaySoundBJ(gg_snd_HuntressYesAttack4)
     SetHeroAgi(caster, GetHeroAgi(caster, false) + bonus, true)
     SaveBoolean(udg_hash, GetHandleId(caster), $7F, true)
@@ -26105,7 +25338,6 @@ function Trig_Ancient_Communication_Ligtning_Move_Actions
         if GetUnitAbilityLevel(caster, 'A0OT') > 0 then
             ef = LoadEffectHandle(udg_hash, GetHandleId(target), $89)
             DestroyEffect(ef)
-            ef = null
             SaveEffectHandle(udg_hash, GetHandleId(target), $89, null)
             SetUnitLifeAndManaRegeneration(target, "life", -LoadInteger(udg_hash, GetHandleId(target), $8D))
             SetArmorAbilityLevel(target, -LoadInteger(udg_hash, GetHandleId(target), $8E))
@@ -26125,12 +25357,7 @@ function Trig_Ancient_Communication_Ligtning_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    target = null
-    l = null
     RemoveLocation(locc)
-    locc = null
     RemoveLocation(loct)
 endfunction
 function Trig_Ancient_Communication_Actions
@@ -26174,12 +25401,10 @@ function Trig_Ancient_Communication_Actions
         UnitApplyTimedLife(dammi, 'BTLF', 1.5)
         UnitAddAbility(dammi, 'A0ON')
         IssueTargetOrderById(dammi, $D0085, caster)
-        dammi = null
         dammi = CreateUnit(p, 'h00U', xt, yt, .0)
         UnitApplyTimedLife(dammi, 'BTLF', 1.5)
         UnitAddAbility(dammi, 'A0ON')
         IssueTargetOrderById(dammi, $D0085, target)
-        dammi = null
         if GetUnitAbilityLevel(caster, 'A0OO') > 0 then
             attackspeed = $A + $A * GetUnitAbilityLevel(caster, 'A0OO')
             ef = AddSpecialEffectTarget("Effects\\PyroMissle.mdx", target, "chest")
@@ -26193,7 +25418,6 @@ function Trig_Ancient_Communication_Actions
             hpregen = 5 + $A * GetUnitAbilityLevel(caster, 'A0OT')
             ef = AddSpecialEffectTarget("Effects\\Nebula.mdx", target, "origin")
             SaveEffectHandle(udg_hash, GetHandleId(target), $89, ef)
-            ef = null
             SetUnitLifeAndManaRegeneration(target, "life", hpregen)
             SetArmorAbilityLevel(target, armor)
             SaveInteger(udg_hash, GetHandleId(target), $8D, hpregen)
@@ -26205,13 +25429,8 @@ function Trig_Ancient_Communication_Actions
         SaveReal(udg_hash, h, 4, time)
         SaveInteger(udg_hash, h, 5, damage)
         TimerStart(t, .04, true, function Trig_Ancient_Communication_Ligtning_Move_Actions)
-        l = null
     endif
-    caster = null
-    target = null
-    dammi = null
     RemoveLocation(locc)
-    locc = null
     RemoveLocation(loct)
 endfunction
 function Trig_Ancient_Communication_Conditions returns boolean
@@ -26311,8 +25530,6 @@ function Trig_Switch_Power_of_Ancestors_Move_Actions
                 UnitMakeAbilityPermanent(caster, true, 'A0OR')
             endif
             DestroyGroup(g2)
-            g2 = null
-            g = null
         endif
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
@@ -26367,7 +25584,6 @@ function Trig_Switch_Power_of_Ancestors_Actions
             exitwhen Picked == null
             ef = LoadEffectHandle(udg_hash, GetHandleId(Picked), $89)
             DestroyEffect(ef)
-            ef = null
             ef = AddSpecialEffectTarget("Effects\\PyroMissle.mdx", Picked, "chest")
             SaveEffectHandle(udg_hash, GetHandleId(Picked), $89, ef)
             ef = null
@@ -26421,13 +25637,11 @@ function Trig_Switch_Power_of_Ancestors_Actions
             DestroyTimer(LoadTimerHandle(udg_hash, h, $8B))
         endif
         SaveTimerHandle(udg_hash, h, $8B, t)
-        t = null
         loop
             Picked = FirstOfGroup(g2)
             exitwhen Picked == null
             ef = LoadEffectHandle(udg_hash, GetHandleId(Picked), $89)
             DestroyEffect(ef)
-            ef = null
             if switch then
                 SetAttackSpeedAbilityLevel(Picked, -LoadInteger(udg_hash, GetHandleId(Picked), $8C))
             endif
@@ -26459,7 +25673,6 @@ function Trig_Switch_Power_of_Ancestors_Actions
             GroupRemoveUnit(g2, Picked)
         endloop
     endif
-    g = null
     DestroyGroup(g2)
 endfunction
 function Trig_Switch_Power_of_Ancestors_Conditions returns boolean
@@ -26511,14 +25724,8 @@ function Trig_Earth_Split_Actions
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl", GetUnitX(Picked2), GetUnitY(Picked2)))
         GroupRemoveUnit(g2, Picked2)
     endloop
-    caster = null
-    dammi = null
-    p = null
-    g = null
     DestroyGroup(g2)
-    g2 = null
     DestroyGroup(g3)
-    g3 = null
     DestroyGroup(g4)
 endfunction
 function Trig_Earth_Split_Conditions returns boolean
@@ -26570,7 +25777,6 @@ function Trig_Ancient_Help_Move_Actions
         ef = null
         wave = null
         RemoveUnit(dammi)
-        dammi = null
     endif
     if wait > 0 and wait < waitgo then
         wave = LoadUnitHandle(udg_hash, h, 8)
@@ -26607,8 +25813,6 @@ function Trig_Ancient_Help_Move_Actions
         wave = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
-        p = null
         gdamage = null
     endif
     if wait <= 0 then
@@ -26684,9 +25888,6 @@ function Trig_Ancient_Help_Actions
     SaveReal(udg_hash, h, $C, aoe)
     SaveInteger(udg_hash, h, $D, waitgo)
     TimerStart(t, .03, true, function Trig_Ancient_Help_Move_Actions)
-    caster = null
-    target = null
-    gdamage = null
     RemoveLocation(loc)
 endfunction
 function Trig_Ancient_Help_Conditions returns boolean
@@ -26791,15 +25992,8 @@ function Trig_Dash_Move_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    caster = null
-    gdamage = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
-    dammi = null
     RemoveRect(r)
 endfunction
 function Trig_Dash_Actions
@@ -26845,9 +26039,6 @@ function Trig_Dash_Actions
     SaveInteger(udg_hash, h, 5, R2I(dist / 27))
     SaveReal(udg_hash, h, 6, angle)
     TimerStart(t, .03, true, function Trig_Dash_Move_Actions)
-    caster = null
-    target = null
-    gdamage = null
     RemoveLocation(loc)
 endfunction
 function Trig_Dash_Conditions returns boolean
@@ -26951,17 +26142,10 @@ function Trig_Dagger_Throw_Move_Actions
             SaveInteger(udg_hash, h2, 2, alldamage)
             SaveEffectHandle(udg_hash, h2, 3, AddSpecialEffectTarget("Effects\\Prismatic Missile Fixed.mdx", caster, "weapon"))
             TimerStart(t2, 6., false, function Trig_Dash_Remove_Damge_Actions)
-            t2 = null
         endif
     endif
-    t = null
-    caster = null
-    gdamage = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
     RemoveRect(r)
 endfunction
 function Trig_Dagger_Throw_Actions
@@ -27013,9 +26197,6 @@ function Trig_Dagger_Throw_Actions
     SaveBoolean(udg_hash, h, 8, true)
     SaveInteger(udg_hash, h, 9, alldamage)
     TimerStart(t, .03, true, function Trig_Dagger_Throw_Move_Actions)
-    caster = null
-    target = null
-    gdamage = null
     RemoveLocation(loc)
 endfunction
 function Trig_Dagger_Throw_Conditions returns boolean
@@ -27073,10 +26254,8 @@ function Trig_Kara_Justice_perodic_Actions
         SetUnitPosition(caster, LoadReal(udg_hash, h, 6), LoadReal(udg_hash, h, 7))
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
         GroupClear(gdamage2)
         DestroyGroup(gdamage2)
-        gdamage2 = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -27118,8 +26297,6 @@ function Trig_Kara_Justice_Actions
     SetUnitInvulnerable(caster, true)
     UnitPeriodicPostionMove(caster, .03, .2 * CountUnitsInGroup(gdamage))
     TimerStart(t, .2, true, function Trig_Kara_Justice_perodic_Actions)
-    caster = null
-    p = null
     RemoveLocation(loc)
 endfunction
 function Trig_Kara_Justice_Conditions returns boolean
@@ -27170,16 +26347,11 @@ function Trig_Strength_Fist_Move_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     KillUnit(orb)
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     KillUnit(orb)
-    p = null
     DestroyTimer(t)
-    caster = null
-    orb = null
     FlushChildHashtable(udg_hash, h)
 endfunction
 function Trig_Strength_Fist_Actions
@@ -27205,7 +26377,6 @@ function Trig_Strength_Fist_Actions
     SaveReal(udg_hash, h, 5, yt)
     SaveUnitHandle(udg_hash, h, 7, caster)
     TimerStart(t, .5, false, function Trig_Strength_Fist_Move_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Strength_Fist_Conditions returns boolean
@@ -27248,20 +26419,15 @@ function Trig_Fighting_Impact_14sec_Actions
     SetAttackSpeedAbilityLevel(target, -as)
     ef = LoadEffectHandle(udg_hash, h, 4)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 5)
     DestroyEffect(ef)
-    ef = null
     ef = LoadEffectHandle(udg_hash, h, 6)
     DestroyEffect(ef)
-    ef = null
     SaveReal(udg_hash, GetHandleId(target), $93, .0)
     SaveInteger(udg_hash, GetHandleId(target), $94, 0)
     SaveTimerHandle(udg_hash, GetHandleId(target), $95, null)
     FlushChildHashtable(udg_hash, h)
     DestroyTimer(t)
-    t = null
-    ef = null
     DestroyGroup(g)
 endfunction
 function Trig_Fighting_Impact_Actions
@@ -27282,17 +26448,13 @@ function Trig_Fighting_Impact_Actions
         h2 = GetHandleId(t2)
         ef = LoadEffectHandle(udg_hash, h2, 4)
         DestroyEffect(ef)
-        ef = null
         ef = LoadEffectHandle(udg_hash, h2, 5)
         DestroyEffect(ef)
-        ef = null
         ef = LoadEffectHandle(udg_hash, h2, 6)
         DestroyEffect(ef)
-        ef = null
         SetAttackSpeedAbilityLevel(target, -LoadInteger(udg_hash, GetHandleId(target), $94))
         FlushChildHashtable(udg_hash, h2)
         DestroyTimer(t2)
-        t2 = null
     endif
     if smainstat == "str" then
         shield = shield + (.2 + .3 * lvl * GetHeroStr(target, true))
@@ -27305,10 +26467,8 @@ function Trig_Fighting_Impact_Actions
     endif
     ef = AddSpecialEffectTarget("Effects\\LifeHigh.mdx", target, "weapon")
     SaveEffectHandle(udg_hash, h, 5, ef)
-    ef = null
     ef = AddSpecialEffectTarget("Abilities\\Spells\\Human\\DivineShield\\DivineShieldTarget.mdl", target, "origin")
     SaveEffectHandle(udg_hash, h, 6, ef)
-    ef = null
     SetAttackSpeedAbilityLevel(target, as)
     SaveReal(udg_hash, GetHandleId(target), $93, shield)
     SaveInteger(udg_hash, GetHandleId(target), $94, as)
@@ -27375,9 +26535,6 @@ function Trig_Learn_Marshal_Armor_Actions
         SaveTextTagHandle(udg_hash, h, 2, txt)
         SaveBoolean(udg_hash, h, 3, true)
         TimerStart(t, .03, true, function Trig_Learn_Marshal_Armor_Actions_Timer)
-        t = null
-        hero = null
-        txt = null
     endif
     //hero = null
 endfunction
@@ -27430,19 +26587,13 @@ function Trig_Illusive_Army_Periodic_Damage_Actions
             GroupRemoveUnit(g, Picked)
         endloop
         SaveGroupHandle(udg_hash, h, 7, gdamage)
-        caster = null
         DestroyGroup(g)
-        g = null
-        p = null
-        gdamage = null
-        Picked = null
     else
         DestroyEffect(AddSpecialEffect("Effects\\DivineRage.mdx", GetUnitX(knight), GetUnitY(knight)))
         RemoveUnit(knight)
         gdamage = LoadGroupHandle(udg_hash, h, 7)
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -27609,10 +26760,6 @@ function Trig_Remove_Lightning_From_Chain_Lightning_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
-    t = null
-    Picked = null
-    damaged = null
-    l = null
     RemoveLocation(locr)
     RemoveLocation(locd)
 endfunction
@@ -27649,7 +26796,6 @@ function Trig_Chain_Lightning_Move_Actions
             endif
             GroupRemoveUnit(g, Picked)
         endloop
-        Picked = null
         RandomUnitFromGroup(1, grup)
         GroupAddGroup(udg_GroupRandomUnitFromGroup, g)
         target2 = FirstOfGroup(udg_GroupRandomUnitFromGroup)
@@ -27668,25 +26814,18 @@ function Trig_Chain_Lightning_Move_Actions
             locd = GetUnitLoc(target2)
             l = AddLightningEx("CLPB", true, GetUnitX(target), GetUnitY(target), GetUnitFlyHeight(target) + 25. + GetLocationZ(locr), GetUnitX(target2), GetUnitY(target2), GetUnitFlyHeight(target2) + 25. + GetLocationZ(locd))
             SaveLightningHandle(udg_hash, h2, 4, l)
-            l = null
             RemoveLocation(locr)
-            locr = null
             RemoveLocation(locd)
-            locd = null
             TimerStart(t2, .04, true, function Trig_Remove_Lightning_From_Chain_Lightning_Actions)
-            t2 = null
             SaveUnitHandle(udg_hash, h, 8, target2)
         else
             destroy = true
         endif
         SaveGroupHandle(udg_hash, h, $E, gdamage)
-        target2 = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         GroupClear(grup)
         DestroyGroup(grup)
-        grup = null
     else
         destroy = true
     endif
@@ -27728,13 +26867,9 @@ function Trig_Chain_Lightning_Actions
     locd = GetUnitLoc(target)
     l = AddLightningEx("CLPB", true, GetUnitX(caster) + 75. * Cos(angle * bj_DEGTORAD), GetUnitY(caster) + 75. * Sin(angle * bj_DEGTORAD), GetUnitFlyHeight(caster) + 100. + GetLocationZ(locr), GetUnitX(target), GetUnitY(target), GetUnitFlyHeight(target) + 25. + GetLocationZ(locd))
     SaveLightningHandle(udg_hash, h2, 4, l)
-    l = null
     RemoveLocation(locr)
-    locr = null
     RemoveLocation(locd)
-    locd = null
     TimerStart(t2, .04, true, function Trig_Remove_Lightning_From_Chain_Lightning_Actions)
-    t2 = null
     SaveUnitHandle(udg_hash, h, 1, caster)
     SaveReal(udg_hash, h, 2, damage)
     SaveInteger(udg_hash, h, 5, count)
@@ -27844,18 +26979,11 @@ function Trig_Magic_Trap_periodic_Actions
         KillUnit(orb)
         ef = LoadEffectHandle(udg_hash, h, $A)
         DestroyEffect(ef)
-        ef = null
-        orb = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
         RemoveUnit(LoadUnitHandle(udg_hash, GetHandleId(caster), 'u'))
     endif
-    t = null
-    caster = null
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
     RemoveLocation(loc)
 endfunction
 function Trig_Magic_Trap_Actions
@@ -27909,11 +27037,6 @@ function Trig_Magic_Trap_Actions
     TimerStart(t, .03, true, function Trig_Magic_Trap_periodic_Actions)
     AddProgressBar(caster, 260. + 5. * lvl, .85 + .05 * lvl, 2., false, true, 'u', 50, 50, $FF)
     DestroyGroup(g)
-    g = null
-    p = null
-    Picked = null
-    caster = null
-    t = null
     RemoveLocation(loc)
 endfunction
 function Trig_Magic_Trap_Conditions returns boolean
@@ -28021,15 +27144,9 @@ function Trig_EnergyWave_periodic_Actions
         endloop
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        t = null
     endif
-    t = null
-    caster = null
-    gdamage = null
-    p = null
     GroupClear(g)
     DestroyGroup(g)
 endfunction
@@ -28103,8 +27220,6 @@ function Trig_EnergyWave_Actions
     SaveReal(udg_hash, h, 27, manamax)
     SaveReal(udg_hash, h, 28, time)
     TimerStart(t, .04, true, function Trig_EnergyWave_periodic_Actions)
-    caster = null
-    target = null
     RemoveLocation(loc)
 endfunction
 function Trig_EnergyWave_Conditions returns boolean
@@ -28138,7 +27253,6 @@ function Trig_Magic_Epicenter_Move_Actions
     DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\NightElf\\NEDeathMedium\\NEDeath.mdl", dammi, "origin"))
     DestroyEffect(AddSpecialEffect("Effects\\MagicStomp.mdl", x, y))
     KillUnit(dammi)
-    dammi = null
     GroupEnumUnitsInRange(g, x, y, aoe, null)
     loop
         Picked = FirstOfGroup(g)
@@ -28152,11 +27266,8 @@ function Trig_Magic_Epicenter_Move_Actions
         endif
         GroupRemoveUnit(g, Picked)
     endloop
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
-    p = null
     DestroyTimer(t)
     FlushChildHashtable(udg_hash, h)
 endfunction
@@ -28188,7 +27299,6 @@ function Trig_Magic_Epicenter_Actions
     SaveReal(udg_hash, h, 9, xt)
     SaveReal(udg_hash, h, $A, yt)
     TimerStart(t, 6.5, false, function Trig_Magic_Epicenter_Move_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Magic_Epicenter_Conditions returns boolean
@@ -28267,14 +27377,10 @@ function Trig_Toxic_Field_Move_Actions
             ef = LoadEffectHandle(udg_hash, h, 2)
             KillUnit(orb)
             DestroyEffect(ef)
-            ef = null
-            orb = null
             orb = CreateUnit(p, 'h00U', x, y, GetRandomReal(.0, 360.))
             ef = AddSpecialEffectTarget("Effects\\ToxicField.mdx", orb, "origin")
             SaveUnitHandle(udg_hash, h, 1, orb)
             SaveEffectHandle(udg_hash, h, 2, ef)
-            orb = null
-            ef = null
         endif
         loop
             Picked = FirstOfGroup(g)
@@ -28315,8 +27421,6 @@ function Trig_Toxic_Field_Move_Actions
         ef = LoadEffectHandle(udg_hash, h, 2)
         KillUnit(orb)
         DestroyEffect(ef)
-        ef = null
-        orb = null
         loop
             Picked = FirstOfGroup(gdamage)
             exitwhen Picked == null
@@ -28325,17 +27429,13 @@ function Trig_Toxic_Field_Move_Actions
         endloop
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
         DestroyTimer(t)
         FlushChildHashtable(udg_hash, h)
     endif
-    Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    g = null
     GroupClear(g2)
     DestroyGroup(g2)
-    g2 = null
     GroupClear(g3)
     DestroyGroup(g3)
 endfunction
@@ -28364,7 +27464,6 @@ function Trig_Toxic_Field_Actions
     SaveReal(udg_hash, h, 9, xt)
     SaveReal(udg_hash, h, $A, yt)
     TimerStart(t, .0, false, function Trig_Toxic_Field_Move_Actions)
-    caster = null
     RemoveLocation(loc)
 endfunction
 function Trig_Toxic_Field_Conditions returns boolean
@@ -28480,19 +27579,14 @@ function Trig_Poison_Bomb_MOVE_Actions
             SaveReal(udg_hash, h, 9, dist / 3)
             SaveReal(udg_hash, h, 16, xt)
             SaveReal(udg_hash, h, 17, yt)
-            p = null
-            orb2 = null
-            ef2 = null
         else
             remove = true
         endif
-        target2 = null
         GroupClear(g)
         DestroyGroup(g)
         g = null
         GroupClear(grup)
         DestroyGroup(grup)
-        grup = null
     endif
     if count <= 0 then
         remove = true
@@ -28501,12 +27595,9 @@ function Trig_Poison_Bomb_MOVE_Actions
         KillUnit(orb)
         ef = LoadEffectHandle(udg_hash, h, 7)
         DestroyEffect(ef)
-        ef = null
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         DestroyTimer(t)
-        Picked = null
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     endif
@@ -28628,8 +27719,6 @@ function Trig_Learn_Ogre_Rage_Actions
         SaveTextTagHandle(udg_hash, h, 2, txt)
         SaveBoolean(udg_hash, h, 3, true)
         TimerStart(t, .03, true, function Trig_Learn_Ogre_Rage_Actions_Timer)
-        t = null
-        txt = null
     endif
 endfunction
 function Trig_Learn_Ogre_Rage_Conditions returns boolean
@@ -28765,7 +27854,6 @@ function Trig_Case_Shot_Move_Actions
         endloop
         GroupClear(g)
         DestroyGroup(g)
-        g = null
     else
         dest = true
     endif
@@ -28796,12 +27884,10 @@ function Trig_Case_Shot_Move_Actions
         endloop
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
     endif
     if dest then
         ef = LoadEffectHandle(udg_hash, h, 4)
         DestroyEffect(ef)
-        ef = null
         DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\CannonTowerMissile\\CannonTowerMissile.mdl", x, y))
         KillUnit(dagger)
         FlushChildHashtable(udg_hash, h)
@@ -28853,11 +27939,6 @@ function Trig_Case_Shot_Actions
     SaveUnitHandle(udg_hash, h, 7, dagger)
     SaveInteger(udg_hash, h, 9, lvl)
     TimerStart(t, .03, true, function Trig_Case_Shot_Move_Actions)
-    caster = null
-    target = null
-    gdamage = null
-    dagger = null
-    ef = null
     RemoveLocation(loc)
 endfunction
 function Trig_Case_Shot_Conditions returns boolean
@@ -28910,7 +27991,6 @@ function Trig_Learn_Fire_Position_Actions_Timer
                     SaveEffectHandle(udg_hash, h, 7, ef)
                     SaveUnitHandle(udg_hash, h, $A, dammi)
                     ef = null
-                    dammi = null
                     AddProgressBar(hero, 230., 1.1, 7., true, true, 'v', $C0, $C0, $C0)
                 endif
                 if maximum == false and time >= 10. then
@@ -28919,7 +27999,6 @@ function Trig_Learn_Fire_Position_Actions_Timer
                     SaveBoolean(udg_hash, GetHandleId(hero), $B3, true)
                     ef = AddSpecialEffectTarget("Effects\\Fire Uber.mdx", hero, "weapon")
                     SaveEffectHandle(udg_hash, h, 8, ef)
-                    ef = null
                 endif
                 attacknew = (3 + 2 * lvl) * R2I(time - 3.)
                 if attackold != attacknew then
@@ -28945,7 +28024,6 @@ function Trig_Learn_Fire_Position_Actions_Timer
                     DestroyEffect(ef)
                     ef = null
                     KillUnit(dammi)
-                    dammi = null
                     RemoveUnit(LoadUnitHandle(udg_hash, GetHandleId(hero), 'v'))
                 endif
                 if maximum then
@@ -28954,7 +28032,6 @@ function Trig_Learn_Fire_Position_Actions_Timer
                     SaveBoolean(udg_hash, GetHandleId(hero), $B3, false)
                     ef = LoadEffectHandle(udg_hash, h, 8)
                     DestroyEffect(ef)
-                    ef = null
                 endif
             endif
             time = .0
@@ -28978,7 +28055,6 @@ function Trig_Learn_Fire_Position_Actions
         SaveReal(udg_hash, h, 6, GetUnitY(hero))
         SaveBoolean(udg_hash, h, 9, false)
         TimerStart(t, .1, true, function Trig_Learn_Fire_Position_Actions_Timer)
-        t = null
     endif
 endfunction
 function Trig_Learn_Fire_Position_Conditions returns boolean
@@ -29076,10 +28152,8 @@ function Trig_Dwarf_Cannon_Move_Actions
         SaveGroupHandle(udg_hash, h, 2, gdamage)
         GroupClear(g)
         DestroyGroup(g)
-        g = null
         dagger = null
         gdamage = null
-        p = null
     endif
     if LoadBoolean(udg_hash, h, 21) and wait <= 0 then
         dest = true
@@ -29088,16 +28162,13 @@ function Trig_Dwarf_Cannon_Move_Actions
         gdamage = LoadGroupHandle(udg_hash, h, 2)
         GroupClear(gdamage)
         DestroyGroup(gdamage)
-        gdamage = null
         dagger = LoadUnitHandle(udg_hash, h, $A)
         ef = LoadEffectHandle(udg_hash, h, $B)
         DestroyEffect(ef)
-        ef = null
         DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Mortar\\MortarMissile.mdl", GetUnitX(dagger), GetUnitY(dagger)))
         KillUnit(dagger)
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
-        dagger = null
     endif
 endfunction
 function Trig_Dwarf_Cannon_Actions
@@ -29139,9 +28210,6 @@ function Trig_Dwarf_Cannon_Actions
     SaveInteger(udg_hash, h, 20, 50)
     SaveBoolean(udg_hash, h, 21, false)
     TimerStart(t, .03, true, function Trig_Dwarf_Cannon_Move_Actions)
-    caster = null
-    target = null
-    gdamage = null
     RemoveLocation(loc)
 endfunction
 function Trig_Dwarf_Cannon_Conditions returns boolean

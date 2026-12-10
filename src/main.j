@@ -1,587 +1,511 @@
-globals
-    force udg_IGRAET = null
-    integer udg_PreD_Dop = 0
-    integer udg_PreD_Osn = 0
-    integer udg_BaZa_PrEd = 0
-    texttag udg_TEXT = null
-    unit array udg_player_hero
-    multiboard udg_Multiboard = null
-    unit udg_KripsLill = null
-    integer udg_Time_second = 0
-    integer udg_Time_minuts = 0
-    integer udg_Time_hours = 0
-    force udg_Liver = null
-    integer udg_SkillLevel = 0
-    weathereffect array udg_Les_Luna
-    unit array udg_Dammy_Portal
-    timer udg_Timer_Nomera_Volni = null
-    integer array udg_Wave_Unit_tape
-    integer udg_number_of_otriad_mobs = 0
-    integer udg_Nomer_samoi_volni = 0
-    boolean array udg_Igraet_Igrok
-    force array udg_Duel_Igrok
-    unit array udg_herounit
-    integer udg_Hero_Duel_Raund = 0
-    unit array udg_hero_Duel_Unit
-    unit udg_Shield_Marshal_Cater = null
-    integer udg_DrenorBugaiRage = 0
-    unit udg_Gnev_Caster = null
-    unit udg_GrorTar = null
-    unit array udg_Weave
-    group udg_Weave_group = null
-    location array udg_Weave_point
-    integer array udg_Items_massive
-    integer udg_Integer_item = 0
-    timer udg_Timer_Check_Forkreep_system = null
-    integer udg_Integer_kreeps_system_check = 0
-    hashtable udg_hash = null
-    integer array udg_Heroes_Types
-    integer udg_Random_Hero_Count = 0
-    integer udg_Total_Heroes_Count = 0
-    integer array udg_Heroes_Random_Data
-    integer udg_Hero_Random_Local = 0
-    force udg_Gruppa_Igrokov_Vibor_Heroev = null
-    real udg_RealAngelPovorotLocalEitiArena = 0
-    integer udg_IntegerEitiAbilityPassiveSkill = 0
-    unit udg_EEETTTIII = null
-    timer udg_Timer_Eiti_Areni = null
-    group udg_Gruppa_HeroUnitov_Geroev = null
-    integer array udg_Integer_Kolvo_Giznei_EtitArena
-    group udg_OtriadPortalUnitsEitiArena = null
-    weathereffect udg_BossFightWeather = null
-    unit udg_Unit_FilterMostNearUnit = null
-    group udg_DamageGroup = null
-    integer array udg_spirits_of_water
-    unit udg_preloader = null
-    integer udg_Integer_spirits_of_water = 0
-    leaderboard udg_HandleBoard = null
-    timer udg_DrenorBugaiRageTimer = null
-    timer udg_GrogTarRageTimer = null
-    group udg_GroupRandomUnitFromGroup = null
-    dialog udg_Dialog_Select_Difficult = null
-    button array udg_Dialog_Button_Select_Difficult
-    integer udg_Difficult_Level = 0
-    timer udg_TimerMobsAttackBase = null
-    force udg_Players_Enemy_Group = null
-    integer udg_count = 0
-    timer udg_Timer_Dialog_Select = null
-    sound udg_SimError = null
-    string udg_strCounter = ""
-    string array udg_ColorString
-    unit udg_selectedunittest = null
-    integer udg_Reks = 0
-    real array udg_Temp_Real
-    player array udg_Temp_Player
-    integer udg_Peski = 0
-    unit udg_Temp_Unit = null
-    integer array udg_Temp_Integer
-    integer udg_bb = 0
-    force udg_Players_Ally_Group = null
-    integer udg_CountPlayers = 0
-    integer array udg_PlayerNumberInMB
-    multiboard udg_MultiBoard = null
-    string array udg_MutliBoardHeroIcon
-    integer udg_CountPlayersInTeam1 = 0
-    force udg_PlayerGroup = null
-    integer array udg_MultiBoard_Player_Kills_Count
-    integer array udg_MultiBoard_Player_Deaths_Count
-    integer array udg_MultiBoard_Player_Assist_Count
-    integer array udg_Hero_Respawn_Time
-    string array udg_Potion_Effect
-    string array udg_Potion_Type
-    integer array udg_Potion_Heal_Amount
-    real array udg_Potion_Size
-    weathereffect udg_BossFightWeather2 = null
-    timerdialog udg_TimerDialog_Nomera_Volni = null
-    integer udg_Integer_Item_Recipe_Level = 0
-    boolean udg_Show_Item_Link_Text = false
-    timer udg_ttt = null
-    unit array udg_ShopSelectedForPlayer
-    effect array udg_ShopEffectSelectedForPlayer
-    weathereffect array udg_Weather
-    unit array udg_DummyHeroPick
-    boolean udg_IsMinimapPingGuardsAttacked = false
-    integer udg_CountGuardsExorcist = 0
-    boolean udg_IsGameEnd = false
-    group udg_PortalCastersMagi = null
-    fogmodifier array udg_BaseVisionFogModifier
-    timer udg_InitMapTimer = null
-    timer array udg_HintsTimerPlayer
-    force udg_Drenor_Bull_Hint_Player_Group = null
-    string array udg_Hero_Player_Color_String
-    sound array udg_Game_Sound
-    real array udg_Player_Taken_Damage_Current
-    real array udg_Player_Taken_Damage_All
-    real array udg_Player_Received_Damage_Current
-    boolean array udg_System_ShowAbil_And_Items_Hint
-    timer udg_TimerShowAndFlushAllPlayerDmg = null
-    boolean array udg_Boolean_Player_Fast_Purchase
-    location array udg_Temp_Location
-    boolean udg_Boolean_Is_Rain = false
-    timer udg_Timer_Lightning_Strike_Weather = null
-    integer array udg_Integer_Creep_On_Line_Spawn
-    group array udg_Group_Pickeds_Refrence_Panel
-    real udg_Time_Before_Creeps_Spawn = 0
-    integer udg_Count_Players_Fast_Wave_Start = 0
-    boolean array udg_Is_Player_Fast_Wave_Start
-    boolean udg_Is_Fast_Wave_Start_On_Off = false
-    integer array udg_Count_Item_Tips_Message
-    unit array udg_Rune_On_Base_Dummy
-    real array udg_Rune_On_Base_Dummy_X
-    real array udg_Rune_On_Base_Dummy_Y
-    effect array udg_Rune_On_Base_Effect
-    string array udg_Rune_On_Base_Effect_String
-    timer udg_Timer_Hint_About_Fast_Start = null
-    integer array udg_Bonus_Gold_ChestGold
-    integer udg_Wave_Progress_for_MultiBoard = 0
-    boolean udg_Is_Eiti_Arena_Already_Go = false
-    boolean udg_Fire_Boss_Turn_On = false
-    group array udg_Temp_Group
-    location udg_TempPoint = null
-    boolean array udg_Is_Rune_On_Position
-    integer array udg_Rune_Position_X
-    integer array udg_Rune_Position_Y
-    timer udg_Timer_Arrow_Pointer_Guide = null
-    integer array udg_Arrow_Pointer_Guide_X
-    integer array udg_Arrow_Pointer_Guide_Y
-    integer array udg_Arrow_Pointer_Guide_Angle
-    unit array udg_Arrow_Pointer_Guide_Unit
-    effect array udg_Arrow_Pointer_Guide_Effect
-    integer udg_Arrow_Pointer_Guide_Count = 0
-    integer array udg_EnergyWallX
-    integer array udg_EnergyWallY
-    integer array udg_EnergyWallAngle
-    integer array udg_EnergyWallCount
-    unit array udg_EnergyWallUnit
-    destructable array udg_EnergyWallBlock
-    unit array udg_BeornDenHouse
-    unit udg_BeornBoss = null
-    integer udg_Ishod_S_Beornami = 0
-    boolean udg_BeornBossFightEnd = false
-    boolean udg_IsBeronsFightWin = false
-    unit udg_Marshal = null
-    group udg_gdamageallnew = null
-    unit udg_Hero_Randomed = null
-    boolean array udg_Is_Player_Got_Randomed
-    rect gg_rct_Miners_Arena = null
-    rect gg_rct_Duel_left = null
-    rect gg_rct_Portal_1_down_left_Start = null
-    rect gg_rct_Base = null
-    rect gg_rct_Portal_baza = null
-    rect gg_rct_Les_2 = null
-    rect gg_rct_Les_1 = null
-    rect gg_rct_Pogoda_v_bolote = null
-    rect gg_rct_cast_magi = null
-    rect gg_rct_Event_Bonus_Etei_arena_1 = null
-    rect gg_rct_Portal_3_up_Start = null
-    rect gg_rct_Portal_2_down_right_Start = null
-    rect gg_rct_Oblstb_Tavern = null
-    rect gg_rct_Hero_Arena = null
-    rect gg_rct_les_3 = null
-    rect gg_rct_Respawn_Heroes = null
-    rect gg_rct_Oblast_Teleporta_Arena_Bot = null
-    rect gg_rct_Oblast_Teleporta_Arena_Top = null
-    rect gg_rct_6 = null
-    rect gg_rct_BaseDopVision = null
-    rect gg_rct_Center_Vision = null
-    rect gg_rct_Portal_Attack_Dummy_Left = null
-    rect gg_rct_Portal_Attack_Dummy_Right = null
-    rect gg_rct_Portal_Attack_Dummy_Top = null
-    rect gg_rct_Duel_right = null
-    rect gg_rct_PlayableAreaVisionDeBag = null
-    rect gg_rct_MinusVision1 = null
-    rect gg_rct_Les1_Dop1 = null
-    rect gg_rct_Les1_Dop2 = null
-    rect gg_rct_Beorn_Boss_Area = null
-    rect gg_rct_Beorn_Boss_Area2 = null
-    camerasetup gg_cam_Kamera_na_taverni = null
-    camerasetup gg_cam_Kamera_glavnoi_bazi = null
-    camerasetup gg_cam_Camera_Eiti_Arena = null
-    camerasetup gg_cam_Camera_Eiti_Arena_Top_Portal = null
-    camerasetup gg_cam_Camera_Eiti_Arena_Bot_Portal = null
-    camerasetup gg_cam_Camera_miners_arena = null
-    camerasetup gg_cam_Camera_BossFightStart = null
-    camerasetup gg_cam_Camera_Duel_Arena = null
-    camerasetup gg_cam_Kamera_cast_magi = null
-    camerasetup gg_cam_Camera_Beorn_Den1 = null
-    camerasetup gg_cam_Camera_Beorn_Den2 = null
-    camerasetup gg_cam_Camera_Beorn_Den3 = null
-    camerasetup gg_cam_Camera_Beorn_Den4 = null
-    camerasetup gg_cam_Camera_Beorn_Den5 = null
-    camerasetup gg_cam_Camera_Beorn_Den6 = null
-    sound gg_snd_HeroFirelordYesAttack1 = null
-    sound gg_snd_HeroFirelordYesAttack2 = null
-    sound gg_snd_HeroFirelordYesAttack3 = null
-    sound gg_snd_HeroFirelordWarcry1 = null
-    sound gg_snd_HeroLichReady1 = null
-    sound gg_snd_HeroLichYesAttack1 = null
-    sound gg_snd_HeroLichYesAttack2 = null
-    sound gg_snd_HeroLichYesAttack3 = null
-    sound gg_snd_DeathSound1 = null
-    sound gg_snd_KnightNoGold1 = null
-    sound gg_snd_KnightInventoryFull1 = null
-    sound gg_snd_HeroStep1 = null
-    sound gg_snd_HeroStep2 = null
-    sound gg_snd_HeroStep3 = null
-    sound gg_snd_HeroStep4 = null
-    sound gg_snd_HuntressYesAttack4 = null
-    sound gg_snd_WardenAttackEffort1 = null
-    sound gg_snd_AlchemistChemicalBurst1 = null
-    sound gg_snd_AlchemistMorph1 = null
-    sound gg_snd_HeroAlchemistYesAttack1 = null
-    trigger gg_trg_Animation_test_____________________u = null
-    trigger gg_trg_Players_Start_Script = null
-    trigger gg_trg_InitMap = null
-    trigger gg_trg_InitMapStage2 = null
-    trigger gg_trg_System_Spells_Load = null
-    trigger gg_trg_Items_Preload = null
-    trigger gg_trg_Igrok_Massiv_Save = null
-    trigger gg_trg_Load_Vsiakoe = null
-    trigger gg_trg_Igrok_Massiv_Liver = null
-    trigger gg_trg_Messager = null
-    trigger gg_trg_Create_TExttags_about_Shops = null
-    trigger gg_trg_InitHashtable = null
-    trigger gg_trg_Save_Sounds = null
-    trigger gg_trg_HandleCounter = null
-    trigger gg_trg_Set_Chlenix = null
-    trigger gg_trg_Set_Energy_Walls = null
-    trigger gg_trg_Test_System_Anvar = null
-    trigger gg_trg_test_eiti_arena = null
-    trigger gg_trg_Nachalo_Eiti_aren = null
-    trigger gg_trg_HeroDeadonEitiArena = null
-    trigger gg_trg__PortalCheckTop = null
-    trigger gg_trg__PortalCheckBot = null
-    trigger gg_trg_Eiti_Dead = null
-    trigger gg_trg_LinkItemsInit = null
-    trigger gg_trg_ItemPickedUp = null
-    trigger gg_trg_ChargesConnecting = null
-    trigger gg_trg_Remove_Dammi_Items = null
-    trigger gg_trg_Save_Items_Cost = null
-    trigger gg_trg_Ice_Boss = null
-    trigger gg_trg_Ice_Wall = null
-    trigger gg_trg_Ice_Storm = null
-    trigger gg_trg_Ice_Rain = null
-    trigger gg_trg_Cold_Punishment = null
-    trigger gg_trg_Ice_Restoration = null
-    trigger gg_trg_Turn_on_Fire_Bossfight = null
-    trigger gg_trg_test_fire_boss = null
-    trigger gg_trg_BossStart = null
-    trigger gg_trg_FlameSpells = null
-    trigger gg_trg_Fire_Circle = null
-    trigger gg_trg_Fire_Meteor = null
-    trigger gg_trg_Upgrade_Summons = null
-    trigger gg_trg_____________________________________007 = null
-    trigger gg_trg_UseBeornSpells = null
-    trigger gg_trg_Start_Beorn_Den = null
-    trigger gg_trg_Beorn_Push = null
-    trigger gg_trg_Beorn_Stomp = null
-    trigger gg_trg_HeroUnitGameSave = null
-    trigger gg_trg_INIT = null
-    trigger gg_trg_Pick_Hero_Upgrade = null
-    trigger gg_trg_Pick_Hero = null
-    trigger gg_trg_Hero_Dead = null
-    trigger gg_trg_asd = null
-    trigger gg_trg_Start_Duel = null
-    trigger gg_trg_Hero_Death_On_Duel = null
-    trigger gg_trg_Test_plus_wwave_number = null
-    trigger gg_trg_Timer_Check = null
-    trigger gg_trg_go_mochiytb_portal = null
-    trigger gg_trg_Start_game = null
-    trigger gg_trg_StartWave = null
-    trigger gg_trg_MobsAttackBase = null
-    trigger gg_trg_TeleportStuckedCreeps = null
-    trigger gg_trg_vhodit_v_zony = null
-    trigger gg_trg_Add_Gold_System_Receiving_Gold_for_Creeps = null
-    trigger gg_trg_Init_System_Receiving_Gold_for_Creeps = null
-    trigger gg_trg_Init_System_Receiving_Experience_for_Creeps = null
-    trigger gg_trg_Add_Experience_System_Receiving_Experience_for_Creeps = null
-    trigger gg_trg_Test_Potion_System = null
-    trigger gg_trg_Init_Potion_System = null
-    trigger gg_trg_Mob_Dead_Create_Potion = null
-    trigger gg_trg_Check_Potion_Picked_Up = null
-    trigger gg_trg_InitSystem = null
-    trigger gg_trg_EnterUnit = null
-    trigger gg_trg_AddDamage = null
-    trigger gg_trg_TimeTalisman = null
-    trigger gg_trg_Take_Paladin_Armor = null
-    trigger gg_trg_Take_Archimagus_Staff = null
-    trigger gg_trg_Lost_Charged_Staff_of_Lightning = null
-    trigger gg_trg_Blood_Bow = null
-    trigger gg_trg_Balance_Ring = null
-    trigger gg_trg_Armageddon_Staff = null
-    trigger gg_trg_Sargeras_Crown = null
-    trigger gg_trg_Lost_Sargeras_Crown = null
-    trigger gg_trg_Take_Sargeras_Crown = null
-    trigger gg_trg_Lost_Archimagus_Armor = null
-    trigger gg_trg_Take_Archimagus_Armor = null
-    trigger gg_trg_Sorcerers_Talisman_Cast = null
-    trigger gg_trg_Sorcerers_Talisman = null
-    trigger gg_trg_Sorcerers_Talisman_Dead_Unit = null
-    trigger gg_trg_Orc_Banner = null
-    trigger gg_trg_Devil_Axe = null
-    trigger gg_trg_Devil_Axe_Kill_Unit = null
-    trigger gg_trg_Tokugawas_Katan_Kill_Unit = null
-    trigger gg_trg_Tokugawas_Katan = null
-    trigger gg_trg_Kings_Armor = null
-    trigger gg_trg_Steel_Bib = null
-    trigger gg_trg_Archimagus_Staff = null
-    trigger gg_trg_Isidors_Scepter = null
-    trigger gg_trg_Detached_Shield_Use = null
-    trigger gg_trg_Cuirass_of_Invulnerable_Use2 = null
-    trigger gg_trg_Cuirass_of_Invulnerable_Use = null
-    trigger gg_trg_Detached_Shield_and_Cuirass_of_Invulnerable_Issue_Order = null
-    trigger gg_trg_Lost_Cuirass_of_Invulnerable = null
-    trigger gg_trg_Take_Cuirass_of_Invulnerable = null
-    trigger gg_trg_Fire_Staff = null
-    trigger gg_trg_Demon_Axe = null
-    trigger gg_trg_Demon_Axe_Kill_Unit = null
-    trigger gg_trg_Boots_Rescue = null
-    trigger gg_trg_Astral_Staff = null
-    trigger gg_trg_Healer_Staff = null
-    trigger gg_trg_Magic_Amulet = null
-    trigger gg_trg_Blood_Dagger = null
-    trigger gg_trg_Agility_Blade = null
-    trigger gg_trg_Bone_Staff_Set_Summon_Ability_Level = null
-    trigger gg_trg_Novice_Amulet = null
-    trigger gg_trg_Glove_of_Andromat = null
-    trigger gg_trg_Glove_of_Midas = null
-    trigger gg_trg_Ring_illusionist = null
-    trigger gg_trg_Armor_Skill = null
-    trigger gg_trg_Steel_gauntlets = null
-    trigger gg_trg_Dagger_Cruelty = null
-    trigger gg_trg_Heroes_more_attacked_priority_when_guards = null
-    trigger gg_trg_Player_Fast_Purchase_System = null
-    trigger gg_trg_Show_hint_abount_hints = null
-    trigger gg_trg_Show_Hint_Abount_Items = null
-    trigger gg_trg_Hint_About_Random = null
-    trigger gg_trg_Show_hint_abount_reference_panel = null
-    trigger gg_trg_Show_Ability_Learn = null
-    trigger gg_trg_System_Personal_Items_Buy_Item = null
-    trigger gg_trg_System_Personal_Items_Pick_Up_Item = null
-    trigger gg_trg_no_attack = null
-    trigger gg_trg_Select_Refrence_Panel = null
-    trigger gg_trg_ShopAnimation = null
-    trigger gg_trg_ShopStopAnimation = null
-    trigger gg_trg_RedMarkToUnit = null
-    trigger gg_trg_UnSelectedDummyRedMark = null
-    trigger gg_trg_SpecEffect_on_Casters = null
-    trigger gg_trg_PortalSpecEffects = null
-    trigger gg_trg_Gates_Start_Animation = null
-    trigger gg_trg_PlayerEnterGameCommand = null
-    trigger gg_trg_PlayerUseSpellGameCommand = null
-    trigger gg_trg_GuardsExorcistDead = null
-    trigger gg_trg_PauseUnitWhenDefeat = null
-    trigger gg_trg_PauseUnitWhenWin = null
-    trigger gg_trg_GameEndWin = null
-    trigger gg_trg_Respawn_trees_Init = null
-    trigger gg_trg_Respawn_trees = null
-    trigger gg_trg_Day_Weather = null
-    trigger gg_trg_Sky_Morning = null
-    trigger gg_trg_Sky_Day = null
-    trigger gg_trg_Night_Weather = null
-    trigger gg_trg_Sky_Evening = null
-    trigger gg_trg_Sky_Night = null
-    trigger gg_trg_Lightnings_Weather_Effect_Rainy = null
-    trigger gg_trg_Periodic_Rune_Creation = null
-    trigger gg_trg_Rune_PickedUp = null
-    trigger gg_trg_Initialization_MultiBoard = null
-    trigger gg_trg_Hero_MultiBoard_LvlUp = null
-    trigger gg_trg_Time_Check_and_Player_Gold_for_MultiBoard = null
-    trigger gg_trg_Reincarnation_Skeletons = null
-    trigger gg_trg_BossSkeletRaise = null
-    trigger gg_trg_BossSkeletSkillActiv = null
-    trigger gg_trg_Fire_Arrow = null
-    trigger gg_trg_Use_UnholyFrenzy_and_Fire_Arrow = null
-    trigger gg_trg_Use_UnholyFrenzy_and_Fire_Arrow_____________________u = null
-    trigger gg_trg_Create_Tombstone = null
-    trigger gg_trg_ZombieExploadDeath = null
-    trigger gg_trg_Damned_Soul = null
-    trigger gg_trg_Use_PowerofHorror_and_Curse_and_Slam_and_Dumned_Soul = null
-    trigger gg_trg_Throw_Meat = null
-    trigger gg_trg_Earth_Clap = null
-    trigger gg_trg_Use_PowerofHorror_and_Curse_and_Slam_____________________u = null
-    trigger gg_trg_Ghoul_Jump = null
-    trigger gg_trg_BurrowStrike = null
-    trigger gg_trg_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Ghoul_Jump = null
-    trigger gg_trg_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Ghoul______________________u = null
-    trigger gg_trg_BeetleCorpseBurrowCast = null
-    trigger gg_trg_BeetleCorpseBurrow = null
-    trigger gg_trg_Cocoon_Creation = null
-    trigger gg_trg_Poisonous_Spittle_Cast = null
-    trigger gg_trg_Holes_Of_Grave_Diggers_Debug_Kill = null
-    trigger gg_trg_Holes_Of_Grave_Diggers_Cast = null
-    trigger gg_trg_Nerub_Spider = null
-    trigger gg_trg_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDagger = null
-    trigger gg_trg_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDagger_Old = null
-    trigger gg_trg_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDa_____________________u = null
-    trigger gg_trg_Damned_Ents_Reincarnation = null
-    trigger gg_trg_Rage_of_Decay = null
-    trigger gg_trg_Use_ThrowStone_and_TurnIntoEnt = null
-    trigger gg_trg_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay = null
-    trigger gg_trg_Troll_Dead_Remove_Bugs = null
-    trigger gg_trg_Boss_Troll_Entangle_Throw = null
-    trigger gg_trg_Use_Berserk_and_BerserkBoss = null
-    trigger gg_trg_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle = null
-    trigger gg_trg_Aspect_of_Magic_Protection = null
-    trigger gg_trg_Remove_Effects_From_Bosses = null
-    trigger gg_trg_Metka_Dreneev = null
-    trigger gg_trg_Fast_Attack = null
-    trigger gg_trg_Bash_Attack = null
-    trigger gg_trg_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack = null
-    trigger gg_trg_Magic_Fire = null
-    trigger gg_trg_Blink_Strike = null
-    trigger gg_trg_Damned_Skull = null
-    trigger gg_trg_Weakness_of_Emptiness = null
-    trigger gg_trg_Essence_of_Emptiness = null
-    trigger gg_trg_Piercing_Strike = null
-    trigger gg_trg_Victim_Search = null
-    trigger gg_trg_Black_Hole = null
-    trigger gg_trg_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar = null
-    trigger gg_trg_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH = null
-    trigger gg_trg_Weakness = null
-    trigger gg_trg_Pain_Sphere = null
-    trigger gg_trg_Astral_Dispersal = null
-    trigger gg_trg_Infernal_Ram = null
-    trigger gg_trg_Fiery_Blow = null
-    trigger gg_trg_Bloody_Jump = null
-    trigger gg_trg_Blood_Absorption = null
-    trigger gg_trg_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u = null
-    trigger gg_trg_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4 = null
-    trigger gg_trg_Hatred_of_fire = null
-    trigger gg_trg_set_fire = null
-    trigger gg_trg_set_fire_2 = null
-    trigger gg_trg_the_creation_of_the_image = null
-    trigger gg_trg_fiery_explosions = null
-    trigger gg_trg_Breathoffire = null
-    trigger gg_trg_Wall_of_Fire = null
-    trigger gg_trg_Fire_Explosions = null
-    trigger gg_trg_BossStomp = null
-    trigger gg_trg_Mark_of_Fire = null
-    trigger gg_trg_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire = null
-    trigger gg_trg_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp = null
-    trigger gg_trg_Power_of_Skeletons = null
-    trigger gg_trg_Water_Elemental_Load = null
-    trigger gg_trg_Init_kreeps = null
-    trigger gg_trg_spirits_of_water_dead = null
-    trigger gg_trg_Skill_Gertva = null
-    trigger gg_trg_Opening_Streams = null
-    trigger gg_trg_Water_Explosion = null
-    trigger gg_trg_Tsunami = null
-    trigger gg_trg_Guardsman_Load = null
-    trigger gg_trg_Protective_Stand_Switch = null
-    trigger gg_trg_Learn_Fighting_Skills = null
-    trigger gg_trg_Ram_Board = null
-    trigger gg_trg_Warcry = null
-    trigger gg_trg_____________________________________001 = null
-    trigger gg_trg_____________________________________001______________________2 = null
-    trigger gg_trg_Drenor_Bull_Show_Rage_____________________u = null
-    trigger gg_trg_Drenor_Bull_Load = null
-    trigger gg_trg_Drenor_Bull_Show_Hint = null
-    trigger gg_trg_Drenor_Bull_Show_Rage = null
-    trigger gg_trg_Axe_Throw = null
-    trigger gg_trg_Violent_Roar = null
-    trigger gg_trg_upgrade_Berserk = null
-    trigger gg_trg_Learn_Spell_Rage = null
-    trigger gg_trg_GrogTarDead = null
-    trigger gg_trg_attack_hero_Rage = null
-    trigger gg_trg_kill_hero_Rage = null
-    trigger gg_trg_Sniatie_Rage = null
-    trigger gg_trg_Timer_Rage = null
-    trigger gg_trg_Illusionist_Load = null
-    trigger gg_trg_Reflection = null
-    trigger gg_trg_Illusory_Attack = null
-    trigger gg_trg_Summon_Illusions_with_Reflection = null
-    trigger gg_trg_Illusions_with_Phantoms_Dead = null
-    trigger gg_trg_BladeMaster_Load = null
-    trigger gg_trg_Dissection = null
-    trigger gg_trg_Whirlwind = null
-    trigger gg_trg_Imboweling = null
-    trigger gg_trg_Master_of_Lightnings_Load = null
-    trigger gg_trg_Thundercloud = null
-    trigger gg_trg_Power_of_Lightnings = null
-    trigger gg_trg_Electric_Field = null
-    trigger gg_trg_Storm = null
-    trigger gg_trg_Respawnlol = null
-    trigger gg_trg_Ranger_Load = null
-    trigger gg_trg_MultiShotSwitch = null
-    trigger gg_trg_Learn_Release_of_Arrows = null
-    trigger gg_trg_Release_of_Arrows = null
-    trigger gg_trg_Dexterity_of_the_Ranger = null
-    trigger gg_trg_Healer_Load = null
-    trigger gg_trg_Good_Healing = null
-    trigger gg_trg_Spiritual_Communication = null
-    trigger gg_trg_Curing_Light = null
-    trigger gg_trg_Guardian_Angel = null
-    trigger gg_trg_Paladin_Load = null
-    trigger gg_trg_Spiral_of_Light = null
-    trigger gg_trg_Keeper_Seal = null
-    trigger gg_trg_Light_Hammer = null
-    trigger gg_trg_God_Hand = null
-    trigger gg_trg_Stone_Guard_Load = null
-    trigger gg_trg_Boulder_Throw = null
-    trigger gg_trg_Earth_Shiver = null
-    trigger gg_trg_Learn_Stone_Armor = null
-    trigger gg_trg_Rock_Strike = null
-    trigger gg_trg_Archdruid_Load = null
-    trigger gg_trg_Energy_of_Nature = null
-    trigger gg_trg_Life_Chain = null
-    trigger gg_trg_Ent_Creation = null
-    trigger gg_trg_Nature_Wrath = null
-    trigger gg_trg_Falling_Star = null
-    trigger gg_trg_Moon_Chackram = null
-    trigger gg_trg_Moon_Wind = null
-    trigger gg_trg_Night_Heart = null
-    trigger gg_trg_MoonWarrior_Load = null
-    trigger gg_trg_Ancient_Communication = null
-    trigger gg_trg_Learn_Power_of_Ancestors = null
-    trigger gg_trg_Switch_Power_of_Ancestors = null
-    trigger gg_trg_Earth_Split = null
-    trigger gg_trg_Ancient_Help = null
-    trigger gg_trg_SpiritBreaker_Load = null
-    trigger gg_trg_Power_of_Ancestors_Switch = null
-    trigger gg_trg_Dash = null
-    trigger gg_trg_Dagger_Throw = null
-    trigger gg_trg_Kara_Justice = null
-    trigger gg_trg_Warden_Load = null
-    trigger gg_trg_Strength_Fist = null
-    trigger gg_trg_Fighting_Impact = null
-    trigger gg_trg_Learn_Marshal_Armor = null
-    trigger gg_trg_Illusive_Army = null
-    trigger gg_trg_Marshal_Load = null
-    trigger gg_trg_Chain_Lightning = null
-    trigger gg_trg_Magic_Trap = null
-    trigger gg_trg_Remove_Lightning_Form_Dead_Units = null
-    trigger gg_trg_EnergyWave = null
-    trigger gg_trg_Magic_Epicenter = null
-    trigger gg_trg_Load_ArchMage = null
-    trigger gg_trg_Toxic_Field = null
-    trigger gg_trg_Poison_Bomb = null
-    trigger gg_trg_Learn_Ogre_Rage = null
-    trigger gg_trg_Potion_of_Growth = null
-    trigger gg_trg_Load_Alchemist = null
-    trigger gg_trg_Case_Shot = null
-    trigger gg_trg_Learn_Fire_Position = null
-    trigger gg_trg_Dwarf_Cannon = null
-    trigger gg_trg_Load_Sniper = null
-    trigger gg_trg_InitSkills_damage = null
-    trigger gg_trg_Vhodit_v_zony_damage = null
-    trigger gg_trg_Passive_Skill_Storm_bolt = null
-    trigger gg_trg_The_power_of_the_rider = null
-    trigger gg_trg_Collision_flight = null
-    trigger gg_trg_Thunderous_Storm = null
-    trigger gg_trg_Hero_Dead______________________4 = null
-    trigger gg_trg_Hero_Dead______________________3 = null
-    trigger gg_trg_Hero_Dead______________________2 = null
-    trigger gg_trg_Hero_Dead_____________________u = null
-    unit gg_unit_o003_0028 = null
-    unit gg_unit_o003_0027 = null
-    unit gg_unit_n00Y_0102 = null
-    unit gg_unit_h01K_0100 = null
-    unit gg_unit_e002_0106 = null
-    unit gg_unit_e002_0108 = null
-    unit gg_unit_n00Y_0101 = null
-    unit gg_unit_h01K_0109 = null
-endglobals
+force udg_IGRAET = null
+multiboard udg_Multiboard = null
+integer udg_Time_second = 0
+integer udg_Time_minuts = 0
+integer udg_Time_hours = 0
+force udg_Liver = null
+unit array udg_Dammy_Portal
+timer udg_Timer_Nomera_Volni = null
+integer array udg_Wave_Unit_tape
+integer udg_number_of_otriad_mobs = 0
+integer udg_Nomer_samoi_volni = 0
+boolean array udg_Igraet_Igrok
+force array udg_Duel_Igrok
+unit array udg_herounit
+integer udg_DrenorBugaiRage = 0
+unit udg_GrorTar = null
+group udg_Weave_group = null
+timer udg_Timer_Check_Forkreep_system = null
+integer udg_Integer_kreeps_system_check = 0
+hashtable udg_hash = null
+integer array udg_Heroes_Types
+integer udg_Random_Hero_Count = 0
+integer udg_Total_Heroes_Count = 0
+integer array udg_Heroes_Random_Data
+force udg_Gruppa_Igrokov_Vibor_Heroev = null
+timer udg_Timer_Eiti_Areni = null
+group udg_Gruppa_HeroUnitov_Geroev = null
+integer array udg_Integer_Kolvo_Giznei_EtitArena
+group udg_OtriadPortalUnitsEitiArena = null
+weathereffect udg_BossFightWeather = null
+unit udg_Unit_FilterMostNearUnit = null
+group udg_DamageGroup = null
+integer array udg_spirits_of_water
+unit udg_preloader = null
+integer udg_Integer_spirits_of_water = 0
+leaderboard udg_HandleBoard = null
+timer udg_DrenorBugaiRageTimer = null
+timer udg_GrogTarRageTimer = null
+group udg_GroupRandomUnitFromGroup = null
+dialog udg_Dialog_Select_Difficult = null
+timer udg_TimerMobsAttackBase = null
+force udg_Players_Enemy_Group = null
+integer udg_count = 0
+timer udg_Timer_Dialog_Select = null
+sound udg_SimError = null
+string array udg_ColorString
+real array udg_Temp_Real
+player array udg_Temp_Player
+unit udg_Temp_Unit = null
+integer array udg_Temp_Integer
+force udg_Players_Ally_Group = null
+integer udg_CountPlayers = 0
+integer array udg_PlayerNumberInMB
+multiboard udg_MultiBoard = null
+string array udg_MutliBoardHeroIcon
+force udg_PlayerGroup = null
+integer array udg_MultiBoard_Player_Kills_Count
+integer array udg_MultiBoard_Player_Deaths_Count
+integer array udg_MultiBoard_Player_Assist_Count
+integer array udg_Hero_Respawn_Time
+string array udg_Potion_Effect
+string array udg_Potion_Type
+integer array udg_Potion_Heal_Amount
+real array udg_Potion_Size
+weathereffect udg_BossFightWeather2 = null
+timerdialog udg_TimerDialog_Nomera_Volni = null
+integer udg_Integer_Item_Recipe_Level = 0
+boolean udg_Show_Item_Link_Text = false
+timer udg_ttt = null
+unit array udg_ShopSelectedForPlayer
+effect array udg_ShopEffectSelectedForPlayer
+weathereffect array udg_Weather
+unit array udg_DummyHeroPick
+boolean udg_IsMinimapPingGuardsAttacked = false
+integer udg_CountGuardsExorcist = 0
+boolean udg_IsGameEnd = false
+group udg_PortalCastersMagi = null
+fogmodifier array udg_BaseVisionFogModifier
+timer udg_InitMapTimer = null
+timer array udg_HintsTimerPlayer
+force udg_Drenor_Bull_Hint_Player_Group = null
+string array udg_Hero_Player_Color_String
+sound array udg_Game_Sound
+real array udg_Player_Taken_Damage_Current
+real array udg_Player_Taken_Damage_All
+real array udg_Player_Received_Damage_Current
+boolean array udg_System_ShowAbil_And_Items_Hint
+timer udg_TimerShowAndFlushAllPlayerDmg = null
+boolean array udg_Boolean_Player_Fast_Purchase
+location array udg_Temp_Location
+boolean udg_Boolean_Is_Rain = false
+timer udg_Timer_Lightning_Strike_Weather = null
+integer array udg_Integer_Creep_On_Line_Spawn
+group array udg_Group_Pickeds_Refrence_Panel
+real udg_Time_Before_Creeps_Spawn = 0
+integer udg_Count_Players_Fast_Wave_Start = 0
+boolean array udg_Is_Player_Fast_Wave_Start
+boolean udg_Is_Fast_Wave_Start_On_Off = false
+integer array udg_Count_Item_Tips_Message
+unit array udg_Rune_On_Base_Dummy
+real array udg_Rune_On_Base_Dummy_X
+real array udg_Rune_On_Base_Dummy_Y
+effect array udg_Rune_On_Base_Effect
+string array udg_Rune_On_Base_Effect_String
+timer udg_Timer_Hint_About_Fast_Start = null
+integer array udg_Bonus_Gold_ChestGold
+integer udg_Wave_Progress_for_MultiBoard = 0
+boolean udg_Is_Eiti_Arena_Already_Go = false
+boolean udg_Fire_Boss_Turn_On = false
+group array udg_Temp_Group
+boolean array udg_Is_Rune_On_Position
+integer array udg_Rune_Position_X
+integer array udg_Rune_Position_Y
+timer udg_Timer_Arrow_Pointer_Guide = null
+integer array udg_Arrow_Pointer_Guide_X
+integer array udg_Arrow_Pointer_Guide_Y
+integer array udg_Arrow_Pointer_Guide_Angle
+unit array udg_Arrow_Pointer_Guide_Unit
+effect array udg_Arrow_Pointer_Guide_Effect
+integer udg_Arrow_Pointer_Guide_Count = 0
+integer array udg_EnergyWallX
+integer array udg_EnergyWallY
+integer array udg_EnergyWallAngle
+integer array udg_EnergyWallCount
+unit array udg_EnergyWallUnit
+destructable array udg_EnergyWallBlock
+unit array udg_BeornDenHouse
+unit udg_BeornBoss = null
+integer udg_Ishod_S_Beornami = 0
+boolean udg_BeornBossFightEnd = false
+boolean udg_IsBeronsFightWin = false
+group udg_gdamageallnew = null
+unit udg_Hero_Randomed = null
+boolean array udg_Is_Player_Got_Randomed
+rect gg_rct_Miners_Arena = null
+rect gg_rct_Duel_left = null
+rect gg_rct_Portal_1_down_left_Start = null
+rect gg_rct_Base = null
+rect gg_rct_Portal_baza = null
+rect gg_rct_Les_2 = null
+rect gg_rct_Les_1 = null
+rect gg_rct_Pogoda_v_bolote = null
+rect gg_rct_cast_magi = null
+rect gg_rct_Event_Bonus_Etei_arena_1 = null
+rect gg_rct_Portal_3_up_Start = null
+rect gg_rct_Portal_2_down_right_Start = null
+rect gg_rct_Oblstb_Tavern = null
+rect gg_rct_Hero_Arena = null
+rect gg_rct_les_3 = null
+rect gg_rct_Respawn_Heroes = null
+rect gg_rct_Oblast_Teleporta_Arena_Bot = null
+rect gg_rct_Oblast_Teleporta_Arena_Top = null
+rect gg_rct_6 = null
+rect gg_rct_BaseDopVision = null
+rect gg_rct_Center_Vision = null
+rect gg_rct_Portal_Attack_Dummy_Left = null
+rect gg_rct_Portal_Attack_Dummy_Right = null
+rect gg_rct_Portal_Attack_Dummy_Top = null
+rect gg_rct_Duel_right = null
+rect gg_rct_PlayableAreaVisionDeBag = null
+rect gg_rct_MinusVision1 = null
+rect gg_rct_Les1_Dop1 = null
+rect gg_rct_Les1_Dop2 = null
+rect gg_rct_Beorn_Boss_Area = null
+rect gg_rct_Beorn_Boss_Area2 = null
+camerasetup gg_cam_Kamera_na_taverni = null
+camerasetup gg_cam_Kamera_glavnoi_bazi = null
+camerasetup gg_cam_Camera_Eiti_Arena = null
+camerasetup gg_cam_Camera_Eiti_Arena_Top_Portal = null
+camerasetup gg_cam_Camera_Eiti_Arena_Bot_Portal = null
+camerasetup gg_cam_Camera_miners_arena = null
+camerasetup gg_cam_Camera_BossFightStart = null
+camerasetup gg_cam_Camera_Duel_Arena = null
+camerasetup gg_cam_Kamera_cast_magi = null
+camerasetup gg_cam_Camera_Beorn_Den1 = null
+camerasetup gg_cam_Camera_Beorn_Den2 = null
+camerasetup gg_cam_Camera_Beorn_Den3 = null
+camerasetup gg_cam_Camera_Beorn_Den4 = null
+camerasetup gg_cam_Camera_Beorn_Den5 = null
+camerasetup gg_cam_Camera_Beorn_Den6 = null
+sound gg_snd_HeroFirelordYesAttack1 = null
+sound gg_snd_HeroFirelordYesAttack2 = null
+sound gg_snd_HeroFirelordYesAttack3 = null
+sound gg_snd_HeroFirelordWarcry1 = null
+sound gg_snd_HeroLichReady1 = null
+sound gg_snd_HeroLichYesAttack1 = null
+sound gg_snd_HeroLichYesAttack2 = null
+sound gg_snd_HeroLichYesAttack3 = null
+sound gg_snd_DeathSound1 = null
+sound gg_snd_KnightNoGold1 = null
+sound gg_snd_KnightInventoryFull1 = null
+sound gg_snd_HeroStep1 = null
+sound gg_snd_HeroStep2 = null
+sound gg_snd_HeroStep3 = null
+sound gg_snd_HeroStep4 = null
+sound gg_snd_HuntressYesAttack4 = null
+sound gg_snd_WardenAttackEffort1 = null
+sound gg_snd_AlchemistChemicalBurst1 = null
+sound gg_snd_AlchemistMorph1 = null
+sound gg_snd_HeroAlchemistYesAttack1 = null
+trigger gg_trg_Players_Start_Script = null
+trigger gg_trg_InitMap = null
+trigger gg_trg_InitMapStage2 = null
+trigger gg_trg_System_Spells_Load = null
+trigger gg_trg_Items_Preload = null
+trigger gg_trg_Igrok_Massiv_Save = null
+trigger gg_trg_Load_Vsiakoe = null
+trigger gg_trg_Igrok_Massiv_Liver = null
+trigger gg_trg_Messager = null
+trigger gg_trg_Create_TExttags_about_Shops = null
+trigger gg_trg_InitHashtable = null
+trigger gg_trg_Save_Sounds = null
+trigger gg_trg_Set_Chlenix = null
+trigger gg_trg_Set_Energy_Walls = null
+trigger gg_trg_Nachalo_Eiti_aren = null
+trigger gg_trg_HeroDeadonEitiArena = null
+trigger gg_trg__PortalCheckTop = null
+trigger gg_trg__PortalCheckBot = null
+trigger gg_trg_LinkItemsInit = null
+trigger gg_trg_ItemPickedUp = null
+trigger gg_trg_ChargesConnecting = null
+trigger gg_trg_Remove_Dammi_Items = null
+trigger gg_trg_Save_Items_Cost = null
+trigger gg_trg_Ice_Boss = null
+trigger gg_trg_Ice_Wall = null
+trigger gg_trg_Ice_Storm = null
+trigger gg_trg_Ice_Rain = null
+trigger gg_trg_Cold_Punishment = null
+trigger gg_trg_Ice_Restoration = null
+trigger gg_trg_BossStart = null
+trigger gg_trg_FlameSpells = null
+trigger gg_trg_Fire_Circle = null
+trigger gg_trg_Fire_Meteor = null
+trigger gg_trg_Upgrade_Summons = null
+trigger gg_trg_UseBeornSpells = null
+trigger gg_trg_Start_Beorn_Den = null
+trigger gg_trg_Beorn_Push = null
+trigger gg_trg_Beorn_Stomp = null
+trigger gg_trg_HeroUnitGameSave = null
+trigger gg_trg_INIT = null
+trigger gg_trg_Pick_Hero_Upgrade = null
+trigger gg_trg_Hero_Dead = null
+trigger gg_trg_Start_Duel = null
+trigger gg_trg_Hero_Death_On_Duel = null
+trigger gg_trg_Timer_Check = null
+trigger gg_trg_go_mochiytb_portal = null
+trigger gg_trg_Start_game = null
+trigger gg_trg_StartWave = null
+trigger gg_trg_MobsAttackBase = null
+trigger gg_trg_TeleportStuckedCreeps = null
+trigger gg_trg_vhodit_v_zony = null
+trigger gg_trg_Add_Gold_System_Receiving_Gold_for_Creeps = null
+trigger gg_trg_Init_System_Receiving_Gold_for_Creeps = null
+trigger gg_trg_Init_System_Receiving_Experience_for_Creeps = null
+trigger gg_trg_Add_Experience_System_Receiving_Experience_for_Creeps = null
+trigger gg_trg_Init_Potion_System = null
+trigger gg_trg_Mob_Dead_Create_Potion = null
+trigger gg_trg_Check_Potion_Picked_Up = null
+trigger gg_trg_InitSystem = null
+trigger gg_trg_EnterUnit = null
+trigger gg_trg_AddDamage = null
+trigger gg_trg_TimeTalisman = null
+trigger gg_trg_Take_Paladin_Armor = null
+trigger gg_trg_Take_Archimagus_Staff = null
+trigger gg_trg_Lost_Charged_Staff_of_Lightning = null
+trigger gg_trg_Blood_Bow = null
+trigger gg_trg_Balance_Ring = null
+trigger gg_trg_Armageddon_Staff = null
+trigger gg_trg_Sargeras_Crown = null
+trigger gg_trg_Lost_Sargeras_Crown = null
+trigger gg_trg_Take_Sargeras_Crown = null
+trigger gg_trg_Lost_Archimagus_Armor = null
+trigger gg_trg_Take_Archimagus_Armor = null
+trigger gg_trg_Sorcerers_Talisman_Cast = null
+trigger gg_trg_Sorcerers_Talisman = null
+trigger gg_trg_Sorcerers_Talisman_Dead_Unit = null
+trigger gg_trg_Orc_Banner = null
+trigger gg_trg_Devil_Axe = null
+trigger gg_trg_Devil_Axe_Kill_Unit = null
+trigger gg_trg_Tokugawas_Katan_Kill_Unit = null
+trigger gg_trg_Tokugawas_Katan = null
+trigger gg_trg_Kings_Armor = null
+trigger gg_trg_Steel_Bib = null
+trigger gg_trg_Archimagus_Staff = null
+trigger gg_trg_Isidors_Scepter = null
+trigger gg_trg_Detached_Shield_Use = null
+trigger gg_trg_Cuirass_of_Invulnerable_Use2 = null
+trigger gg_trg_Lost_Cuirass_of_Invulnerable = null
+trigger gg_trg_Take_Cuirass_of_Invulnerable = null
+trigger gg_trg_Fire_Staff = null
+trigger gg_trg_Demon_Axe = null
+trigger gg_trg_Demon_Axe_Kill_Unit = null
+trigger gg_trg_Boots_Rescue = null
+trigger gg_trg_Astral_Staff = null
+trigger gg_trg_Healer_Staff = null
+trigger gg_trg_Magic_Amulet = null
+trigger gg_trg_Blood_Dagger = null
+trigger gg_trg_Agility_Blade = null
+trigger gg_trg_Bone_Staff_Set_Summon_Ability_Level = null
+trigger gg_trg_Novice_Amulet = null
+trigger gg_trg_Glove_of_Andromat = null
+trigger gg_trg_Glove_of_Midas = null
+trigger gg_trg_Heroes_more_attacked_priority_when_guards = null
+trigger gg_trg_Player_Fast_Purchase_System = null
+trigger gg_trg_Show_hint_abount_hints = null
+trigger gg_trg_Show_Hint_Abount_Items = null
+trigger gg_trg_Hint_About_Random = null
+trigger gg_trg_Show_hint_abount_reference_panel = null
+trigger gg_trg_Show_Ability_Learn = null
+trigger gg_trg_System_Personal_Items_Buy_Item = null
+trigger gg_trg_System_Personal_Items_Pick_Up_Item = null
+trigger gg_trg_no_attack = null
+trigger gg_trg_Select_Refrence_Panel = null
+trigger gg_trg_ShopAnimation = null
+trigger gg_trg_ShopStopAnimation = null
+trigger gg_trg_RedMarkToUnit = null
+trigger gg_trg_UnSelectedDummyRedMark = null
+trigger gg_trg_SpecEffect_on_Casters = null
+trigger gg_trg_PortalSpecEffects = null
+trigger gg_trg_Gates_Start_Animation = null
+trigger gg_trg_PlayerEnterGameCommand = null
+trigger gg_trg_PlayerUseSpellGameCommand = null
+trigger gg_trg_GuardsExorcistDead = null
+trigger gg_trg_PauseUnitWhenDefeat = null
+trigger gg_trg_PauseUnitWhenWin = null
+trigger gg_trg_GameEndWin = null
+trigger gg_trg_Respawn_trees_Init = null
+trigger gg_trg_Respawn_trees = null
+trigger gg_trg_Day_Weather = null
+trigger gg_trg_Sky_Morning = null
+trigger gg_trg_Sky_Day = null
+trigger gg_trg_Night_Weather = null
+trigger gg_trg_Sky_Evening = null
+trigger gg_trg_Sky_Night = null
+trigger gg_trg_Lightnings_Weather_Effect_Rainy = null
+trigger gg_trg_Periodic_Rune_Creation = null
+trigger gg_trg_Rune_PickedUp = null
+trigger gg_trg_Initialization_MultiBoard = null
+trigger gg_trg_Hero_MultiBoard_LvlUp = null
+trigger gg_trg_Time_Check_and_Player_Gold_for_MultiBoard = null
+trigger gg_trg_Reincarnation_Skeletons = null
+trigger gg_trg_BossSkeletRaise = null
+trigger gg_trg_BossSkeletSkillActiv = null
+trigger gg_trg_Fire_Arrow = null
+trigger gg_trg_Use_UnholyFrenzy_and_Fire_Arrow = null
+trigger gg_trg_Create_Tombstone = null
+trigger gg_trg_ZombieExploadDeath = null
+trigger gg_trg_Damned_Soul = null
+trigger gg_trg_Use_PowerofHorror_and_Curse_and_Slam_and_Dumned_Soul = null
+trigger gg_trg_Throw_Meat = null
+trigger gg_trg_Earth_Clap = null
+trigger gg_trg_Ghoul_Jump = null
+trigger gg_trg_BurrowStrike = null
+trigger gg_trg_Use_Raise_Skeletons_and_Death_Coil_and_Trupoedi_and_Pierce_and_Ghoul_Jump = null
+trigger gg_trg_BeetleCorpseBurrowCast = null
+trigger gg_trg_BeetleCorpseBurrow = null
+trigger gg_trg_Cocoon_Creation = null
+trigger gg_trg_Poisonous_Spittle_Cast = null
+trigger gg_trg_Holes_Of_Grave_Diggers_Debug_Kill = null
+trigger gg_trg_Holes_Of_Grave_Diggers_Cast = null
+trigger gg_trg_Nerub_Spider = null
+trigger gg_trg_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDagger = null
+trigger gg_trg_Damned_Ents_Reincarnation = null
+trigger gg_trg_Rage_of_Decay = null
+trigger gg_trg_Use_ThrowStone_and_TurnIntoEnt = null
+trigger gg_trg_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay = null
+trigger gg_trg_Troll_Dead_Remove_Bugs = null
+trigger gg_trg_Boss_Troll_Entangle_Throw = null
+trigger gg_trg_Use_Berserk_and_BerserkBoss = null
+trigger gg_trg_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle = null
+trigger gg_trg_Aspect_of_Magic_Protection = null
+trigger gg_trg_Remove_Effects_From_Bosses = null
+trigger gg_trg_Metka_Dreneev = null
+trigger gg_trg_Fast_Attack = null
+trigger gg_trg_Bash_Attack = null
+trigger gg_trg_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack = null
+trigger gg_trg_Blink_Strike = null
+trigger gg_trg_Victim_Search = null
+trigger gg_trg_Black_Hole = null
+trigger gg_trg_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar = null
+trigger gg_trg_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH = null
+trigger gg_trg_Weakness = null
+trigger gg_trg_Astral_Dispersal = null
+trigger gg_trg_Infernal_Ram = null
+trigger gg_trg_Fiery_Blow = null
+trigger gg_trg_Bloody_Jump = null
+trigger gg_trg_Blood_Absorption = null
+trigger gg_trg_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u = null
+trigger gg_trg_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4 = null
+trigger gg_trg_Hatred_of_fire = null
+trigger gg_trg_set_fire = null
+trigger gg_trg_set_fire_2 = null
+trigger gg_trg_the_creation_of_the_image = null
+trigger gg_trg_fiery_explosions = null
+trigger gg_trg_Breathoffire = null
+trigger gg_trg_Fire_Explosions = null
+trigger gg_trg_BossStomp = null
+trigger gg_trg_Mark_of_Fire = null
+trigger gg_trg_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire = null
+trigger gg_trg_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp = null
+trigger gg_trg_Power_of_Skeletons = null
+trigger gg_trg_Water_Elemental_Load = null
+trigger gg_trg_Init_kreeps = null
+trigger gg_trg_spirits_of_water_dead = null
+trigger gg_trg_Skill_Gertva = null
+trigger gg_trg_Opening_Streams = null
+trigger gg_trg_Water_Explosion = null
+trigger gg_trg_Tsunami = null
+trigger gg_trg_Guardsman_Load = null
+trigger gg_trg_Protective_Stand_Switch = null
+trigger gg_trg_Learn_Fighting_Skills = null
+trigger gg_trg_Ram_Board = null
+trigger gg_trg_Warcry = null
+trigger gg_trg_Drenor_Bull_Load = null
+trigger gg_trg_Drenor_Bull_Show_Hint = null
+trigger gg_trg_Drenor_Bull_Show_Rage = null
+trigger gg_trg_Axe_Throw = null
+trigger gg_trg_Violent_Roar = null
+trigger gg_trg_upgrade_Berserk = null
+trigger gg_trg_Learn_Spell_Rage = null
+trigger gg_trg_GrogTarDead = null
+trigger gg_trg_attack_hero_Rage = null
+trigger gg_trg_kill_hero_Rage = null
+trigger gg_trg_Sniatie_Rage = null
+trigger gg_trg_Timer_Rage = null
+trigger gg_trg_Illusionist_Load = null
+trigger gg_trg_Reflection = null
+trigger gg_trg_Illusory_Attack = null
+trigger gg_trg_Summon_Illusions_with_Reflection = null
+trigger gg_trg_Illusions_with_Phantoms_Dead = null
+trigger gg_trg_BladeMaster_Load = null
+trigger gg_trg_Dissection = null
+trigger gg_trg_Whirlwind = null
+trigger gg_trg_Imboweling = null
+trigger gg_trg_Master_of_Lightnings_Load = null
+trigger gg_trg_Thundercloud = null
+trigger gg_trg_Power_of_Lightnings = null
+trigger gg_trg_Electric_Field = null
+trigger gg_trg_Storm = null
+trigger gg_trg_Respawnlol = null
+trigger gg_trg_Ranger_Load = null
+trigger gg_trg_MultiShotSwitch = null
+trigger gg_trg_Learn_Release_of_Arrows = null
+trigger gg_trg_Release_of_Arrows = null
+trigger gg_trg_Dexterity_of_the_Ranger = null
+trigger gg_trg_Healer_Load = null
+trigger gg_trg_Good_Healing = null
+trigger gg_trg_Spiritual_Communication = null
+trigger gg_trg_Curing_Light = null
+trigger gg_trg_Guardian_Angel = null
+trigger gg_trg_Paladin_Load = null
+trigger gg_trg_Spiral_of_Light = null
+trigger gg_trg_Keeper_Seal = null
+trigger gg_trg_Light_Hammer = null
+trigger gg_trg_God_Hand = null
+trigger gg_trg_Stone_Guard_Load = null
+trigger gg_trg_Boulder_Throw = null
+trigger gg_trg_Earth_Shiver = null
+trigger gg_trg_Learn_Stone_Armor = null
+trigger gg_trg_Rock_Strike = null
+trigger gg_trg_Archdruid_Load = null
+trigger gg_trg_Energy_of_Nature = null
+trigger gg_trg_Life_Chain = null
+trigger gg_trg_Ent_Creation = null
+trigger gg_trg_Nature_Wrath = null
+trigger gg_trg_Falling_Star = null
+trigger gg_trg_Moon_Chackram = null
+trigger gg_trg_Moon_Wind = null
+trigger gg_trg_Night_Heart = null
+trigger gg_trg_MoonWarrior_Load = null
+trigger gg_trg_Ancient_Communication = null
+trigger gg_trg_Learn_Power_of_Ancestors = null
+trigger gg_trg_Switch_Power_of_Ancestors = null
+trigger gg_trg_Earth_Split = null
+trigger gg_trg_Ancient_Help = null
+trigger gg_trg_SpiritBreaker_Load = null
+trigger gg_trg_Dash = null
+trigger gg_trg_Dagger_Throw = null
+trigger gg_trg_Kara_Justice = null
+trigger gg_trg_Warden_Load = null
+trigger gg_trg_Strength_Fist = null
+trigger gg_trg_Fighting_Impact = null
+trigger gg_trg_Learn_Marshal_Armor = null
+trigger gg_trg_Illusive_Army = null
+trigger gg_trg_Marshal_Load = null
+trigger gg_trg_Chain_Lightning = null
+trigger gg_trg_Magic_Trap = null
+trigger gg_trg_Remove_Lightning_Form_Dead_Units = null
+trigger gg_trg_EnergyWave = null
+trigger gg_trg_Magic_Epicenter = null
+trigger gg_trg_Load_ArchMage = null
+trigger gg_trg_Toxic_Field = null
+trigger gg_trg_Poison_Bomb = null
+trigger gg_trg_Learn_Ogre_Rage = null
+trigger gg_trg_Potion_of_Growth = null
+trigger gg_trg_Load_Alchemist = null
+trigger gg_trg_Case_Shot = null
+trigger gg_trg_Learn_Fire_Position = null
+trigger gg_trg_Dwarf_Cannon = null
+trigger gg_trg_Load_Sniper = null
+unit gg_unit_o003_0028 = null
+unit gg_unit_o003_0027 = null
+unit gg_unit_n00Y_0102 = null
+unit gg_unit_h01K_0100 = null
+unit gg_unit_e002_0106 = null
+unit gg_unit_e002_0108 = null
+unit gg_unit_n00Y_0101 = null
+unit gg_unit_h01K_0109 = null
 function InitGlobals
     integer i = 0
     udg_IGRAET = CreateForce()
@@ -785,15 +709,9 @@ function CreateNeutralPassive
     SetUnitState(gg_unit_e002_0108, UNIT_STATE_MANA, 0)
     gg_unit_h01K_0109 = CreateUnit(p, 'h01K', 1268., -6027.5, 89.41)
 endfunction
-function CreatePlayerBuildings
-endfunction
-function CreatePlayerUnits
-endfunction
 function CreateAllUnits
     CreateNeutralPassiveBuildings()
-    CreatePlayerBuildings()
     CreateNeutralPassive()
-    CreatePlayerUnits()
 endfunction
 function CreateRegions
     weathereffect we
@@ -967,28 +885,6 @@ function CreateCameras
     CameraSetupSetField(gg_cam_Camera_Beorn_Den6, CAMERA_FIELD_FIELD_OF_VIEW, 70., .0)
     CameraSetupSetField(gg_cam_Camera_Beorn_Den6, CAMERA_FIELD_FARZ, 5000., .0)
     CameraSetupSetDestPosition(gg_cam_Camera_Beorn_Den6, 1474.8, -9613.2, .0)
-endfunction
-function CopyGroup takes group g returns group
-    bj_groupAddGroupDest = CreateGroup()
-    ForGroup(g, function GroupAddGroupEnum)
-    return bj_groupAddGroupDest
-endfunction
-function DamageGroupOfUnit takes unit u, real x, real y, real radius, real damage, boolean dbuilds, boolean dmagicimmune, boolean dally
-    group g = CreateGroup()
-    unit target
-    GroupEnumUnitsInRange(g, x, y, radius, null)
-    loop
-        target = FirstOfGroup(g)
-        exitwhen target == null
-        if (dally and dbuilds) or (dally and not dbuilds and not IsUnitType(u, UNIT_TYPE_STRUCTURE)) or (IsUnitEnemy(target, GetOwningPlayer(u)) and dbuilds) or (IsUnitEnemy(target, GetOwningPlayer(u)) and not dbuilds and not IsUnitType(u, UNIT_TYPE_STRUCTURE)) then
-            UnitDamageTarget(u, target, damage, true, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS)
-        endif
-        GroupRemoveUnit(g, target)
-    endloop
-    GroupClear(g)
-    DestroyGroup(g)
-    target = null
-    g = null
 endfunction
 function KillSummonsAndIllusions takes group g
     unit Picked
@@ -1734,81 +1630,6 @@ function LinkItems takes integer count1, integer id1, integer count2, integer id
     manipulateditem = null
     p = null
 endfunction
-function ProgressBarMove
-    timer t = GetExpiredTimer()
-    integer h = GetHandleId(t)
-    texttag txt = LoadTextTagHandle(udg_hash, h, 1)
-    unit u = LoadUnitHandle(udg_hash, h, 4)
-    integer counter = LoadInteger(udg_hash, h, 5)
-    string color = LoadStr(udg_hash, h, 6)
-    integer orderId = LoadInteger(udg_hash, h, 7)
-    integer length = LoadInteger(udg_hash, h, 8)
-    integer orderunit
-    boolean orderbool = false
-    boolean display = true
-    string scolor
-    string swhite
-    string s
-    if counter > 0 then
-        counter = counter - 1
-        SaveInteger(udg_hash, h, 5, counter)
-        if orderId != 0 then
-            orderbool = true
-        endif
-        if orderbool then
-            orderunit = GetUnitCurrentOrder(u)
-            if orderunit != orderId then
-                display = false
-            endif
-        endif
-        if display then
-            scolor = color + SubString("llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll", counter, length) + "|r"
-            swhite = SubString("llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll", 0, counter)
-            s = scolor + swhite
-            SetTextTagText(txt, s, .0115)
-        else
-            counter = 0
-            SaveInteger(udg_hash, h, 5, counter)
-        endif
-    else
-        DestroyTextTag(txt)
-        FlushChildHashtable(udg_hash, h)
-        DestroyTimer(t)
-    endif
-    t = null
-    txt = null
-    u = null
-endfunction
-function AddProgressBarfake takes unit u, real size, string color, string order, real time
-    texttag txt = CreateTextTag()
-    timer t = CreateTimer()
-    integer h = GetHandleId(t)
-    real x = GetUnitX(u) + 125. * size * Cos(180. * bj_DEGTORAD)
-    real y = GetUnitY(u) + 125. * size * Sin(180. * bj_DEGTORAD)
-    integer counter = R2I('d' * size)
-    real periodic = time / counter
-    integer orderId
-    SetTextTagText(txt, SubString("llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll", 0, R2I('d' * size)), .0115)
-    SetTextTagPos(txt, x, y, 200.)
-    SetTextTagPermanent(txt, false)
-    SaveTextTagHandle(udg_hash, h, 1, txt)
-    SaveUnitHandle(udg_hash, h, 4, u)
-    SaveInteger(udg_hash, h, 5, counter)
-    SaveStr(udg_hash, h, 6, color)
-    if order != "" then
-        orderId = OrderId(order)
-        if orderId == 0 then
-            orderId = UnitId(order)
-        endif
-        SaveInteger(udg_hash, h, 7, orderId)
-    else
-        SaveInteger(udg_hash, h, 7, 0)
-    endif
-    SaveInteger(udg_hash, h, 8, counter)
-    TimerStart(t, periodic, true, function ProgressBarMove)
-    txt = null
-    t = null
-endfunction
 function IsPointInRect takes real px, real py, real cx, real cy, real ax, real ay, real bx, real by returns boolean
     real dot1 = (px - cx) * (ax - cx) + (py - cy) * (ay - cy)
     real dot2 = (ax - cx) * (ax - cx) + (ay - cy) * (ay - cy)
@@ -2056,46 +1877,6 @@ function TimerToFunction takes real time, string s, code funcname
     t = null
     t2 = null
 endfunction
-function HintsToPlayerWithDelay_ShowHint
-    timer t = GetExpiredTimer()
-    integer h = GetHandleId(t)
-    integer count = LoadInteger(udg_hash, h, $A)
-    player p = LoadPlayerHandle(udg_hash, h, $B)
-    string s
-    if count > 0 then
-        s = LoadStr(udg_hash, h, count)
-        DisplayTimedTextToPlayer(p, .0, .0, 10., "|cff32cd32ПОДСКАЗКА:|r")
-        DisplayTimedTextToPlayer(p, .0, .0, 10., s)
-        SoundForPlayer(p, 1)
-        count = count - 1
-        SaveInteger(udg_hash, h, $A, count)
-    else
-        DestroyTimer(t)
-        FlushChildHashtable(udg_hash, h)
-    endif
-    t = null
-    p = null
-endfunction
-function HintsToPlayerWithDelay takes player p
-    timer t = CreateTimer()
-    integer h = GetHandleId(t)
-    integer count = 5
-    string array s
-    s[5] = "Ваша задача: защищать стражей-заклинателей, находящихся около портала на вашей базе. Если все они погибнут - вы проиграете"
-    s[4] = "В правой части базы находятся магазины с предметами, они разделены по типу, поэтому вы можете быстро найти нужные для себя артефакты"
-    s[3] = "Просмотреть игровые команды, а также краткую информацию о карте вы можете в меню Инфо (|Cfffed312F9|r) а также на верхней панели интерфейса"
-    s[2] = "Для более легкого прохождения первых волн, купите в магазинах несколько зелий лечения здоровья и маны, они помогут вам не умирать в бою."
-    s[1] = "Приношу свои извинения, но в альфа версии карты, в лесy вокруг базы пока что никого и ничего нет. В следующих версиях там уже кое-что появится..."
-    TimerStart(t, 15., true, function HintsToPlayerWithDelay_ShowHint)
-    SaveStr(udg_hash, h, 1, s[1])
-    SaveStr(udg_hash, h, 2, s[2])
-    SaveStr(udg_hash, h, 3, s[3])
-    SaveStr(udg_hash, h, 4, s[4])
-    SaveStr(udg_hash, h, 5, s[5])
-    SaveInteger(udg_hash, h, $A, count)
-    SavePlayerHandle(udg_hash, h, $B, p)
-    t = null
-endfunction
 function ProgressBarAddPercentComplete_Stop_Animation
     timer t = GetExpiredTimer()
     integer h = GetHandleId(t)
@@ -2209,51 +1990,6 @@ function AddProgressBar takes unit target, real height, real size, real time, bo
         t = null
     endif
     dammi = null
-endfunction
-function HeroStepsPeriodicSound
-    timer t = GetExpiredTimer()
-    integer h = GetHandleId(t)
-    unit target = LoadUnitHandle(udg_hash, h, 1)
-    real x = LoadReal(udg_hash, h, 2)
-    real y = LoadReal(udg_hash, h, 3)
-    real xnew = GetUnitX(target)
-    real ynew = GetUnitY(target)
-    integer random = GetRandomInt(1, 4)
-    player p
-    if GetUnitState(target, UNIT_STATE_LIFE) > .405 and x != xnew and y != ynew then
-        p = GetOwningPlayer(target)
-        if random == 1 then
-            SoundForPlayer(p, 8)
-            BJDebugMsg("1")
-        endif
-        if random == 2 then
-            SoundForPlayer(p, 9)
-            BJDebugMsg("2")
-        endif
-        if random == 3 then
-            SoundForPlayer(p, $A)
-            BJDebugMsg("3")
-        endif
-        if random == 4 then
-            SoundForPlayer(p, $B)
-            BJDebugMsg("4")
-        endif
-        SaveReal(udg_hash, h, 2, xnew)
-        SaveReal(udg_hash, h, 3, ynew)
-    endif
-    t = null
-    target = null
-endfunction
-function HeroStepsSound takes unit target
-    timer t = CreateTimer()
-    integer h = GetHandleId(t)
-    real x = GetUnitX(target)
-    real y = GetUnitY(target)
-    SaveUnitHandle(udg_hash, h, 1, target)
-    SaveReal(udg_hash, h, 2, x)
-    SaveReal(udg_hash, h, 3, y)
-    TimerStart(t, 1., true, function HeroStepsPeriodicSound)
-    t = null
 endfunction
 function ShowAndFlushAllPlayerDamage takes boolean flushonly
     real maxtakendamage = .0
@@ -2722,14 +2458,8 @@ function InitTrig_Items_Preload
     TriggerRegisterTimerEvent(gg_trg_Items_Preload, 17., false)
     TriggerAddAction(gg_trg_Items_Preload, function Trig_Items_Preload_Actions)
 endfunction
-function Trig_Igrok_Massiv_Save_Func005Func001C returns boolean
-    return GetPlayerSlotState(Player(-1 + bj_forLoopAIndex)) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(Player(-1 + bj_forLoopAIndex)) != MAP_CONTROL_COMPUTER
-endfunction
 function Trig_Igrok_Massiv_Save_Func006002
     SetPlayerStateBJ(GetEnumPlayer(), PLAYER_STATE_RESOURCE_FOOD_CAP, 1)
-endfunction
-function Trig_Igrok_Massiv_Save_Func007C returns boolean
-    return CountPlayersInForceBJ(udg_IGRAET) <= 0
 endfunction
 function Trig_Igrok_Massiv_Save_Actions
     RemoveAllGuardPositions(Player(9))
@@ -2739,7 +2469,7 @@ function Trig_Igrok_Massiv_Save_Actions
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if Trig_Igrok_Massiv_Save_Func005Func001C() then
+        if GetPlayerSlotState(Player(-1 + bj_forLoopAIndex)) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(Player(-1 + bj_forLoopAIndex)) != MAP_CONTROL_COMPUTER then
             udg_Igraet_Igrok[bj_forLoopAIndex] = true
             ForceAddPlayer(udg_IGRAET, Player(-1 + bj_forLoopAIndex))
         else
@@ -2748,7 +2478,7 @@ function Trig_Igrok_Massiv_Save_Actions
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     ForForce(udg_IGRAET, function Trig_Igrok_Massiv_Save_Func006002)
-    if Trig_Igrok_Massiv_Save_Func007C() then
+    if CountPlayersInForceBJ(udg_IGRAET) <= 0 then
         DisplayTextToForce(bj_FORCE_ALL_PLAYERS, "Игра одному пока что запрещена!!!")
         CustomVictoryBJ(ForcePickRandomPlayer(udg_IGRAET), true, false)
     endif
@@ -2758,14 +2488,8 @@ function InitTrig_Igrok_Massiv_Save
     TriggerRegisterTimerEventSingle(gg_trg_Igrok_Massiv_Save, .0)
     TriggerAddAction(gg_trg_Igrok_Massiv_Save, function Trig_Igrok_Massiv_Save_Actions)
 endfunction
-function Trig_Load_Vsiakoe_Func004Func001Func003C returns boolean
-    return GetUnitTypeId(GetEnumUnit()) == 'e002' or GetUnitTypeId(GetEnumUnit()) == 'h01K' or GetUnitTypeId(GetEnumUnit()) == 'n00Y' or GetUnitTypeId(GetEnumUnit()) == 'o003'
-endfunction
-function Trig_Load_Vsiakoe_Func004Func001C returns boolean
-    return Trig_Load_Vsiakoe_Func004Func001Func003C()
-endfunction
 function Trig_Load_Vsiakoe_Func004A
-    if Trig_Load_Vsiakoe_Func004Func001C() then
+    if GetUnitTypeId(GetEnumUnit()) == 'e002' or GetUnitTypeId(GetEnumUnit()) == 'h01K' or GetUnitTypeId(GetEnumUnit()) == 'n00Y' or GetUnitTypeId(GetEnumUnit()) == 'o003' then
         UnitAddType(GetEnumUnit(), UNIT_TYPE_PEON)
         GroupAddUnit(udg_PortalCastersMagi, GetEnumUnit())
     endif
@@ -2789,11 +2513,8 @@ function InitTrig_Load_Vsiakoe
     TriggerRegisterTimerEventSingle(gg_trg_Load_Vsiakoe, 2.)
     TriggerAddAction(gg_trg_Load_Vsiakoe, function Trig_Load_Vsiakoe_Actions)
 endfunction
-function Trig_Igrok_Massiv_Liver_Func004Func001C returns boolean
-    return IsUnitType(GetEnumUnit(), UNIT_TYPE_HERO) != null
-endfunction
 function Trig_Igrok_Massiv_Liver_Func004A
-    if Trig_Igrok_Massiv_Liver_Func004Func001C() then
+    if IsUnitType(GetEnumUnit(), UNIT_TYPE_HERO) != null then
         bj_forLoopAIndex = 1
         bj_forLoopAIndexEnd = 6
         loop
@@ -2805,24 +2526,6 @@ function Trig_Igrok_Massiv_Liver_Func004A
     KillUnit(GetEnumUnit())
     RemoveUnit(GetEnumUnit())
 endfunction
-function Trig_Igrok_Massiv_Liver_Func012Func001C returns boolean
-    return udg_Is_Player_Fast_Wave_Start[1 + GetPlayerId(GetTriggerPlayer())]
-endfunction
-function Trig_Igrok_Massiv_Liver_Func012Func002C returns boolean
-    return udg_Count_Players_Fast_Wave_Start >= CountPlayersInForceBJ(udg_IGRAET)
-endfunction
-function Trig_Igrok_Massiv_Liver_Func012C returns boolean
-    return udg_Is_Fast_Wave_Start_On_Off
-endfunction
-function Trig_Igrok_Massiv_Liver_Func013Func001C returns boolean
-    return GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Igrok_Massiv_Liver_Func013Func002C returns boolean
-    return GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Igrok_Massiv_Liver_Func013C returns boolean
-    return GetRandomInt(1, 2) == 1
-endfunction
 function Trig_Igrok_Massiv_Liver_Actions
     udg_Igraet_Igrok[1 + GetPlayerId(GetTriggerPlayer())] = false
     ForceRemovePlayer(udg_IGRAET, GetTriggerPlayer())
@@ -2833,23 +2536,23 @@ function Trig_Igrok_Massiv_Liver_Actions
     udg_Rune_On_Base_Dummy[CountPlayersInForceBJ(udg_IGRAET) + 1] = null
     udg_ColorString[1 + GetPlayerId(GetTriggerPlayer())] = "|cFF969696"
     MultiboardSetItemValueBJ(udg_MultiBoard, 2, udg_PlayerNumberInMB[1 + GetPlayerId(GetTriggerPlayer())], "|cFF969696" + (GetPlayerName(GetTriggerPlayer()) + "|r"))
-    if Trig_Igrok_Massiv_Liver_Func012C() then
-        if Trig_Igrok_Massiv_Liver_Func012Func001C() then
+    if udg_Is_Fast_Wave_Start_On_Off then
+        if udg_Is_Player_Fast_Wave_Start[1 + GetPlayerId(GetTriggerPlayer())] then
             udg_Count_Players_Fast_Wave_Start = udg_Count_Players_Fast_Wave_Start - 1
             udg_Is_Player_Fast_Wave_Start[1 + GetPlayerId(GetTriggerPlayer())] = false
         endif
-        if Trig_Igrok_Massiv_Liver_Func012Func002C() then
+        if udg_Count_Players_Fast_Wave_Start >= CountPlayersInForceBJ(udg_IGRAET) then
             StartTimerBJ(udg_Timer_Nomera_Volni, false, 1.)
         endif
     endif
-    if Trig_Igrok_Massiv_Liver_Func013C() then
-        if Trig_Igrok_Massiv_Liver_Func013Func002C() then
+    if GetRandomInt(1, 2) == 1 then
+        if GetRandomInt(1, 2) == 1 then
             DisplayTextToForce(bj_FORCE_ALL_PLAYERS, udg_ColorString[1 + GetPlayerId(GetTriggerPlayer())] + (GetPlayerName(GetTriggerPlayer()) + "|r по непонятным причинам решил ливнуть!"))
         else
             DisplayTextToForce(bj_FORCE_ALL_PLAYERS, udg_ColorString[1 + GetPlayerId(GetTriggerPlayer())] + (GetPlayerName(GetTriggerPlayer()) + "|r вышел из игры! Ну почему всегда найдется тот, кто запорет всю игру?!"))
         endif
     else
-        if Trig_Igrok_Massiv_Liver_Func013Func001C() then
+        if GetRandomInt(1, 2) == 1 then
             DisplayTextToForce(bj_FORCE_ALL_PLAYERS, udg_ColorString[1 + GetPlayerId(GetTriggerPlayer())] + (GetPlayerName(GetTriggerPlayer()) + "|r сбежал с поля боя...Чтож‚ придется подолжать без него!"))
         else
             DisplayTextToForce(bj_FORCE_ALL_PLAYERS, udg_ColorString[1 + GetPlayerId(GetTriggerPlayer())] + (GetPlayerName(GetTriggerPlayer()) + "|r специально (а может случайно?) покинул игру!"))
@@ -3051,9 +2754,6 @@ function HandleCounter_Actions
     LeaderboardSetSizeByItemCount(udg_HandleBoard, 1)
     HandleCounter_Update()
     TimerStart(GetExpiredTimer(), .05, true, function HandleCounter_Update)
-endfunction
-function InitTrig_HandleCounter
-    TimerStart(CreateTimer(), 0, false, function HandleCounter_Actions)
 endfunction
 function Trig_Set_Chlenix_Actions
     udg_Integer_Creep_On_Line_Spawn[1] = S2I(SubStringBJ(GetEventPlayerChatString(), $A, $A))
@@ -3739,18 +3439,12 @@ function InitTrig_ItemPickedUp
     endloop
     TriggerAddAction(gg_trg_ItemPickedUp, function Trig_ItemPickedUp_Actions)
 endfunction
-function Trig_ChargesConnecting_Func002C returns boolean
-    return GetItemTypeId(GetManipulatedItem()) != 'I055' and GetItemTypeId(GetManipulatedItem()) != 'I056' and GetItemTypeId(GetManipulatedItem()) != 'I057' and GetItemTypeId(GetManipulatedItem()) != 'I058'
-endfunction
 function Trig_ChargesConnecting_Conditions returns boolean
-    return GetItemCharges(GetManipulatedItem()) > 0 and Trig_ChargesConnecting_Func002C()
-endfunction
-function Trig_ChargesConnecting_Func005C returns boolean
-    return UnitHasItemOfTypeBJ(GetManipulatingUnit(), GetItemTypeId(GetManipulatedItem())) == false
+    return GetItemCharges(GetManipulatedItem()) > 0 and GetItemTypeId(GetManipulatedItem()) != 'I055' and GetItemTypeId(GetManipulatedItem()) != 'I056' and GetItemTypeId(GetManipulatedItem()) != 'I057' and GetItemTypeId(GetManipulatedItem()) != 'I058'
 endfunction
 function Trig_ChargesConnecting_Actions
     UnitRemoveItemSwapped(GetManipulatedItem(), GetManipulatingUnit())
-    if Trig_ChargesConnecting_Func005C() then
+    if UnitHasItemOfTypeBJ(GetManipulatingUnit(), GetItemTypeId(GetManipulatedItem())) == false then
         CreateItemLoc(GetItemTypeId(GetManipulatedItem()), GetUnitLoc(GetManipulatingUnit()))
         DisableTrigger(GetTriggeringTrigger())
         UnitAddItem(GetManipulatingUnit(), bj_lastCreatedItem)
@@ -3767,11 +3461,8 @@ function InitTrig_ChargesConnecting
     TriggerAddCondition(gg_trg_ChargesConnecting, Condition(function Trig_ChargesConnecting_Conditions))
     TriggerAddAction(gg_trg_ChargesConnecting, function Trig_ChargesConnecting_Actions)
 endfunction
-function Trig_Remove_Dammi_Items_Func003C returns boolean
-    return GetItemTypeId(GetManipulatedItem()) == 'I035'
-endfunction
 function Trig_Remove_Dammi_Items_Conditions returns boolean
-    return Trig_Remove_Dammi_Items_Func003C()
+    return GetItemTypeId(GetManipulatedItem()) == 'I035'
 endfunction
 function Trig_Remove_Dammi_Items_Actions
     RemoveItem(GetManipulatedItem())
@@ -5633,18 +5324,6 @@ function Trig_BossStart_ActionWithWait_Actions
     ef = null
     thprestore = null
 endfunction
-function Trig_BossStart_vulcano_Actions
-    timer tvul = GetExpiredTimer()
-    unit boss = LoadUnitHandle(udg_hash, GetHandleId(tvul), 1)
-    boolean zaniat = LoadBoolean(udg_hash, GetHandleId(boss), $A)
-    effect ef = LoadEffectHandle(udg_hash, GetHandleId(boss), $F)
-    zaniat = false
-    SaveBoolean(udg_hash, GetHandleId(boss), $A, zaniat)
-    DestroyEffect(ef)
-    ef = null
-    UnitRemoveAbility(boss, 'Avul')
-    FlushChildHashtable(udg_hash, GetHandleId(tvul))
-endfunction
 function Trig_BossStart_golems_Actions
     timer tgol = GetExpiredTimer()
     unit boss = LoadUnitHandle(udg_hash, GetHandleId(tgol), 1)
@@ -7323,11 +7002,8 @@ function InitTrig_Beorn_Stomp
     TriggerAddCondition(gg_trg_Beorn_Stomp, Condition(function Trig_Beorn_Stomp_Conditions))
     TriggerAddAction(gg_trg_Beorn_Stomp, function Trig_Beorn_Stomp_Actions)
 endfunction
-function Trig_HeroUnitGameSave_Func001C returns boolean
-    return IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) != null
-endfunction
 function Trig_HeroUnitGameSave_Actions
-    if Trig_HeroUnitGameSave_Func001C() then
+    if IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) != null then
         udg_herounit[1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit()))] = GetEnteringUnit()
         GroupAddUnit(udg_Gruppa_HeroUnitov_Geroev, GetEnteringUnit())
     endif
@@ -7337,11 +7013,8 @@ function InitTrig_HeroUnitGameSave
     TriggerRegisterEnterRectSimple(gg_trg_HeroUnitGameSave, gg_rct_Oblstb_Tavern)
     TriggerAddAction(gg_trg_HeroUnitGameSave, function Trig_HeroUnitGameSave_Actions)
 endfunction
-function Trig_INIT_Func001Func001C returns boolean
-    return (IsUnitType(GetEnumUnit(), UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(GetEnumUnit()) != 'h00A') != null
-endfunction
 function Trig_INIT_Func001A
-    if Trig_INIT_Func001Func001C() then
+    if (IsUnitType(GetEnumUnit(), UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(GetEnumUnit()) != 'h00A') != null then
         udg_herounit[1 + GetPlayerId(GetOwningPlayer(GetEnumUnit()))] = GetEnumUnit()
         GroupAddUnit(udg_Gruppa_HeroUnitov_Geroev, GetEnumUnit())
         ForceAddPlayer(udg_IGRAET, GetOwningPlayer(GetEnumUnit()))
@@ -8254,39 +7927,18 @@ endfunction
 function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func002001001001002 returns boolean
     return GetUnitTypeId(GetFilterUnit()) != 'h00U'
 endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func002001 returns boolean
-    return IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player(9), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func002001001001002)))
-endfunction
 function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func003001001001002 returns boolean
     return GetUnitTypeId(GetFilterUnit()) != 'h00U'
 endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func003001 returns boolean
-    return IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player($A), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func003001001001002)))
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002001 returns boolean
-    return GetUnitTypeId(GetFilterUnit()) != 'h00U'
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002002 returns boolean
-    return GetUnitTypeId(GetFilterUnit()) != 'h009'
-endfunction
 function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002 returns boolean
-    return GetBooleanAnd(Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002001(), Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002002())
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001 returns boolean
-    return IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player($B), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002)))
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func034Func005Func002C returns boolean
-    return udg_Bonus_Gold_ChestGold[1 + GetPlayerId(GetEnumPlayer())] == 0
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func034Func005C returns boolean
-    return 1 == 0 and UnitHasItemOfTypeBJ(udg_herounit[1 + GetPlayerId(GetEnumPlayer())], 'I00V')
+    return GetBooleanAnd(GetUnitTypeId(GetFilterUnit()) != 'h00U', GetUnitTypeId(GetFilterUnit()) != 'h009')
 endfunction
 function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func034A
     AddHeroXPSwapped(80 + 'x' * udg_Nomer_samoi_volni, udg_herounit[1 + GetPlayerId(GetEnumPlayer())], true)
     SetPlayerStateBJ(GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD) + ('x' + 80 * udg_Nomer_samoi_volni))
     SoundForPlayer(GetEnumPlayer(), 2)
-    if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func034Func005C() then
-        if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func034Func005Func002C() then
+    if 1 == 0 and UnitHasItemOfTypeBJ(udg_herounit[1 + GetPlayerId(GetEnumPlayer())], 'I00V') then
+        if udg_Bonus_Gold_ChestGold[1 + GetPlayerId(GetEnumPlayer())] == 0 then
             udg_Bonus_Gold_ChestGold[1 + GetPlayerId(GetEnumPlayer())] = 60
             SetPlayerStateBJ(GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD) + udg_Bonus_Gold_ChestGold[1 + GetPlayerId(GetEnumPlayer())])
         else
@@ -8303,92 +7955,44 @@ function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func0
     SetWidgetLife(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()) + (130. + 25. * I2R(udg_Nomer_samoi_volni)))
     SetArmorAbilityLevel(GetEnumUnit(), 4)
 endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001Func003Func001Func003C returns boolean
-    return udg_Nomer_samoi_volni == 6 and udg_Fire_Boss_Turn_On == false
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001Func003Func001C returns boolean
-    return udg_Nomer_samoi_volni == 2 or udg_Nomer_samoi_volni == 7 or Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001Func003Func001Func003C()
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001Func003C returns boolean
-    return Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001Func003Func001C()
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001C returns boolean
-    return udg_Nomer_samoi_volni == 3
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001C returns boolean
-    return udg_Nomer_samoi_volni == $B
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001C returns boolean
-    return udg_Nomer_samoi_volni == 6
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001C returns boolean
-    return udg_Nomer_samoi_volni == 5
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func002C returns boolean
-    return udg_Nomer_samoi_volni == 4 or udg_Nomer_samoi_volni == 8 or udg_Nomer_samoi_volni == $A
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045C returns boolean
-    return Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func002C()
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001C returns boolean
-    return udg_Integer_kreeps_system_check == 7
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001C returns boolean
-    return udg_Integer_kreeps_system_check == 6
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001Func001C returns boolean
-    return udg_Integer_kreeps_system_check == 5
-endfunction
-function Trig_Timer_Check_Func002Func001Func001Func001C returns boolean
-    return udg_Integer_kreeps_system_check == 4
-endfunction
-function Trig_Timer_Check_Func002Func001Func001C returns boolean
-    return udg_Integer_kreeps_system_check == 3
-endfunction
-function Trig_Timer_Check_Func002Func001C returns boolean
-    return udg_Integer_kreeps_system_check == 2
-endfunction
-function Trig_Timer_Check_Func002C returns boolean
-    return udg_Integer_kreeps_system_check == 1
-endfunction
 function Trig_Timer_Check_Actions
     udg_Integer_kreeps_system_check = udg_Integer_kreeps_system_check + 1
-    if Trig_Timer_Check_Func002C() then
+    if udg_Integer_kreeps_system_check == 1 then
         udg_number_of_otriad_mobs = udg_number_of_otriad_mobs + 1
         StartTimerBJ(udg_Timer_Check_Forkreep_system, false, udg_Time_Before_Creeps_Spawn * 2.)
     else
-        if Trig_Timer_Check_Func002Func001C() then
+        if udg_Integer_kreeps_system_check == 2 then
             udg_number_of_otriad_mobs = udg_number_of_otriad_mobs + 1
             StartTimerBJ(udg_Timer_Check_Forkreep_system, false, udg_Time_Before_Creeps_Spawn * 1.)
         else
-            if Trig_Timer_Check_Func002Func001Func001C() then
+            if udg_Integer_kreeps_system_check == 3 then
                 udg_number_of_otriad_mobs = udg_number_of_otriad_mobs - 1
                 StartTimerBJ(udg_Timer_Check_Forkreep_system, false, udg_Time_Before_Creeps_Spawn * 2.)
             else
-                if Trig_Timer_Check_Func002Func001Func001Func001C() then
+                if udg_Integer_kreeps_system_check == 4 then
                     udg_number_of_otriad_mobs = udg_number_of_otriad_mobs + 1
                     StartTimerBJ(udg_Timer_Check_Forkreep_system, false, udg_Time_Before_Creeps_Spawn * 1.)
                 else
-                    if Trig_Timer_Check_Func002Func001Func001Func001Func001C() then
+                    if udg_Integer_kreeps_system_check == 5 then
                         udg_number_of_otriad_mobs = udg_number_of_otriad_mobs - 1
                         StartTimerBJ(udg_Timer_Check_Forkreep_system, false, udg_Time_Before_Creeps_Spawn * 2.)
                     else
-                        if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001C() then
+                        if udg_Integer_kreeps_system_check == 6 then
                             udg_number_of_otriad_mobs = udg_number_of_otriad_mobs + 2
                             StartTimerBJ(udg_Timer_Check_Forkreep_system, false, udg_Time_Before_Creeps_Spawn * 1.)
                         else
-                            if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001C() then
+                            if udg_Integer_kreeps_system_check == 7 then
                                 PauseTimerBJ(true, udg_TimerMobsAttackBase)
                                 loop
-                                    exitwhen Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func002001()
+                                    exitwhen IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player(9), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func002001001001002)))
                                     TriggerSleepAction(RMaxBJ(bj_WAIT_FOR_COND_MIN_INTERVAL, 1))
                                 endloop
                                 loop
-                                    exitwhen Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func003001()
+                                    exitwhen IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player($A), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func003001001001002)))
                                     TriggerSleepAction(RMaxBJ(bj_WAIT_FOR_COND_MIN_INTERVAL, 1))
                                 endloop
                                 loop
-                                    exitwhen Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001()
+                                    exitwhen IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player($B), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002)))
                                     TriggerSleepAction(RMaxBJ(bj_WAIT_FOR_COND_MIN_INTERVAL, 1))
                                 endloop
                                 udg_Temp_Location[1] = GetRectCenter(gg_rct_Portal_3_up_Start)
@@ -8439,23 +8043,23 @@ function Trig_Timer_Check_Actions
                                 udg_Integer_kreeps_system_check = 0
                                 udg_Nomer_samoi_volni = udg_Nomer_samoi_volni + 1
                                 SetDoodadAnimationRect(bj_mapInitialPlayableArea, 'D01A', "Stand", false)
-                                if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045C() then
+                                if udg_Nomer_samoi_volni == 4 or udg_Nomer_samoi_volni == 8 or udg_Nomer_samoi_volni == $A then
                                     TimerToFunction(50., "Дуэли Героев", function Trig_Start_Duel_Actions)
                                 else
-                                    if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001C() then
+                                    if udg_Nomer_samoi_volni == 5 then
                                         TimerToFunction(70., "Золотая Поляна", function Trig_Nachalo_Eiti_aren_Actions)
                                     else
-                                        if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001C() then
+                                        if udg_Nomer_samoi_volni == 6 then
                                             TimerToFunction(50., "Битва с Боссом", function Trig_BossStart_Actions)
                                         else
-                                            if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001C() then
+                                            if udg_Nomer_samoi_volni == $B then
                                                 TimerToFunction(90., "Битва с Боссом", function Trig_IceBoss_Actions)
                                             else
-                                                if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001C() then
+                                                if udg_Nomer_samoi_volni == 3 then
                                                     TimerToFunction(40., "Битва с Беорнами", function Trig_Start_Beorn_Den_Actions)
                                                 else
                                                     StartTimerBJ(udg_Timer_Nomera_Volni, false, 60.)
-                                                    if Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func045Func001Func001Func001Func001Func003C() then
+                                                    if udg_Nomer_samoi_volni == 2 or udg_Nomer_samoi_volni == 7 or (udg_Nomer_samoi_volni == 6 and udg_Fire_Boss_Turn_On == false) then
                                                         StartTimerBJ(udg_Timer_Hint_About_Fast_Start, false, 15.)
                                                     endif
                                                     CreateTimerDialogBJ(udg_Timer_Nomera_Volni, "Волна № |cFFFF0000" + (I2S(udg_Nomer_samoi_volni) + "|r"))
@@ -10345,15 +9949,6 @@ function Trig_AddDamage_Refresh_Creep_Assists_Actions
     t = null
     pr = null
     players = null
-endfunction
-function Trig_AddDamage_Refresh_Magic_Damage_Handle_Actions
-    timer t = GetExpiredTimer()
-    integer h = GetHandleId(t)
-    integer hdd = LoadInteger(udg_hash, h, 1)
-    SaveBoolean(udg_hash, hdd, $9D, false)
-    FlushChildHashtable(udg_hash, h)
-    DestroyTimer(t)
-    t = null
 endfunction
 function Trig_AddDamage_Refresh_Handle_Actions
     timer t = GetExpiredTimer()
@@ -14446,25 +14041,16 @@ function InitTrig_Agility_Blade
     TriggerAddCondition(gg_trg_Agility_Blade, Condition(function Trig_Agility_Blade_Conditions))
     TriggerAddAction(gg_trg_Agility_Blade, function Trig_Agility_Blade_Actions)
 endfunction
-function Trig_Bone_Staff_Set_Summon_Ability_Level_Func003C returns boolean
+function Trig_Bone_Staff_Set_Summon_Ability_Level_Conditions returns boolean
     return GetUnitTypeId(GetSummonedUnit()) == 'n01K' or GetUnitTypeId(GetSummonedUnit()) == 'n01L'
 endfunction
-function Trig_Bone_Staff_Set_Summon_Ability_Level_Conditions returns boolean
-    return Trig_Bone_Staff_Set_Summon_Ability_Level_Func003C()
-endfunction
-function Trig_Bone_Staff_Set_Summon_Ability_Level_Func001C returns boolean
-    return GetUnitTypeId(GetSummonedUnit()) == 'n01K'
-endfunction
-function Trig_Bone_Staff_Set_Summon_Ability_Level_Func002C returns boolean
-    return GetUnitTypeId(GetSummonedUnit()) == 'n01L'
-endfunction
 function Trig_Bone_Staff_Set_Summon_Ability_Level_Actions
-    if Trig_Bone_Staff_Set_Summon_Ability_Level_Func001C() then
+    if GetUnitTypeId(GetSummonedUnit()) == 'n01K' then
         SetUnitAbilityLevelSwapped('A0B6', GetSummonedUnit(), 2)
         SetUnitAbilityLevelSwapped('A0AW', GetSummonedUnit(), 2)
         SetUnitAbilityLevelSwapped('A0AX', GetSummonedUnit(), 2)
     endif
-    if Trig_Bone_Staff_Set_Summon_Ability_Level_Func002C() then
+    if GetUnitTypeId(GetSummonedUnit()) == 'n01L' then
         SetUnitAbilityLevelSwapped('A0B6', GetSummonedUnit(), 3)
         SetUnitAbilityLevelSwapped('A0AW', GetSummonedUnit(), 3)
         SetUnitAbilityLevelSwapped('A0AX', GetSummonedUnit(), 3)
@@ -15494,11 +15080,8 @@ function InitTrig_GuardsExorcistDead
     TriggerAddCondition(gg_trg_GuardsExorcistDead, Condition(function Trig_GuardsExorcistDead_Conditions))
     TriggerAddAction(gg_trg_GuardsExorcistDead, function Trig_GuardsExorcistDead_Actions)
 endfunction
-function Trig_PauseUnitWhenDefeat_Func001Func001C returns boolean
-    return 1 + GetPlayerId(GetOwningPlayer(GetEnumUnit())) <= 9
-endfunction
 function Trig_PauseUnitWhenDefeat_Func001A
-    if Trig_PauseUnitWhenDefeat_Func001Func001C() then
+    if 1 + GetPlayerId(GetOwningPlayer(GetEnumUnit())) <= 9 then
         KillUnit(GetEnumUnit())
     endif
 endfunction
@@ -15511,17 +15094,11 @@ function InitTrig_PauseUnitWhenDefeat
     TriggerRegisterTimerEventPeriodic(gg_trg_PauseUnitWhenDefeat, .05)
     TriggerAddAction(gg_trg_PauseUnitWhenDefeat, function Trig_PauseUnitWhenDefeat_Actions)
 endfunction
-function Trig_PauseUnitWhenWin_Func001C returns boolean
-    return 1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit())) >= $A and 1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit())) <= $F
-endfunction
-function Trig_PauseUnitWhenWin_Func002C returns boolean
-    return 1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit())) <= 9
-endfunction
 function Trig_PauseUnitWhenWin_Actions
-    if Trig_PauseUnitWhenWin_Func001C() then
+    if 1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit())) >= $A and 1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit())) <= $F then
         KillUnit(GetEnteringUnit())
     endif
-    if Trig_PauseUnitWhenWin_Func002C() then
+    if 1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit())) <= 9 then
         PauseUnit(GetEnteringUnit(), true)
     endif
 endfunction
@@ -15678,44 +15255,26 @@ function InitTrig_Respawn_trees
     gg_trg_Respawn_trees = CreateTrigger()
     TriggerAddAction(gg_trg_Respawn_trees, function Trig_Respawn_trees_Actions)
 endfunction
-function Trig_Day_Weather_Func003Func005C returns boolean
-    return true == false
-endfunction
-function Trig_Day_Weather_Func003C returns boolean
-    return udg_Temp_Integer[1] == 1
-endfunction
-function Trig_Day_Weather_Func004Func004C returns boolean
-    return true == false
-endfunction
-function Trig_Day_Weather_Func004C returns boolean
-    return udg_Temp_Integer[1] == 2
-endfunction
-function Trig_Day_Weather_Func005Func001C returns boolean
-    return udg_Temp_Integer[1] == 3 or udg_Temp_Integer[1] == 4 or udg_Temp_Integer[1] == 5
-endfunction
-function Trig_Day_Weather_Func005C returns boolean
-    return Trig_Day_Weather_Func005Func001C()
-endfunction
 function Trig_Day_Weather_Actions
     RemoveWeatherEffect(udg_Weather[1])
     udg_Temp_Integer[1] = GetRandomInt(1, 5)
-    if Trig_Day_Weather_Func003C() then
+    if udg_Temp_Integer[1] == 1 then
         AddWeatherEffectSaveLast(bj_mapInitialPlayableArea, 'RAhr')
         udg_Weather[1] = bj_lastCreatedWeatherEffect
         udg_Boolean_Is_Rain = true
-        if Trig_Day_Weather_Func003Func005C() then
+        if true == false then
             StartTimerBJ(udg_Timer_Lightning_Strike_Weather, false, 17. + GetRandomReal(0, 25.))
         endif
     endif
-    if Trig_Day_Weather_Func004C() then
+    if udg_Temp_Integer[1] == 2 then
         AddWeatherEffectSaveLast(bj_mapInitialPlayableArea, 'RAlr')
         udg_Weather[1] = bj_lastCreatedWeatherEffect
         udg_Boolean_Is_Rain = true
-        if Trig_Day_Weather_Func004Func004C() then
+        if true == false then
             StartTimerBJ(udg_Timer_Lightning_Strike_Weather, false, 17. + GetRandomReal(0, 25.))
         endif
     endif
-    if Trig_Day_Weather_Func005C() then
+    if udg_Temp_Integer[1] == 3 or udg_Temp_Integer[1] == 4 or udg_Temp_Integer[1] == 5 then
         AddWeatherEffectSaveLast(bj_mapInitialPlayableArea, 'LRaa')
         udg_Weather[1] = bj_lastCreatedWeatherEffect
         udg_Boolean_Is_Rain = false
@@ -15744,44 +15303,26 @@ function InitTrig_Sky_Day
     TriggerRegisterGameStateEventTimeOfDay(gg_trg_Sky_Day, EQUAL, 12.)
     TriggerAddAction(gg_trg_Sky_Day, function Trig_Sky_Day_Actions)
 endfunction
-function Trig_Night_Weather_Func003Func004C returns boolean
-    return true == false
-endfunction
-function Trig_Night_Weather_Func003C returns boolean
-    return udg_Temp_Integer[1] == 1
-endfunction
-function Trig_Night_Weather_Func004Func004C returns boolean
-    return true == false
-endfunction
-function Trig_Night_Weather_Func004C returns boolean
-    return udg_Temp_Integer[1] == 2
-endfunction
-function Trig_Night_Weather_Func005Func001C returns boolean
-    return udg_Temp_Integer[1] == 3 or udg_Temp_Integer[1] == 4 or udg_Temp_Integer[1] == 5
-endfunction
-function Trig_Night_Weather_Func005C returns boolean
-    return Trig_Night_Weather_Func005Func001C()
-endfunction
 function Trig_Night_Weather_Actions
     RemoveWeatherEffect(udg_Weather[1])
     udg_Temp_Integer[1] = GetRandomInt(1, 5)
-    if Trig_Night_Weather_Func003C() then
+    if udg_Temp_Integer[1] == 1 then
         AddWeatherEffectSaveLast(bj_mapInitialPlayableArea, 'RAhr')
         udg_Weather[1] = bj_lastCreatedWeatherEffect
         udg_Boolean_Is_Rain = true
-        if Trig_Night_Weather_Func003Func004C() then
+        if true == false then
             StartTimerBJ(udg_Timer_Lightning_Strike_Weather, false, 17. + GetRandomReal(0, 25.))
         endif
     endif
-    if Trig_Night_Weather_Func004C() then
+    if udg_Temp_Integer[1] == 2 then
         AddWeatherEffectSaveLast(bj_mapInitialPlayableArea, 'RAlr')
         udg_Weather[1] = bj_lastCreatedWeatherEffect
         udg_Boolean_Is_Rain = true
-        if Trig_Night_Weather_Func004Func004C() then
+        if true == false then
             StartTimerBJ(udg_Timer_Lightning_Strike_Weather, false, 17. + GetRandomReal(0, 25.))
         endif
     endif
-    if Trig_Night_Weather_Func005C() then
+    if udg_Temp_Integer[1] == 3 or udg_Temp_Integer[1] == 4 or udg_Temp_Integer[1] == 5 then
         AddWeatherEffectSaveLast(bj_mapInitialPlayableArea, 'LRma')
         udg_Weather[1] = bj_lastCreatedWeatherEffect
         udg_Boolean_Is_Rain = false
@@ -15828,66 +15369,36 @@ function InitTrig_Lightnings_Weather_Effect_Rainy
     TriggerAddCondition(gg_trg_Lightnings_Weather_Effect_Rainy, Condition(function Trig_Lightnings_Weather_Effect_Rainy_Conditions))
     TriggerAddAction(gg_trg_Lightnings_Weather_Effect_Rainy, function Trig_Lightnings_Weather_Effect_Rainy_Actions)
 endfunction
-function Trig_Periodic_Rune_Creation_Func001Func002Func002C returns boolean
-    return CountPlayersInForceBJ(udg_IGRAET) >= 1
-endfunction
-function Trig_Periodic_Rune_Creation_Func001Func002C returns boolean
-    return CountPlayersInForceBJ(udg_IGRAET) >= 2
-endfunction
-function Trig_Periodic_Rune_Creation_Func001C returns boolean
-    return CountPlayersInForceBJ(udg_IGRAET) >= 3
-endfunction
-function Trig_Periodic_Rune_Creation_Func002Func002Func001Func002C returns boolean
-    return udg_Temp_Integer[2] == 1
-endfunction
-function Trig_Periodic_Rune_Creation_Func002Func002Func001Func003C returns boolean
-    return udg_Temp_Integer[2] == 2
-endfunction
-function Trig_Periodic_Rune_Creation_Func002Func002Func001Func004C returns boolean
-    return udg_Temp_Integer[2] == 3
-endfunction
-function Trig_Periodic_Rune_Creation_Func002Func002Func001Func005C returns boolean
-    return udg_Temp_Integer[2] == 4
-endfunction
-function Trig_Periodic_Rune_Creation_Func002Func002Func001C returns boolean
-    return udg_Is_Rune_On_Position[bj_forLoopAIndex] == false
-endfunction
-function Trig_Periodic_Rune_Creation_Func002Func003C returns boolean
-    return udg_Is_Rune_On_Position[bj_forLoopAIndex] == false
-endfunction
-function Trig_Periodic_Rune_Creation_Func002C returns boolean
-    return Trig_Periodic_Rune_Creation_Func002Func003C()
-endfunction
 function Trig_Periodic_Rune_Creation_Actions
-    if Trig_Periodic_Rune_Creation_Func001C() then
+    if CountPlayersInForceBJ(udg_IGRAET) >= 3 then
         udg_Temp_Integer[4] = 3
     else
-        if Trig_Periodic_Rune_Creation_Func001Func002C() then
+        if CountPlayersInForceBJ(udg_IGRAET) >= 2 then
             udg_Temp_Integer[4] = 2
         else
-            if Trig_Periodic_Rune_Creation_Func001Func002Func002C() then
+            if CountPlayersInForceBJ(udg_IGRAET) >= 1 then
                 udg_Temp_Integer[4] = 1
             endif
         endif
     endif
-    if Trig_Periodic_Rune_Creation_Func002C() then
+    if udg_Is_Rune_On_Position[bj_forLoopAIndex] == false then
         udg_Temp_Integer[3] = 4
         bj_forLoopAIndex = 1
         bj_forLoopAIndexEnd = udg_Temp_Integer[4]
         loop
             exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-            if Trig_Periodic_Rune_Creation_Func002Func002Func001C() then
+            if udg_Is_Rune_On_Position[bj_forLoopAIndex] == false then
                 udg_Temp_Integer[2] = GetRandomInt(1, udg_Temp_Integer[3])
-                if Trig_Periodic_Rune_Creation_Func002Func002Func001Func002C() then
+                if udg_Temp_Integer[2] == 1 then
                     CreateItemLoc('I013', Location(I2R(udg_Rune_Position_X[bj_forLoopAIndex]), I2R(udg_Rune_Position_Y[bj_forLoopAIndex])))
                 endif
-                if Trig_Periodic_Rune_Creation_Func002Func002Func001Func003C() then
+                if udg_Temp_Integer[2] == 2 then
                     CreateItemLoc('I014', Location(I2R(udg_Rune_Position_X[bj_forLoopAIndex]), I2R(udg_Rune_Position_Y[bj_forLoopAIndex])))
                 endif
-                if Trig_Periodic_Rune_Creation_Func002Func002Func001Func004C() then
+                if udg_Temp_Integer[2] == 3 then
                     CreateItemLoc('I016', Location(I2R(udg_Rune_Position_X[bj_forLoopAIndex]), I2R(udg_Rune_Position_Y[bj_forLoopAIndex])))
                 endif
-                if Trig_Periodic_Rune_Creation_Func002Func002Func001Func005C() then
+                if udg_Temp_Integer[2] == 4 then
                     CreateItemLoc('I017', Location(I2R(udg_Rune_Position_X[bj_forLoopAIndex]), I2R(udg_Rune_Position_Y[bj_forLoopAIndex])))
                 endif
                 AddSpecialEffectLocBJ(Location(I2R(udg_Rune_Position_X[bj_forLoopAIndex]), I2R(udg_Rune_Position_Y[bj_forLoopAIndex])), "Effects\\ShadowAssault.mdx")
@@ -16057,9 +15568,6 @@ function InitTrig_Rune_PickedUp
     TriggerAddCondition(gg_trg_Rune_PickedUp, Condition(function Trig_Rune_PickedUp_Conditions))
     TriggerAddAction(gg_trg_Rune_PickedUp, function Trig_Rune_PickedUp_Actions)
 endfunction
-function Trig_Initialization_MultiBoard_Func002Func001C returns boolean
-    return GetPlayerSlotState(Player(-1 + bj_forLoopAIndex)) == PLAYER_SLOT_STATE_PLAYING
-endfunction
 function Trig_Initialization_MultiBoard_Func029A
     MultiboardSetItemValueBJ(udg_MultiBoard, 2, udg_PlayerNumberInMB[1 + GetPlayerId(GetEnumPlayer())], udg_ColorString[1 + GetPlayerId(GetEnumPlayer())] + (GetPlayerName(GetEnumPlayer()) + "|r"))
     MultiboardSetItemValueBJ(udg_MultiBoard, 3, udg_PlayerNumberInMB[1 + GetPlayerId(GetEnumPlayer())], udg_ColorString[20] + "0|r")
@@ -16073,7 +15581,7 @@ function Trig_Initialization_MultiBoard_Actions
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if Trig_Initialization_MultiBoard_Func002Func001C() then
+        if GetPlayerSlotState(Player(-1 + bj_forLoopAIndex)) == PLAYER_SLOT_STATE_PLAYING then
             ForceAddPlayer(udg_Players_Ally_Group, Player(-1 + bj_forLoopAIndex))
             udg_CountPlayers = udg_CountPlayers + 1
             udg_PlayerNumberInMB[1 + GetPlayerId(Player(-1 + bj_forLoopAIndex))] = udg_CountPlayers + 1
@@ -16144,29 +15652,20 @@ function InitTrig_Hero_MultiBoard_LvlUp
     TriggerAddCondition(gg_trg_Hero_MultiBoard_LvlUp, Condition(function Trig_Hero_MultiBoard_LvlUp_Conditions))
     TriggerAddAction(gg_trg_Hero_MultiBoard_LvlUp, function Trig_Hero_MultiBoard_LvlUp_Actions)
 endfunction
-function Trig_Time_Check_and_Player_Gold_for_MultiBoard_Func002C returns boolean
-    return udg_Time_second >= 60
-endfunction
-function Trig_Time_Check_and_Player_Gold_for_MultiBoard_Func003C returns boolean
-    return udg_Time_minuts >= 60
-endfunction
-function Trig_Time_Check_and_Player_Gold_for_MultiBoard_Func004C returns boolean
-    return udg_Time_hours > 0
-endfunction
 function Trig_Time_Check_and_Player_Gold_for_MultiBoard_Func005A
     MultiboardSetItemValueBJ(udg_MultiBoard, 7, udg_PlayerNumberInMB[1 + GetPlayerId(GetEnumPlayer())], udg_ColorString[23] + (I2S(GetPlayerState(GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)) + "|r"))
 endfunction
 function Trig_Time_Check_and_Player_Gold_for_MultiBoard_Actions
     udg_Time_second = udg_Time_second + 1
-    if Trig_Time_Check_and_Player_Gold_for_MultiBoard_Func002C() then
+    if udg_Time_second >= 60 then
         udg_Time_minuts = udg_Time_minuts + 1
         udg_Time_second = 0
     endif
-    if Trig_Time_Check_and_Player_Gold_for_MultiBoard_Func003C() then
+    if udg_Time_minuts >= 60 then
         udg_Time_hours = udg_Time_hours + 1
         udg_Time_minuts = 0
     endif
-    if Trig_Time_Check_and_Player_Gold_for_MultiBoard_Func004C() then
+    if udg_Time_hours > 0 then
         MultiboardSetItemValueBJ(udg_MultiBoard, 3, udg_CountPlayers + 2, "|cff00CD00" + (I2S(udg_Time_hours) + ":") + (I2S(udg_Time_minuts) + (":" + (I2S(udg_Time_second) + "|r"))))
     else
         MultiboardSetItemValueBJ(udg_MultiBoard, 3, udg_CountPlayers + 2, "|cff00CD00" + (I2S(udg_Time_minuts) + (":" + (I2S(udg_Time_second) + "|r"))))
@@ -18087,9 +17586,6 @@ function InitTrig_Nerub_Spider
     TriggerAddCondition(gg_trg_Nerub_Spider, Condition(function Trig_Nerub_Spider_Conditions))
     TriggerAddAction(gg_trg_Nerub_Spider, function Trig_Nerub_Spider_Actions)
 endfunction
-function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDagger_Dead_Condition returns boolean
-    return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) < .405 and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(GetFilterUnit()) != 'h00U') != null
-endfunction
 function Trig_Use_Spiders_threads_and_Holes_of_Grave_And_Spider_Summon_and_PosionDagger_Loop_Is_Enemy_Condition returns boolean
     return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) > .405 and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
 endfunction
@@ -18513,17 +18009,11 @@ endfunction
 function Trig_Use_ThrowStone_and_TurnIntoEnt_Conditions returns boolean
     return udg_Nomer_samoi_volni == 5
 endfunction
-function Trig_Use_ThrowStone_and_TurnIntoEnt_Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A094', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_ThrowStone_and_TurnIntoEnt_Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A094', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
 function Trig_Use_ThrowStone_and_TurnIntoEnt_Actions
-    if Trig_Use_ThrowStone_and_TurnIntoEnt_Func002C() then
+    if GetUnitAbilityLevelSwapped('A094', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D011C, GetAttacker())
     endif
-    if Trig_Use_ThrowStone_and_TurnIntoEnt_Func003C() then
+    if GetUnitAbilityLevelSwapped('A094', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D011C, GetTriggerUnit())
     endif
 endfunction
@@ -18539,118 +18029,40 @@ endfunction
 function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003001002 returns boolean
     return IsPlayerInForce(GetOwningPlayer(GetFilterUnit()), udg_Players_Enemy_Group)
 endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003002002 returns boolean
-    return IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003002001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003002002())
-endfunction
 function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003002())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001C returns boolean
-    return GetUnitAbilityLevelSwapped('A090', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 3
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002001001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002001002 returns boolean
-    return GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .6
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002001 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002001001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002001002())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002002 returns boolean
-    return IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003002())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A08Y', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003002001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .6), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003002())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('S000', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003002001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003001(), Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003002())
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A091', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003A
-    if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001C() then
+    if GetUnitAbilityLevelSwapped('A090', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 3 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(700., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func001002001003)))
-        if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func001Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D0213, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002C() then
+    if GetUnitAbilityLevelSwapped('A08Y', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(800., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func001002001003)))
-        if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func002Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D00C0, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003C() then
+    if GetUnitAbilityLevelSwapped('S000', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(225., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func001002001003)))
-        if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func003Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D00DD, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004C() then
+    if GetUnitAbilityLevelSwapped('A091', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(600., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func001002001003)))
-        if Trig_Use_RootSystem_and_Rejuvination_and_Powerlessness_and_RageOfDecay_Func003Func004Func002C() then
+        if udg_Temp_Unit != null then
             IssueImmediateOrderById(GetEnumUnit(), $D0278)
         endif
     endif
@@ -18787,29 +18199,17 @@ endfunction
 function Trig_Use_Berserk_and_BerserkBoss_Conditions returns boolean
     return udg_Nomer_samoi_volni == 6
 endfunction
-function Trig_Use_Berserk_and_BerserkBoss_Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A098', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Berserk_and_BerserkBoss_Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A098', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Berserk_and_BerserkBoss_Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A0EC', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Berserk_and_BerserkBoss_Func005C returns boolean
-    return GetUnitAbilityLevelSwapped('A0EC', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
 function Trig_Use_Berserk_and_BerserkBoss_Actions
-    if Trig_Use_Berserk_and_BerserkBoss_Func002C() then
+    if GetUnitAbilityLevelSwapped('A098', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetTriggerUnit(), $D0084)
     endif
-    if Trig_Use_Berserk_and_BerserkBoss_Func003C() then
+    if GetUnitAbilityLevelSwapped('A098', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetAttacker(), $D0084)
     endif
-    if Trig_Use_Berserk_and_BerserkBoss_Func004C() then
+    if GetUnitAbilityLevelSwapped('A0EC', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetTriggerUnit(), $D0084)
     endif
-    if Trig_Use_Berserk_and_BerserkBoss_Func005C() then
+    if GetUnitAbilityLevelSwapped('A0EC', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetAttacker(), $D0084)
     endif
 endfunction
@@ -18825,124 +18225,40 @@ endfunction
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002001002 returns boolean
     return IsPlayerInForce(GetOwningPlayer(GetFilterUnit()), udg_Players_Enemy_Group)
 endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002001001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002001002 returns boolean
-    return GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .9
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002001 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002001001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002001002())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002002 returns boolean
-    return IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002002())
-endfunction
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003002())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001C returns boolean
-    return GetUnitAbilityLevelSwapped('A097', GetEnumUnit()) > 0
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002001001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002001002 returns boolean
-    return GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .6
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002001 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002001001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002001002())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002002 returns boolean
-    return IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .9), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003002())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A099', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003002002 returns boolean
-    return IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003002001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .6), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003002())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A09C', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003002001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003001(), Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003002())
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A0E8', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002A
-    if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001C() then
+    if GetUnitAbilityLevelSwapped('A097', GetEnumUnit()) > 0 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(500., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003)))
-        if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D005F, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002C() then
+    if GetUnitAbilityLevelSwapped('A099', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(700., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003)))
-        if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D0215, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003C() then
+    if GetUnitAbilityLevelSwapped('A09C', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(700., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003)))
-        if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D0062, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004C() then
+    if GetUnitAbilityLevelSwapped('A0E8', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(800., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003)))
-        if Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func002C() then
+        if udg_Temp_Unit != null then
             IssuePointOrderById(GetEnumUnit(), $D0079, GetUnitX(udg_Temp_Unit), GetUnitY(udg_Temp_Unit))
         endif
     endif
@@ -19170,9 +18486,6 @@ function InitTrig_Bash_Attack
     endloop
     TriggerAddCondition(gg_trg_Bash_Attack, Condition(function Trig_Bash_Attack_Conditions))
     TriggerAddAction(gg_trg_Bash_Attack, function Trig_Bash_Attack_Actions)
-endfunction
-function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Dead_Condition returns boolean
-    return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) < .405 and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(GetFilterUnit()) != 'h00U') != null
 endfunction
 function Trig_Use_Aspect_Critical_Attacl_Fst_Attack_Bash_Attack_Loop_Is_Enemy_Condition returns boolean
     return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) > .405 and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
@@ -19670,65 +18983,35 @@ endfunction
 function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Conditions returns boolean
     return udg_Nomer_samoi_volni == 8
 endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A09N', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) and false
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A09N', GetAttacker()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) and false
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A0H0', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func005C returns boolean
-    return GetUnitAbilityLevelSwapped('A0H0', GetAttacker()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func006C returns boolean
-    return GetUnitAbilityLevelSwapped('A0H7', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func007C returns boolean
-    return GetUnitAbilityLevelSwapped('A0H7', GetAttacker()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func008C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HB', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func009C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HB', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func010C returns boolean
-    return GetUnitAbilityLevelSwapped('A09R', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func011C returns boolean
-    return GetUnitAbilityLevelSwapped('A09R', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
 function Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Actions
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func002C() then
+    if GetUnitAbilityLevelSwapped('A09N', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) and false then
         IssueTargetOrderById(GetTriggerUnit(), $D0201, GetAttacker())
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func003C() then
+    if GetUnitAbilityLevelSwapped('A09N', GetAttacker()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) and false then
         IssueTargetOrderById(GetAttacker(), $D0201, GetTriggerUnit())
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func004C() then
+    if GetUnitAbilityLevelSwapped('A0H0', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D027C, GetAttacker())
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func005C() then
+    if GetUnitAbilityLevelSwapped('A0H0', GetAttacker()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D027C, GetTriggerUnit())
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func006C() then
+    if GetUnitAbilityLevelSwapped('A0H7', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D0244, GetAttacker())
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func007C() then
+    if GetUnitAbilityLevelSwapped('A0H7', GetAttacker()) > 0 and GetRandomInt(1, 2) == 3 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D0244, GetTriggerUnit())
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func008C() then
+    if GetUnitAbilityLevelSwapped('A0HB', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssuePointOrderById(GetTriggerUnit(), $D00FD, GetUnitX(GetAttacker()), GetUnitY(GetAttacker()))
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func009C() then
+    if GetUnitAbilityLevelSwapped('A0HB', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssuePointOrderById(GetAttacker(), $D00FD, GetUnitX(GetTriggerUnit()), GetUnitY(GetTriggerUnit()))
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func010C() then
+    if GetUnitAbilityLevelSwapped('A09R', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetTriggerUnit(), $D00C4)
     endif
-    if Trig_Use_Magic_Fire_and_Dumned_Skull_and_Piercing_Strike_and_Infernal_Roar_Func011C() then
+    if GetUnitAbilityLevelSwapped('A09R', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetAttacker(), $D00C4)
     endif
 endfunction
@@ -19744,136 +19027,46 @@ endfunction
 function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002001002 returns boolean
     return IsPlayerInForce(GetOwningPlayer(GetFilterUnit()), udg_Players_Enemy_Group)
 endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003002001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003002002())
-endfunction
 function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003002())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001C returns boolean
-    return GetUnitAbilityLevelSwapped('A09P', GetEnumUnit()) > 0
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003002001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003002())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A0H0', GetEnumUnit()) > 0 and GetRandomInt(1, 3) == 4
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003002001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003002())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A0H1', GetEnumUnit()) > 0 and GetRandomInt(1, 3) == 4
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003002001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003002())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func003C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HC', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003001001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003001002 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003001 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003001001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003001002())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003002001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003001(), Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003002())
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HA', GetEnumUnit()) > 0
+    return GetBooleanAnd(GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) != null), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002A
-    if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001C() then
+    if GetUnitAbilityLevelSwapped('A09P', GetEnumUnit()) > 0 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(700., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func001002001003)))
-        if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func001Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D0258, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002C() then
+    if GetUnitAbilityLevelSwapped('A0H0', GetEnumUnit()) > 0 and GetRandomInt(1, 3) == 4 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(800., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func002Func001002001003)))
         IssueTargetOrderById(GetEnumUnit(), $D027C, udg_Temp_Unit)
     endif
-    if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003C() then
+    if GetUnitAbilityLevelSwapped('A0H1', GetEnumUnit()) > 0 and GetRandomInt(1, 3) == 4 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(1000., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func003Func001002001003)))
         IssueTargetOrderById(GetEnumUnit(), $D000C, udg_Temp_Unit)
     endif
-    if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004C() then
+    if GetUnitAbilityLevelSwapped('A0HC', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = null
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(650., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func002002001003)))
-        if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func004Func003C() then
+        if udg_Temp_Unit != null then
             IssueImmediateOrderById(GetEnumUnit(), $D00F3)
         endif
     endif
-    if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005C() then
+    if GetUnitAbilityLevelSwapped('A0HA', GetEnumUnit()) > 0 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(1000., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func001002001003)))
-        if Trig_Use_Blink_Strike_and_Dumned_Skull_and_Weakness_of_Emptiness_and_Search_Victim_BH_Func002Func005Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D00E4, udg_Temp_Unit)
         endif
     endif
@@ -20549,53 +19742,29 @@ endfunction
 function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Conditions returns boolean
     return udg_Nomer_samoi_volni == 9
 endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A0ES', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A0ES', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A0FJ', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func005C returns boolean
-    return GetUnitAbilityLevelSwapped('A0FJ', GetAttacker()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func006C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GK', GetTriggerUnit()) > 0 and GetRandomInt(1, 5) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func007C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GK', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func008C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GQ', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func009C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GQ', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
 function Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Actions
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func002C() then
+    if GetUnitAbilityLevelSwapped('A0ES', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D00DE, GetAttacker())
     endif
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func003C() then
+    if GetUnitAbilityLevelSwapped('A0ES', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D00DE, GetTriggerUnit())
     endif
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func004C() then
+    if GetUnitAbilityLevelSwapped('A0FJ', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D0079, GetAttacker())
     endif
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func005C() then
+    if GetUnitAbilityLevelSwapped('A0FJ', GetAttacker()) > 0 and GetRandomInt(1, 3) == 4 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D0079, GetTriggerUnit())
     endif
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func006C() then
+    if GetUnitAbilityLevelSwapped('A0GK', GetTriggerUnit()) > 0 and GetRandomInt(1, 5) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D0079, GetAttacker())
     endif
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func007C() then
+    if GetUnitAbilityLevelSwapped('A0GK', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D0079, GetTriggerUnit())
     endif
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func008C() then
+    if GetUnitAbilityLevelSwapped('A0GQ', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetTriggerUnit(), $D0080)
     endif
-    if Trig_Use_Weakness_and_Pain_Sphere_and_Fiery_Blow_and_Blood_Absorption_____________________u_Func009C() then
+    if GetUnitAbilityLevelSwapped('A0GQ', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetAttacker(), $D0080)
     endif
 endfunction
@@ -20611,97 +19780,31 @@ endfunction
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002001002 returns boolean
     return IsPlayerInForce(GetOwningPlayer(GetFilterUnit()), udg_Players_Enemy_Group)
 endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003002001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003002002())
-endfunction
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003002())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GF', GetEnumUnit()) > 0 and GetRandomInt(1, 1) == 1
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003001001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003001002 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003001 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003001001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003001002())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003002001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003002())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GM', GetEnumUnit()) > 0 and GetRandomInt(1, 1) == 1
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003001001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003001002 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003001 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003001001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003001002())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003002001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003002002())
+    return GetBooleanAnd(GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003001(), Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003002())
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GI', GetEnumUnit()) > 0 and GetRandomInt(1, 1) == 1
+    return GetBooleanAnd(GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002A
-    if Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001C() then
+    if GetUnitAbilityLevelSwapped('A0GF', GetEnumUnit()) > 0 and GetRandomInt(1, 1) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(1200., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003)))
-        if Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D0296, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002C() then
+    if GetUnitAbilityLevelSwapped('A0GM', GetEnumUnit()) > 0 and GetRandomInt(1, 1) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(1000., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003)))
-        if Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D010E, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003C() then
+    if GetUnitAbilityLevelSwapped('A0GI', GetEnumUnit()) > 0 and GetRandomInt(1, 1) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(1200., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003)))
-        if Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func002C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D007D, udg_Temp_Unit)
         endif
     endif
@@ -21311,53 +20414,29 @@ endfunction
 function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Conditions returns boolean
     return udg_Nomer_samoi_volni == $A
 endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A0A0', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A0A0', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HL', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func005C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HL', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func006C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HP', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func007C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HP', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func008C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HT', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group)
-endfunction
-function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func009C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HT', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group)
-endfunction
 function Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Actions
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func002C() then
+    if GetUnitAbilityLevelSwapped('A0A0', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetTriggerUnit(), $D00C4)
     endif
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func003C() then
+    if GetUnitAbilityLevelSwapped('A0A0', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueImmediateOrderById(GetAttacker(), $D00C4)
     endif
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func004C() then
+    if GetUnitAbilityLevelSwapped('A0HL', GetTriggerUnit()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D0278, GetAttacker())
     endif
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func005C() then
+    if GetUnitAbilityLevelSwapped('A0HL', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D0278, GetTriggerUnit())
     endif
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func006C() then
+    if GetUnitAbilityLevelSwapped('A0HP', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetTriggerUnit(), $D02BC, GetAttacker())
     endif
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func007C() then
+    if GetUnitAbilityLevelSwapped('A0HP', GetAttacker()) > 0 and GetRandomInt(1, 3) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssueTargetOrderById(GetAttacker(), $D02BC, GetTriggerUnit())
     endif
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func008C() then
+    if GetUnitAbilityLevelSwapped('A0HT', GetTriggerUnit()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetTriggerUnit()), udg_Players_Enemy_Group) then
         IssuePointOrderById(GetTriggerUnit(), $D00EA, GetUnitX(GetAttacker()), GetUnitY(GetAttacker()))
     endif
-    if Trig_Use_HatredofFire_and_BreathOfFire_and_SoulBurn_and_MarkofFire_Func009C() then
+    if GetUnitAbilityLevelSwapped('A0HT', GetAttacker()) > 0 and GetRandomInt(1, 2) == 1 and IsPlayerInForce(GetOwningPlayer(GetAttacker()), udg_Players_Enemy_Group) then
         IssuePointOrderById(GetAttacker(), $D00EA, GetUnitX(GetTriggerUnit()), GetUnitY(GetTriggerUnit()))
     endif
 endfunction
@@ -21373,172 +20452,61 @@ endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002001002 returns boolean
     return IsPlayerInForce(GetOwningPlayer(GetFilterUnit()), udg_Players_Enemy_Group)
 endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003002001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003002002())
-endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003002())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001C returns boolean
-    return GetUnitAbilityLevelSwapped('A0GZ', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 3
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003002001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003002())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HH', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003002001 returns boolean
-    return GetUnitTypeId(GetFilterUnit()) == 'n01D'
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003002002 returns boolean
-    return IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003002001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003002())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func004C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HG', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func003002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func003002001003002 returns boolean
-    return IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetUnitTypeId(GetFilterUnit()) == 'n01D', IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func003002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func003002001003001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func003002001003002())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func004C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HJ', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003002001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit())))
 endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003002())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HO', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 3
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003002001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003002())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HQ', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003001 returns boolean
-    return IsUnitAliveBJ(GetFilterUnit())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003002001 returns boolean
-    return IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003002002 returns boolean
-    return IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003002 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003002001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003002002())
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003 returns boolean
-    return GetBooleanAnd(Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003001(), Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003002())
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func002C returns boolean
-    return udg_Temp_Unit != null
-endfunction
-function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007C returns boolean
-    return GetUnitAbilityLevelSwapped('A0HS', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002A
-    if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001C() then
+    if GetUnitAbilityLevelSwapped('A0GZ', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 3 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(600., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func001Func001002001003)))
         IssueTargetOrderById(GetEnumUnit(), $D02B6, udg_Temp_Unit)
     endif
-    if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002C() then
+    if GetUnitAbilityLevelSwapped('A0HH', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(800., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func001002001003)))
-        if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func002Func002C() then
+        if udg_Temp_Unit != null then
             IssueImmediateOrderById(GetEnumUnit(), $D0081)
         endif
     endif
-    if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003C() then
+    if GetUnitAbilityLevelSwapped('A0HG', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(700., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func003002001003)))
-        if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func003Func004C() then
+        if udg_Temp_Unit != null then
             IssuePointOrderById(GetEnumUnit(), $D00FA, GetUnitX(udg_Temp_Unit), GetUnitY(udg_Temp_Unit))
         endif
     endif
-    if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004C() then
+    if GetUnitAbilityLevelSwapped('A0HJ', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(700., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func003002001003)))
-        if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func004Func004C() then
+        if udg_Temp_Unit != null then
             IssueTargetOrderById(GetEnumUnit(), $D0062, udg_Temp_Unit)
         endif
     endif
-    if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005C() then
+    if GetUnitAbilityLevelSwapped('A0HO', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 3 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(900., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func005Func001002001003)))
         IssueTargetOrderById(GetEnumUnit(), $D0255, udg_Temp_Unit)
     endif
-    if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006C() then
+    if GetUnitAbilityLevelSwapped('A0HQ', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(900., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func006Func001002001003)))
         IssueTargetOrderById(GetEnumUnit(), $D0278, udg_Temp_Unit)
     endif
-    if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007C() then
+    if GetUnitAbilityLevelSwapped('A0HS', GetEnumUnit()) > 0 and GetRandomInt(1, 2) == 1 then
         udg_Temp_Unit = GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(300., GetUnitLoc(GetEnumUnit()), Condition(function Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func001002001003)))
-        if Trig_Use_SetFire_a_FireSummon_a_WallofFire_a_Image_a_FireExplosions_a_FE_a_BossStomp_Func002Func007Func002C() then
+        if udg_Temp_Unit != null then
             IssueImmediateOrderById(GetEnumUnit(), $D0105)
         endif
     endif
@@ -22597,11 +21565,8 @@ endfunction
 function Trig_Drenor_Bull_Show_Rage_Conditions returns boolean
     return IsPlayerInForce(GetTriggerPlayer(), udg_Drenor_Bull_Hint_Player_Group)
 endfunction
-function Trig_Drenor_Bull_Show_Rage_Func001C returns boolean
-    return udg_GrorTar != null and GetUnitAbilityLevelSwapped('A0B2', udg_GrorTar) > 0
-endfunction
 function Trig_Drenor_Bull_Show_Rage_Actions
-    if Trig_Drenor_Bull_Show_Rage_Func001C() then
+    if udg_GrorTar != null and GetUnitAbilityLevelSwapped('A0B2', udg_GrorTar) > 0 then
         DisplayTextToForce(GetForceOfPlayer(GetTriggerPlayer()), "Ярость Грог'Тара: |cFFF0692D" + (I2S(udg_DrenorBugaiRage) + ("|r ( максимум: |cFFF0692D" + (I2S(GetUnitAbilityLevelSwapped('A0B2', udg_GrorTar) * '}' + GetUnitAbilityLevelSwapped('A0AZ', udg_GrorTar) * 75) + "|r)"))))
     else
         DisplayTextToForce(GetForceOfPlayer(GetTriggerPlayer()), "Ярость Грог'Тара: |cFFF0692D" + ("0" + ("|r ( максимум: |cFFF0692D" + "0|r)")))
@@ -29240,23 +28205,6 @@ function InitTrig_Kara_Justice
     TriggerAddCondition(gg_trg_Kara_Justice, Condition(function Trig_Kara_Justice_Conditions))
     TriggerAddAction(gg_trg_Kara_Justice, function Trig_Kara_Justice_Actions)
 endfunction
-function Trig_Warden_Load_Actions
-    AbilityPreload('A0P0', 6)
-    AbilityPreload('A0P2', 6)
-    AbilityPreload('A0P3', 6)
-    AbilityPreload('A0P5', 3)
-    AbilityPreload('A0P1', 6)
-    AbilityPreload('B051', 1)
-    EffectPreload("Effects\\CosmicTouch.MDX")
-    EffectPreload("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodPeasant.mdl")
-    EffectPreload("Effects\\Prismatic Missile Fixed.mdx")
-    EffectPreload("Abilities\\Weapons\\SentinelMissile\\SentinelMissile.mdl")
-    EffectPreload("Objects\\Spawnmodels\\Critters\\Albatross\\CritterBloodAlbatross.mdl")
-    EffectPreload("Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl")
-    EnableTrigger(gg_trg_Dash)
-    EnableTrigger(gg_trg_Dagger_Throw)
-    EnableTrigger(gg_trg_Kara_Justice)
-endfunction
 function InitTrig_Warden_Load
     gg_trg_Warden_Load = CreateTrigger()
     TriggerAddAction(gg_trg_Warden_Load, function Trig_SpiritBreaker_Load_Actions)
@@ -31407,7 +30355,7 @@ function InitCustomTriggers
     InitTrig_Create_TExttags_about_Shops()
     InitTrig_InitHashtable()
     InitTrig_Save_Sounds()
-    InitTrig_HandleCounter()
+    TimerStart(CreateTimer(), 0, false, function HandleCounter_Actions)
     InitTrig_Set_Chlenix()
     InitTrig_Set_Energy_Walls()
     InitTrig_Nachalo_Eiti_aren()
@@ -31698,12 +30646,12 @@ function InitCustomTriggers
     InitTrig_Load_Sniper()
 endfunction
 function main
-    call InitSounds()
-    call CreateRegions()
-    call CreateCameras()
-    call CreateAllUnits()
-    call InitGlobals()
-    call InitCustomTriggers()
+    InitSounds()
+    CreateRegions()
+    CreateCameras()
+    CreateAllUnits()
+    InitGlobals()
+    InitCustomTriggers()
     ConditionalTriggerExecute(gg_trg_InitHashtable)
     ConditionalTriggerExecute(gg_trg_InitSystem)
     ConditionalTriggerExecute(gg_trg_Init_kreeps)

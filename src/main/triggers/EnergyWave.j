@@ -67,13 +67,13 @@ function Trig_EnergyWave_periodic_Actions
             face = GetUnitFacing(arrow)
             ax = GetUnitX(arrow) + 17. * Cos(face * bj_DEGTORAD)
             ay = GetUnitY(arrow) + 17. * Sin(face * bj_DEGTORAD)
-            if IsTerrainPathable(ax, ay, PATHING_TYPE_FLYABILITY) == false then
+            if not IsTerrainPathable(ax, ay, PATHING_TYPE_FLYABILITY) then
                 SetUnitPosition(arrow, ax, ay)
                 GroupEnumUnitsInRange(g, ax, ay, 100., null)
                 loop
                     Picked = FirstOfGroup(g)
                     exitwhen Picked == null
-                    if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h000' then
+                    if IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h000' then
                         GroupAddUnit(gdamage, Picked)
                         dammi = CreateUnit(p, 'h00U', ax, ay, .0)
                         UnitApplyTimedLife(dammi, 'BTLF', .34)
@@ -84,7 +84,7 @@ function Trig_EnergyWave_periodic_Actions
                         angle = bj_RADTODEG * Atan2(GetUnitY(Picked) - GetUnitY(arrow), GetUnitX(Picked) - GetUnitX(arrow))
                         MoveUnit(Picked, 1.5, 200., 100., angle, .0, true)
                     endif
-                    if IsUnitAlly(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h000' then
+                    if IsUnitAlly(Picked, p) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h000' then
                         GroupAddUnit(gdamage, Picked)
                         SetUnitState(Picked, UNIT_STATE_MANA, GetUnitState(Picked, UNIT_STATE_MANA) + mana + GetUnitState(Picked, UNIT_STATE_MAX_MANA) * manamax)
                         DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Items\\AIma\\AImaTarget.mdl", Picked, "origin"))

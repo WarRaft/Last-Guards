@@ -48,7 +48,7 @@ function Trig_Dwarf_Cannon_Move_Actions
             SaveBoolean(udg_hash, h, 21, true)
         endif
     endif
-    if order != orderId and wait1 > 0 and LoadBoolean(udg_hash, h, 21) == false then
+    if order != orderId and wait1 > 0 and not LoadBoolean(udg_hash, h, 21) then
         SetUnitTimeScale(caster, 1.)
         RemoveUnit(LoadUnitHandle(udg_hash, GetHandleId(caster), 'u'))
         dest = true
@@ -68,7 +68,7 @@ function Trig_Dwarf_Cannon_Move_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\Rifle\\RifleImpact.mdl", Picked, "chest"))
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\GyroCopter\\GyroCopterImpact.mdl", Picked, "chest"))
                 DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodPeasant.mdl", Picked, "origin"))

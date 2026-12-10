@@ -101,7 +101,7 @@ function Trig_HeroDeadonEitiArena_Actions
 endfunction
 
 function Trig_HeroDeadonEitiArena_Conditions returns boolean
-    return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetDyingUnit()) == false and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and udg_Is_Eiti_Arena_Already_Go) != null
+    return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and not IsUnitIllusion(GetDyingUnit()) and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and udg_Is_Eiti_Arena_Already_Go)
 endfunction
 
 function InitTrig_HeroDeadonEitiArena

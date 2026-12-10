@@ -24,7 +24,7 @@ function Trig_go_mochiytb_portal_Actions
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
         order = GetUnitCurrentOrder(Picked)
-        if IsUnitInGroup(Picked, g2) == false then
+        if not IsUnitInGroup(Picked, g2) then
             if order == orderId or order == 0 then
                 IssuePointOrderById(Picked, $D000F, x, y)
             endif

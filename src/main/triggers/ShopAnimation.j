@@ -33,7 +33,7 @@ function Trig_ShopAnimation_Actions
 endfunction
 
 function Trig_ShopAnimation_Conditions returns boolean
-    return (IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE) and udg_ShopSelectedForPlayer[GetPlayerId(GetTriggerPlayer())] != GetTriggerUnit()) != null
+    return (IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE) and udg_ShopSelectedForPlayer[GetPlayerId(GetTriggerPlayer())] != GetTriggerUnit())
 endfunction
 
 function InitTrig_ShopAnimation

@@ -2,7 +2,7 @@ trigger gg_trg_spirits_of_water_dead = null
 
 function Trig_spirits_of_water_dead_Conditions returns boolean
     integer id = GetUnitTypeId(GetDyingUnit())
-    return id == 'h017' or id == 'h01D' or id == 'h01E' or id == 'h01F' or id == 'h01G' or id == 'h01H' and IsUnitIllusion(GetDyingUnit()) == false
+    return id == 'h017' or id == 'h01D' or id == 'h01E' or id == 'h01F' or id == 'h01G' or id == 'h01H' and not IsUnitIllusion(GetDyingUnit())
 endfunction
 
 function Trig_spirits_of_water_dead_Actions

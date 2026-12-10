@@ -13,7 +13,7 @@ function MoveDammiReferencePanel_Timer
         alife = false
         SaveBoolean(udg_hash, h, 3, alife)
     else
-        if UnitAlive(hero) and alife == false then
+        if UnitAlive(hero) and not alife then
             ShowUnit(dammi, true)
             alife = true
             SaveBoolean(udg_hash, h, 3, alife)
@@ -241,7 +241,7 @@ function Trig_Pick_Hero_Upgrade_Actions
     udg_Is_Player_Got_Randomed[pid] = true
     udg_Heroes_Random_Data[LoadInteger(udg_hash, heroid, 84)] = udg_Heroes_Random_Data[udg_Total_Heroes_Count]
     udg_Total_Heroes_Count = udg_Total_Heroes_Count - 1
-    if randomed == false and IsPlayerInForce(GetLocalPlayer(), bj_FORCE_ALL_PLAYERS) then
+    if not randomed and IsPlayerInForce(GetLocalPlayer(), bj_FORCE_ALL_PLAYERS) then
         DisplayTextToPlayer(GetLocalPlayer(), 0, 0, udg_ColorString[pid] + GetPlayerName(p) + "|r выбрал героя: " + udg_Hero_Player_Color_String[pid] + GetUnitName(hero) + "|r")
     endif
     if randomed and IsPlayerInForce(GetLocalPlayer(), bj_FORCE_ALL_PLAYERS) then
@@ -256,7 +256,7 @@ function Trig_Pick_Hero_Upgrade_Actions
 endfunction
 
 function Trig_Pick_Hero_Upgrade_Conditions returns boolean
-    return (IsUnitType(GetSoldUnit(), UNIT_TYPE_HERO) and IsPlayerInForce(GetOwningPlayer(GetSoldUnit()), udg_Gruppa_Igrokov_Vibor_Heroev)) != null
+    return (IsUnitType(GetSoldUnit(), UNIT_TYPE_HERO) and IsPlayerInForce(GetOwningPlayer(GetSoldUnit()), udg_Gruppa_Igrokov_Vibor_Heroev))
 endfunction
 
 function InitTrig_Pick_Hero_Upgrade

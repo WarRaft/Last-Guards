@@ -8,7 +8,7 @@ function Trig_Take_Archimagus_Armor_Actions
         ef = AddSpecialEffectTarget("Effects\\MagicShieldBlue.mdx", hero, "origin")
         SaveBoolean(udg_hash, h, 'f', true)
         SaveEffectHandle(udg_hash, h, 'g', ef)
-        if LoadBoolean(udg_hash, h, 'j') == false then
+        if not LoadBoolean(udg_hash, h, 'j') then
             SaveReal(udg_hash, GetHandleId(hero), 'i', 500. + GetHeroInt(hero, true) * 3.)
         endif
     endif

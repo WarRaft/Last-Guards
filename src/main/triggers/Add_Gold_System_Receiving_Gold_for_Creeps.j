@@ -46,8 +46,8 @@ function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_Actions
     real y = GetUnitY(creep)
     boolean normalmob = LoadBoolean(udg_hash, GetHandleId(creep), 83)
     texttag txt = CreateTextTag()
-    if gold > 0 and LoadBoolean(udg_hash, GetHandleId(creep), 85) == false then
-        if normalmob == false then
+    if gold > 0 and not LoadBoolean(udg_hash, GetHandleId(creep), 85) then
+        if not normalmob then
             gold = R2I(gold / 2 + .5)
         endif
         ForceRemovePlayer(players, p)
@@ -92,7 +92,7 @@ function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_Actions
 endfunction
 
 function Trig_Add_Gold_System_Receiving_Gold_for_Creeps_Conditions returns boolean
-    return IsUnitIllusion(GetDyingUnit()) == false and GetUnitAbilityLevel(GetDyingUnit(), 'Aloc') <= 0 and GetUnitTypeId(GetDyingUnit()) != 'h00U' and GetOwningPlayer(GetDyingUnit()) == Player(9) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player($B)
+    return not IsUnitIllusion(GetDyingUnit()) and GetUnitAbilityLevel(GetDyingUnit(), 'Aloc') <= 0 and GetUnitTypeId(GetDyingUnit()) != 'h00U' and GetOwningPlayer(GetDyingUnit()) == Player(9) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player($B)
 endfunction
 
 function InitTrig_Add_Gold_System_Receiving_Gold_for_Creeps

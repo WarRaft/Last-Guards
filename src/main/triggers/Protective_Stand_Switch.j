@@ -6,7 +6,7 @@ function Trig_Protective_Stand_Switch_Actions
     if caster == GetDyingUnit() then
         SaveBoolean(udg_hash, GetHandleId(caster), 3, true)
     else
-        if LoadBoolean(udg_hash, GetHandleId(caster), 3) == false then
+        if not LoadBoolean(udg_hash, GetHandleId(caster), 3) then
             if GetIssuedOrderId() == $D0057 then
                 if GetUnitAbilityLevel(caster, 'A0EU') > 0 then
                     SetAttackSpeedAbilityLevel(caster, -bonus)

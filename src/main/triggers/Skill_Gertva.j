@@ -2,7 +2,7 @@ trigger gg_trg_Skill_Gertva = null
 
 function Trig_Skill_Gertva_Conditions returns boolean
     integer id = GetUnitTypeId(GetSpellTargetUnit())
-    return GetSpellAbilityId() == 'A06X' and IsUnitIllusion(GetSpellTargetUnit()) == false and id == 'H01I' or id == 'h017' or id == 'h01D' or id == 'h01E' or id == 'h01F' or id == 'h01G' or id == 'h01H'
+    return GetSpellAbilityId() == 'A06X' and not IsUnitIllusion(GetSpellTargetUnit()) and id == 'H01I' or id == 'h017' or id == 'h01D' or id == 'h01E' or id == 'h01F' or id == 'h01G' or id == 'h01H'
 endfunction
 
 function Trig_Skill_Gertva_Actions

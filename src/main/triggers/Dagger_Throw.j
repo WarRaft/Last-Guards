@@ -36,7 +36,7 @@ function Trig_Dagger_Throw_Move_Actions
         tuda = false
         SaveBoolean(udg_hash, h, 8, tuda)
     endif
-    if tuda == false then
+    if not tuda then
         angle = bj_RADTODEG * Atan2(GetUnitY(caster) - y, GetUnitX(caster) - x)
         dist = SquareRoot((GetUnitX(caster) - x) * (GetUnitX(caster) - x) + (GetUnitY(caster) - y) * (GetUnitY(caster) - y))
         SetUnitPosition(dagger, x + 24. * Cos(angle * bj_DEGTORAD), y + 24. * Sin(angle * bj_DEGTORAD))
@@ -48,7 +48,7 @@ function Trig_Dagger_Throw_Move_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
             GroupAddUnit(gdamage, Picked)
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\SentinelMissile\\SentinelMissile.mdl", Picked, "chest"))
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\SentinelMissile\\SentinelMissile.mdl", Picked, "origin"))

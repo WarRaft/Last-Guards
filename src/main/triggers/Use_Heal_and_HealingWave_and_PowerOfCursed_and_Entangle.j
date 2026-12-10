@@ -9,19 +9,19 @@ function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002001
 endfunction
 
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func001Func001002001003 returns boolean
-    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .9), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE), GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .9), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func002Func001002001003 returns boolean
-    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .6), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE), GetUnitStateSwap(UNIT_STATE_LIFE, GetFilterUnit()) < GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetFilterUnit()) * .6), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func003Func001002001003 returns boolean
-    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE), IsPlayerAlly(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002Func004Func001002001003 returns boolean
-    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE), IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 
 function Trig_Use_Heal_and_HealingWave_and_PowerOfCursed_and_Entangle_Func002A

@@ -14,7 +14,7 @@ function Trig_Astral_Staff_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
             dammi = CreateUnit(p, 'h00U', x, y, .0)
             UnitApplyTimedLife(dammi, 'BTLF', 2.)
             UnitAddAbility(dammi, 'A0IQ')

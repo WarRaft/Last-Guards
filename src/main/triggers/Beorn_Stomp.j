@@ -16,7 +16,7 @@ function Trig_Beorn_Stomp_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
             UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
             StunUnitTimed(Picked, 1.5)
             dist = SquareRoot((GetUnitX(Picked) - x) * (GetUnitX(Picked) - x) + (GetUnitY(Picked) - y) * (GetUnitY(Picked) - y))

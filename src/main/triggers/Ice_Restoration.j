@@ -45,7 +45,7 @@ function Trig_Ice_Restoration_Periodic_Actions
                 loop
                     Picked = FirstOfGroup(gdamage)
                     exitwhen Picked == null
-                    if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                    if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                         UnitDamageTarget(caster, Picked, 100., false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                         dammi2 = CreateUnit(p, 'h00U', GetUnitX(Picked), GetUnitY(Picked), .0)
                         UnitApplyTimedLife(dammi2, 'BTLF', 2.)

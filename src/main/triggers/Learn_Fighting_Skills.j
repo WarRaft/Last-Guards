@@ -8,13 +8,13 @@ function Trig_Learn_Fighting_Skills_Actions
         SaveInteger(udg_hash, h, 2, $A)
         SetAttackAbilityLevel(u, $A)
         SetArmorAbilityLevel(u, 2)
-        if LoadBoolean(udg_hash, h, 1) == false then
+        if not LoadBoolean(udg_hash, h, 1) then
             SetAttackSpeedAbilityLevel(u, $A)
         endif
     else
         SetAttackAbilityLevel(u, 5)
         SetArmorAbilityLevel(u, 1)
-        if LoadBoolean(udg_hash, h, 1) == false then
+        if not LoadBoolean(udg_hash, h, 1) then
             SetAttackSpeedAbilityLevel(u, 5)
         endif
     endif

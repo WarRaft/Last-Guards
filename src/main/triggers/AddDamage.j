@@ -4,7 +4,7 @@ trigger gg_trg_AddDamage = null
 
 function ConvertMagicAndChaosDamageInClear takes unit target, real magicdamage, real chaosdamage returns real
     real itog = magicdamage
-    if IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false then
+    if not IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) then
         if IsUnitType(target, UNIT_TYPE_HERO) then
             magicdamage = magicdamage * .75
         endif
@@ -135,7 +135,7 @@ function Trig_Moon_Chackrum_Periodic_Actions
             gdamage = LoadGroupHandle(udg_hash, h, 9)
             night = LoadBoolean(udg_hash, h, 4)
             SetUnitPosition(glaive, xt, yt)
-            if GetUnitState(target, UNIT_STATE_LIFE) > .0 and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(target) != 'h00U' and GetUnitTypeId(target) != 'uplg' then
+            if GetUnitState(target, UNIT_STATE_LIFE) > .0 and not IsUnitType(target, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(target) != 'h00U' and GetUnitTypeId(target) != 'uplg' then
                 damage = LoadReal(udg_hash, h, 2)
                 damagemagic = LoadReal(udg_hash, h, 20)
                 resist = LoadReal(udg_hash, h, 21)
@@ -167,7 +167,7 @@ function Trig_Moon_Chackrum_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, gdamage) == false and IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' and GetUnitTypeId(Picked) != 'uplg' then
+            if not IsUnitInGroup(Picked, gdamage) and IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' and GetUnitTypeId(Picked) != 'uplg' then
                 GroupAddUnit(grup, Picked)
             endif
             GroupRemoveUnit(g, Picked)
@@ -252,7 +252,7 @@ function Trig_Stone_Armor_Periodic_Actions
         x = x + 24. * Cos(angle * bj_DEGTORAD)
         y = y + 24. * Sin(angle * bj_DEGTORAD)
         SetUnitFacing(dammi, GetUnitFacing(dammi) + 30.)
-        if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) then
             SetUnitPosition(dammi, x, y)
         endif
         dist = SquareRoot((xt - x) * (xt - x) + (yt - y) * (yt - y))
@@ -354,14 +354,14 @@ function Trig_Pancir_Iachera_Periodic_Actions
     wait = wait - 1
     SaveInteger(udg_hash, h, 3, wait)
     if wait > 0 then
-        if IsTerrainPathable(xnew, ynew, PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(xnew, ynew, PATHING_TYPE_FLYABILITY) then
             SetUnitPosition(dammi, xnew, ynew)
         endif
         GroupEnumUnitsInRange(g, xnew, ynew, 100., null)
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 damage = LoadReal(udg_hash, h, 5)
                 stuntime = LoadReal(udg_hash, h, 6)
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\FireBallMissile\\FireBallMissile.mdl", Picked, "chest"))
@@ -417,7 +417,7 @@ function Trig_Spirit_of_Absorption_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, udg_PortalCastersMagi) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\Feedback\\ArcaneTowerAttack.mdl", Picked, "origin"))
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\OrbOfDeath\\OrbOfDeathMissile.mdl", Picked, "chest"))
                 UnitDamageTarget(damager, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
@@ -481,7 +481,7 @@ function Trig_Triple_Strike_Move_And_Attack_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
                     UnitDamageTarget(damager, Picked, damage + 30 * lvl, false, false, ATTACK_TYPE_MELEE, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Other\\Stampede\\StampedeMissileDeath.mdl", Picked, "chest"))
                 endif
@@ -703,7 +703,7 @@ function Trig_AddDamage_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                     UnitDamageTarget(damager, Picked, 100. + 25 * CountPlayersInForceBJ(udg_IGRAET), false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                     StunUnitTimed(Picked, 1.)
                 endif
@@ -729,7 +729,7 @@ function Trig_AddDamage_Actions
                 ef = null
             endif
         endif
-        if GetUnitTypeId(damager) == 'u00D' and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false and IsUnitIllusion(damager) == false and GetRandomInt(1, $A) == 1 then
+        if GetUnitTypeId(damager) == 'u00D' and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) and not IsUnitIllusion(damager) and GetRandomInt(1, $A) == 1 then
             dammi = CreateUnit(pr, 'h00U', xr, yr, .0)
             UnitApplyTimedLife(dammi, 'BTLF', 2.)
             UnitAddAbility(dammi, 'A08R')
@@ -766,20 +766,20 @@ function Trig_AddDamage_Actions
                 SaveInteger(udg_hash, h, 52, lvl)
             endif
         endif
-        if GetUnitTypeId(damaged) == 'n00U' and IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) == false and GetRandomInt(1, 4) == 1 then
+        if GetUnitTypeId(damaged) == 'n00U' and not IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) and GetRandomInt(1, 4) == 1 then
             dammi = CreateUnit(pd, 'h00U', xd, yd, .0)
             UnitApplyTimedLife(dammi, 'BTLF', 2.)
             UnitAddAbility(dammi, 'A0E0')
             IssueTargetOrderById(dammi, $D007F, damager)
         endif
-        if GetUnitAbilityLevel(damager, 'A08V') > 0 and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false and GetRandomInt(1, 'd') <= 6 then
+        if GetUnitAbilityLevel(damager, 'A08V') > 0 and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) and GetRandomInt(1, 'd') <= 6 then
             dammi = CreateUnit(pr, 'h00U', xr, yr, .0)
             UnitApplyTimedLife(dammi, 'BTLF', 2.)
             UnitAddAbility(dammi, 'A08Z')
             IssueTargetOrderById(dammi, $D00CB, damaged)
             dammi = null
         endif
-        if GetUnitAbilityLevel(damager, 'A0E4') > 0 and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false and GetRandomInt(1, 'd') <= $F then
+        if GetUnitAbilityLevel(damager, 'A0E4') > 0 and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) and GetRandomInt(1, 'd') <= $F then
             dammi = CreateUnit(pr, 'h00U', xr, yr, .0)
             UnitApplyTimedLife(dammi, 'BTLF', 2.)
             UnitAddAbility(dammi, 'A092')
@@ -791,7 +791,7 @@ function Trig_AddDamage_Actions
             h = GetHandleId(t)
             SaveUnitHandle(udg_hash, h, 1, damaged)
             SaveInteger(udg_hash, h, 2, 0)
-            if IsTerrainPathable(xd + 50. * Cos((180. + bj_RADTODEG * Atan2(yr - yd, xr - xd)) * bj_DEGTORAD), yd + 50. * Sin((180. + bj_RADTODEG * Atan2(yr - yd, xr - xd)) * bj_DEGTORAD), PATHING_TYPE_WALKABILITY) == false then
+            if not IsTerrainPathable(xd + 50. * Cos((180. + bj_RADTODEG * Atan2(yr - yd, xr - xd)) * bj_DEGTORAD), yd + 50. * Sin((180. + bj_RADTODEG * Atan2(yr - yd, xr - xd)) * bj_DEGTORAD), PATHING_TYPE_WALKABILITY) then
                 SetUnitX(damaged, xd + 50. * Cos((180. + bj_RADTODEG * Atan2(yr - yd, xr - xd)) * bj_DEGTORAD))
                 SetUnitY(damaged, yd + 50. * Sin((180. + bj_RADTODEG * Atan2(yr - yd, xr - xd)) * bj_DEGTORAD))
             endif
@@ -871,7 +871,7 @@ function Trig_AddDamage_Actions
         endif
         if GetUnitAbilityLevel(damager, 'A0F3') > 0 then
             u = udg_herounit[GetPlayerId(pr) + 1]
-            if LoadInteger(udg_hash, GetHandleId(u), 60) < GetUnitAbilityLevel(damager, 'A0F3') + 1 and GetUnitAbilityLevel(damager, 'Aloc') <= 0 and (GetRandomInt(1, 'd') < 3 + 2 * GetUnitAbilityLevel(damager, 'A0F3') and IsUnitIllusion(damager) == false) or (GetRandomInt(1, 'd') < 2 + GetUnitAbilityLevel(damager, 'A0F3') and IsUnitIllusion(damager)) then
+            if LoadInteger(udg_hash, GetHandleId(u), 60) < GetUnitAbilityLevel(damager, 'A0F3') + 1 and GetUnitAbilityLevel(damager, 'Aloc') <= 0 and (GetRandomInt(1, 'd') < 3 + 2 * GetUnitAbilityLevel(damager, 'A0F3') and not IsUnitIllusion(damager)) or (GetRandomInt(1, 'd') < 2 + GetUnitAbilityLevel(damager, 'A0F3') and IsUnitIllusion(damager)) then
                 dammi = CreateUnit(pr, 'h00U', xr, yr, .0)
                 UnitApplyTimedLife(dammi, 'BTLF', 1.)
                 UnitAddAbility(dammi, 'A0AY')
@@ -903,7 +903,7 @@ function Trig_AddDamage_Actions
             UnitApplyTimedLife(dammi, 'BTLF', 1.5)
             UnitRemoveAbility(damager, 'B03I')
         endif
-        if GetUnitAbilityLevel(damager, 'A0FF') > 0 and GetRandomInt(1, 'd') <= 8 + 2 * GetUnitAbilityLevel(damager, 'A0FF') and IsUnitIllusion(damager) == false and LoadBoolean(udg_hash, hdr, 61) == false and UnitAlive(damaged) then
+        if GetUnitAbilityLevel(damager, 'A0FF') > 0 and GetRandomInt(1, 'd') <= 8 + 2 * GetUnitAbilityLevel(damager, 'A0FF') and not IsUnitIllusion(damager) and not LoadBoolean(udg_hash, hdr, 61) and UnitAlive(damaged) then
             t = CreateTimer()
             h = GetHandleId(t)
             SaveUnitHandle(udg_hash, h, 1, damager)
@@ -932,7 +932,7 @@ function Trig_AddDamage_Actions
             TimerStart(t, .2, true, function Trig_Triple_Strike_Move_And_Attack_Actions)
             t = null
         endif
-        if GetUnitAbilityLevel(damager, 'A0GH') > 0 and GetRandomInt(1, 'd') <= 40 and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0GH') > 0 and GetRandomInt(1, 'd') <= 40 and not IsUnitIllusion(damager) then
             angle = bj_RADTODEG * Atan2(yd - yr, xd - xr)
             r1 = 200.
             r2 = 100.
@@ -960,7 +960,7 @@ function Trig_AddDamage_Actions
             t = null
             dammi = null
         endif
-        if GetUnitAbilityLevel(damager, 'A09O') > 0 and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitState(damaged, UNIT_STATE_MAX_MANA) > .0 then
+        if GetUnitAbilityLevel(damager, 'A09O') > 0 and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitState(damaged, UNIT_STATE_MAX_MANA) > .0 then
             GroupAddUnit(gdamagefromdamager, damaged)
             SaveReal(udg_hash, hdd, $9E, LoadReal(udg_hash, hdd, $9E) + 15.)
             SetUnitState(damaged, UNIT_STATE_MANA, GetUnitState(damaged, UNIT_STATE_MANA) - 15.)
@@ -1044,14 +1044,14 @@ function Trig_AddDamage_Actions
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\FireBallMissile\\FireBallMissile.mdl", damager, "chest"))
             t = null
         endif
-        if GetUnitAbilityLevel(damager, 'A00K') > 0 and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if GetUnitAbilityLevel(damager, 'A00K') > 0 and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) then
             dammi = CreateUnit(pr, 'h00U', xr, yr, .0)
             UnitApplyTimedLife(dammi, 'BTLF', 2.)
             UnitAddAbility(dammi, 'A01T')
             IssueTargetOrderById(dammi, $D0102, damaged)
             dammi = null
         endif
-        if GetUnitAbilityLevel(damager, 'A0AW') > 0 and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false and $B + 3 * GetUnitAbilityLevel(damager, 'A0AW') >= GetRandomInt(1, 'd') then
+        if GetUnitAbilityLevel(damager, 'A0AW') > 0 and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) and $B + 3 * GetUnitAbilityLevel(damager, 'A0AW') >= GetRandomInt(1, 'd') then
             GroupAddUnit(gdamagefromdamager, damaged)
             SaveReal(udg_hash, hdd, $9E, LoadReal(udg_hash, hdd, $9E) + (15. + $A * GetUnitAbilityLevel(damager, 'A0AW')))
             StunUnitTimed(damaged, .4 + .2 * GetUnitAbilityLevel(damager, 'A0AW'))
@@ -1168,7 +1168,7 @@ function Trig_AddDamage_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if IsUnitEnemy(Picked, pr) and Picked != damaged and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if IsUnitEnemy(Picked, pr) and Picked != damaged and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                     GroupAddUnit(gdamagefromdamager, Picked)
                     SaveReal(udg_hash, GetHandleId(Picked), $9F, LoadReal(udg_hash, GetHandleId(Picked), $9F) + r1)
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Other\\Cleave\\CleaveDamageTarget.mdl", Picked, "chest"))
@@ -1198,7 +1198,7 @@ function Trig_AddDamage_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if IsUnitEnemy(Picked, pr) and Picked != damaged and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if IsUnitEnemy(Picked, pr) and Picked != damaged and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                     GroupAddUnit(gdamagefromdamager, Picked)
                     SaveReal(udg_hash, GetHandleId(Picked), $9F, LoadReal(udg_hash, GetHandleId(Picked), $9F) + r1)
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Other\\Cleave\\CleaveDamageTarget.mdl", Picked, "chest"))
@@ -1215,7 +1215,7 @@ function Trig_AddDamage_Actions
             GroupEnumUnitsInRange(g, xd, yd, 150., null)
             loop
                 Picked = FirstOfGroup(g)
-                if IsUnitEnemy(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if IsUnitEnemy(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                     GroupAddUnit(gdamagefromdamager, Picked)
                     SaveReal(udg_hash, GetHandleId(Picked), $9E, LoadReal(udg_hash, GetHandleId(Picked), $9E) + r1)
                     DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Undead\\UndeadBlood\\UndeadBloodGhoul.mdl", Picked, "origin"))
@@ -1262,7 +1262,7 @@ function Trig_AddDamage_Actions
             DestroyEffectWithWait(AddSpecialEffectTarget("Effects\\BloodElementalMisile.mdx", damaged, "origin"), .35)
         endif
         if GetUnitAbilityLevel(damager, 'A0M8') > 0 then
-            if LoadBoolean(udg_hash, hdr, 'q') == false then
+            if not LoadBoolean(udg_hash, hdr, 'q') then
                 r1 = LoadReal(udg_hash, hdr, 'p')
                 r2 = 360. + GetUnitAbilityLevel(damager, 'A0M8') * 40.
                 r1 = r1 + damage
@@ -1307,7 +1307,7 @@ function Trig_AddDamage_Actions
                 loop
                     Picked = FirstOfGroup(g)
                     exitwhen Picked == null
-                    if IsUnitEnemy(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                    if IsUnitEnemy(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
                         GroupAddUnit(gdamagefromdamager, Picked)
                         SaveReal(udg_hash, GetHandleId(Picked), $9E, LoadReal(udg_hash, GetHandleId(Picked), $9E) + r1)
                         DestroyEffect(AddSpecialEffectTarget("Effects\\DivineRage.mdx", Picked, "origin"))
@@ -1317,7 +1317,7 @@ function Trig_AddDamage_Actions
                         IssueTargetOrderById(dammi, $D006B, Picked)
                         dammi = null
                     endif
-                    if IsUnitAlly(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                    if IsUnitAlly(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
                         SetUnitState(Picked, UNIT_STATE_LIFE, GetUnitState(Picked, UNIT_STATE_LIFE) + r2)
                         DestroyEffect(AddSpecialEffectTarget("Effects\\MegaHeal.mdx", Picked, "origin"))
                         DestroyEffectWithWait(AddSpecialEffectTarget("Abilities\\Spells\\Human\\Heal\\HealTarget.mdl", Picked, "origin"), 2.)
@@ -1337,14 +1337,14 @@ function Trig_AddDamage_Actions
             IssueTargetOrderById(dammi, $D006B, damaged)
             dammi = null
         endif
-        if GetUnitAbilityLevel(damager, 'A0K3') > 0 and GetRandomInt(1, 'd') <= $F and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0K3') > 0 and GetRandomInt(1, 'd') <= $F and not IsUnitIllusion(damager) then
             r1 = .3 * GetHeroStr(damager, true)
             g = CreateGroup()
             GroupEnumUnitsInRange(g, xr, yr, 250., null)
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
+                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) then
                     GroupAddUnit(gdamagefromdamager, Picked)
                     SaveReal(udg_hash, GetHandleId(Picked), $9E, LoadReal(udg_hash, GetHandleId(Picked), $9E) + r1)
                 endif
@@ -1354,14 +1354,14 @@ function Trig_AddDamage_Actions
             DestroyGroup(g)
             g = null
         endif
-        if GetUnitAbilityLevel(damager, 'A0K4') > 0 and GetRandomInt(1, 'd') <= 30 and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0K4') > 0 and GetRandomInt(1, 'd') <= 30 and not IsUnitIllusion(damager) then
             r1 = .6 * GetHeroStr(damager, true)
             g = CreateGroup()
             GroupEnumUnitsInRange(g, xr, yr, 300., null)
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
+                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) then
                     GroupAddUnit(gdamagefromdamager, Picked)
                     SaveReal(udg_hash, GetHandleId(Picked), $9E, LoadReal(udg_hash, GetHandleId(Picked), $9E) + r1)
                 endif
@@ -1372,13 +1372,13 @@ function Trig_AddDamage_Actions
             g = null
             Picked = null
         endif
-        if GetUnitAbilityLevel(damager, 'A0K4') > 0 and GetRandomInt(1, 'd') <= $F and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0K4') > 0 and GetRandomInt(1, 'd') <= $F and not IsUnitIllusion(damager) then
             g = CreateGroup()
             GroupEnumUnitsInRange(g, xr, yr, 270., null)
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
+                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) then
                     StunUnitTimed(Picked, 1.)
                 endif
                 GroupRemoveUnit(g, Picked)
@@ -1388,7 +1388,7 @@ function Trig_AddDamage_Actions
             g = null
             Picked = null
         endif
-        if GetUnitAbilityLevel(damaged, 'A0MK') > 0 and IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) == false and UnitAlive(damaged) and damage > .0 and GetRandomInt(1, 'd') <= $C + 3 * GetUnitAbilityLevel(damaged, 'A0MK') then
+        if GetUnitAbilityLevel(damaged, 'A0MK') > 0 and not IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) and UnitAlive(damaged) and damage > .0 and GetRandomInt(1, 'd') <= $C + 3 * GetUnitAbilityLevel(damaged, 'A0MK') then
             lvl = GetUnitAbilityLevel(damaged, 'A0MK')
             r1 = SquareRoot((xr - xd) * (xr - xd) + (yr - yd) * (yr - yd))
             r2 = 5. + 5. * lvl + r1 / (34. - 4. * lvl)
@@ -1420,14 +1420,14 @@ function Trig_AddDamage_Actions
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\AncientProtectorMissile\\AncientProtectorMissile.mdl", damaged, "chest"))
             t = null
         endif
-        if GetUnitAbilityLevel(damager, 'A0N7') > 0 and IsUnitIllusion(damager) == false and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if GetUnitAbilityLevel(damager, 'A0N7') > 0 and not IsUnitIllusion(damager) and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) then
             r1 = GetUnitState(damager, UNIT_STATE_MAX_MANA) / 25.
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\SpiritOfVengeanceMissile\\SpiritOfVengeanceMissile.mdl", damaged, "chest"))
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\ManaFlare\\ManaFlareMissile.mdl", damaged, "chest"))
             GroupAddUnit(gdamagefromdamager, damaged)
             SaveReal(udg_hash, hdd, $9E, LoadReal(udg_hash, hdd, $9E) + r1)
         endif
-        if GetUnitAbilityLevel(damager, 'A0ND') > 0 and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0ND') > 0 and not IsUnitIllusion(damager) then
             g = CreateGroup()
             g2 = CreateGroup()
             GroupEnumUnitsInRange(g, xd, yd, 150., null)
@@ -1435,7 +1435,7 @@ function Trig_AddDamage_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
+                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) then
                     GroupAddUnit(g2, Picked)
                 endif
                 GroupRemoveUnit(g, Picked)
@@ -1465,7 +1465,7 @@ function Trig_AddDamage_Actions
             g2 = null
             Picked = null
         endif
-        if GetUnitAbilityLevel(damaged, 'A0NJ') > 0 or GetUnitAbilityLevel(damaged, 'A0NK') > 0 or GetUnitAbilityLevel(damaged, 'A0NL') > 0 and GetUnitAbilityLevel(damaged, 'A0IT') <= 0 and GetUnitAbilityLevel(damaged, 'A0J8') <= 0 and IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if GetUnitAbilityLevel(damaged, 'A0NJ') > 0 or GetUnitAbilityLevel(damaged, 'A0NK') > 0 or GetUnitAbilityLevel(damaged, 'A0NL') > 0 and GetUnitAbilityLevel(damaged, 'A0IT') <= 0 and GetUnitAbilityLevel(damaged, 'A0J8') <= 0 and not IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) then
             if GetUnitAbilityLevel(damaged, 'A0NJ') > 0 then
                 r1 = damage * .1 + 10.
             endif
@@ -1485,7 +1485,7 @@ function Trig_AddDamage_Actions
             SaveReal(udg_hash, hdd, $9F, LoadReal(udg_hash, hdd, $9F) + r1 + 10.)
             CreateTexttag(udg_ColorString[1] + I2S(R2I(r1 + damage)) + "!|r", .022, $FF, xd - 18., yd + 15., .0, .0, .035, 3.5)
         endif
-        if GetUnitAbilityLevel(damager, 'A0NI') > 0 and IsUnitIllusion(damager) == false and IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if GetUnitAbilityLevel(damager, 'A0NI') > 0 and not IsUnitIllusion(damager) and not IsUnitType(damaged, UNIT_TYPE_MAGIC_IMMUNE) then
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Items\\AIfb\\AIfbSpecialArt.mdl", damaged, "chest"))
         endif
         if GetUnitAbilityLevel(damager, 'A0NS') > 0 then
@@ -1538,7 +1538,7 @@ function Trig_AddDamage_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if damaged != Picked and IsUnitEnemy(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' and GetUnitTypeId(Picked) != 'uplg' then
+                if damaged != Picked and IsUnitEnemy(Picked, pr) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' and GetUnitTypeId(Picked) != 'uplg' then
                     GroupAddUnit(g2, Picked)
                 endif
                 GroupRemoveUnit(g, Picked)
@@ -1622,7 +1622,7 @@ function Trig_AddDamage_Actions
             TimerStart(t, 15., false, function Trig_Blood_Bow_Remove_Effects_Actions)
             t = null
         endif
-        if LoadBoolean(udg_hash, hdd, $84) == false and GetUnitAbilityLevel(damaged, 'A0OB') >= 1 and GetUnitState(damaged, UNIT_STATE_LIFE) <= GetUnitState(damaged, UNIT_STATE_MAX_LIFE) * .5 then
+        if not LoadBoolean(udg_hash, hdd, $84) and GetUnitAbilityLevel(damaged, 'A0OB') >= 1 and GetUnitState(damaged, UNIT_STATE_LIFE) <= GetUnitState(damaged, UNIT_STATE_MAX_LIFE) * .5 then
             SaveBoolean(udg_hash, hdd, $84, true)
             SetAttackSpeedAbilityLevel(damaged, 50)
             SetAttackAbilityLevel(damaged, $A)
@@ -1674,7 +1674,7 @@ function Trig_AddDamage_Actions
             r1 = LoadInteger(udg_hash, hdr, $82) * damage * .15 * .01
             SetUnitState(damager, UNIT_STATE_LIFE, GetUnitState(damager, UNIT_STATE_LIFE) + r1)
         endif
-        if GetUnitAbilityLevel(damager, 'A0OZ') > 0 and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0OZ') > 0 and not IsUnitIllusion(damager) then
             i = LoadInteger(udg_hash, hdr, $8F)
             b = false
             i = i + 1
@@ -1707,7 +1707,7 @@ function Trig_AddDamage_Actions
                 loop
                     Picked = FirstOfGroup(g)
                     exitwhen Picked == null
-                    if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
+                    if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) then
                         GroupAddUnit(g2, Picked)
                     endif
                     GroupRemoveUnit(g, Picked)
@@ -1755,7 +1755,7 @@ function Trig_AddDamage_Actions
                 Picked = null
             endif
         endif
-        if GetUnitAbilityLevel(damager, 'A0P3') > 0 and LoadTimerHandle(udg_hash, hdr, $92) != null and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0P3') > 0 and LoadTimerHandle(udg_hash, hdr, $92) != null and not IsUnitIllusion(damager) then
             DestroyEffect(LoadEffectHandle(udg_hash, GetHandleId(LoadTimerHandle(udg_hash, hdr, $92)), 2))
             DestroyEffect(LoadEffectHandle(udg_hash, GetHandleId(LoadTimerHandle(udg_hash, hdr, $92)), 3))
             UnitRemoveAbility(damager, 'A0P4')
@@ -1766,7 +1766,7 @@ function Trig_AddDamage_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
+                if UnitAlive(Picked) and IsUnitEnemy(Picked, pr) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) then
                     GroupAddUnit(gdamagefromdamager, Picked)
                     SaveReal(udg_hash, GetHandleId(Picked), $9F, LoadReal(udg_hash, GetHandleId(Picked), $9F) + r1)
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\SentinelMissile\\SentinelMissile.mdl", Picked, "chest"))
@@ -1782,7 +1782,7 @@ function Trig_AddDamage_Actions
             FlushChildHashtable(udg_hash, GetHandleId(LoadTimerHandle(udg_hash, hdr, $92)))
             DestroyTimer(LoadTimerHandle(udg_hash, hdr, $92))
         endif
-        if GetUnitAbilityLevel(damager, 'A0P3') > 0 and GetRandomInt(1, 'd') <= $A + 5 * GetUnitAbilityLevel(damager, 'A0P3') and IsUnitIllusion(damager) == false then
+        if GetUnitAbilityLevel(damager, 'A0P3') > 0 and GetRandomInt(1, 'd') <= $A + 5 * GetUnitAbilityLevel(damager, 'A0P3') and not IsUnitIllusion(damager) then
             SaveInteger(udg_hash, hdr, $91, 1)
             t = LoadTimerHandle(udg_hash, hdr, $92)
             if t == null then
@@ -1797,10 +1797,10 @@ function Trig_AddDamage_Actions
             TimerStart(t, 1., false, function Trig_Remove_ASBonus_Double_Attack_Actions)
             t = null
         endif
-        if GetUnitAbilityLevel(damaged, 'A0P9') > 0 and IsUnitIllusion(damaged) == false then
+        if GetUnitAbilityLevel(damaged, 'A0P9') > 0 and not IsUnitIllusion(damaged) then
             i = LoadInteger(udg_hash, hdd, $98)
             lvl = LoadInteger(udg_hash, hdd, $99)
-            if lvl > 0 and IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) == false then
+            if lvl > 0 and not IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) then
                 GroupAddUnit(gdamagefromdamaged, damager)
                 SaveReal(udg_hash, hdr, $A0, LoadReal(udg_hash, hdr, $A0) + I2R(lvl))
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\SentinelMissile\\SentinelMissile.mdl", damager, "chest"))
@@ -1869,7 +1869,7 @@ function Trig_AddDamage_Actions
             r1 = (GetUnitAbilityLevel(damager, 'A0QT') * .05 + .15) * damage
             StunUnitTimed(damaged, 1.5)
             g = CreateGroup()
-            if LoadBoolean(udg_hash, hdr, $B3) == false then
+            if not LoadBoolean(udg_hash, hdr, $B3) then
                 GroupEnumUnitsInRange(g, xd, yd, 150., null)
             else
                 GroupEnumUnitsInRange(g, xd, yd, 225., null)
@@ -1880,7 +1880,7 @@ function Trig_AddDamage_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if IsUnitEnemy(Picked, pr) and Picked != damaged and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if IsUnitEnemy(Picked, pr) and Picked != damaged and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\GyroCopter\\GyroCopterMissile.mdl", Picked, "origin"))
                     StunUnitTimed(Picked, .25)
                     GroupAddUnit(gdamagefromdamager, Picked)
@@ -1955,7 +1955,7 @@ function Trig_AddDamage_Actions
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\SpiritOfVengeanceMissile\\SpiritOfVengeanceMissile.mdl", damager, "chest"))
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Items\\SpellShieldAmulet\\SpellShieldCaster.mdl", dammi, "origin"))
             dammi = null
-            if IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) == false then
+            if not IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) then
                 GroupAddUnit(gdamagefromdamaged, damager)
                 SaveReal(udg_hash, hdr, $A0, LoadReal(udg_hash, hdr, $A0) + r2)
             endif
@@ -1966,7 +1966,7 @@ function Trig_AddDamage_Actions
             if players == null then
                 players = CreateForce()
             endif
-            if IsPlayerInForce(pr, players) == false then
+            if not IsPlayerInForce(pr, players) then
                 ForceAddPlayer(players, pr)
             endif
             t = LoadTimerHandle(udg_hash, hdd, 73 + GetPlayerId(pr))
@@ -2026,7 +2026,7 @@ function Trig_AddDamage_Actions
             SaveReal(udg_hash, hdd, 86, r1 - damage)
             t = null
         endif
-        if GetUnitAbilityLevel(damaged, 'A0IT') > 0 or GetUnitAbilityLevel(damaged, 'A0J8') > 0 and IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if GetUnitAbilityLevel(damaged, 'A0IT') > 0 or GetUnitAbilityLevel(damaged, 'A0J8') > 0 and not IsUnitType(damager, UNIT_TYPE_MAGIC_IMMUNE) then
             if GetUnitAbilityLevel(damaged, 'A0IT') > 0 then
                 r1 = damage * .2 + 20.
             endif
@@ -2037,7 +2037,7 @@ function Trig_AddDamage_Actions
             SaveReal(udg_hash, hdr, $A1, LoadReal(udg_hash, hdr, $A1) + r1)
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\NightElf\\ThornsAura\\ThornsAuraDamage.mdl", damager, "overhead"))
         endif
-        if LoadBoolean(udg_hash, hdd, 94) and LoadBoolean(udg_hash, hdd, $A2) == false and LoadEffectHandle(udg_hash, hdd, 95) != null and GetUnitState(damaged, UNIT_STATE_LIFE) <= damage or GetUnitState(damaged, UNIT_STATE_LIFE) <= GetUnitState(damaged, UNIT_STATE_MAX_LIFE) * .02 then
+        if LoadBoolean(udg_hash, hdd, 94) and not LoadBoolean(udg_hash, hdd, $A2) and LoadEffectHandle(udg_hash, hdd, 95) != null and GetUnitState(damaged, UNIT_STATE_LIFE) <= damage or GetUnitState(damaged, UNIT_STATE_LIFE) <= GetUnitState(damaged, UNIT_STATE_MAX_LIFE) * .02 then
             ef = LoadEffectHandle(udg_hash, hdd, 95)
             DestroyEffect(ef)
             t = CreateTimer()
@@ -2084,7 +2084,7 @@ function Trig_AddDamage_Actions
                 loop
                     Picked = FirstOfGroup(g)
                     exitwhen Picked == null
-                    if IsUnitAlly(Picked, pd) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                    if IsUnitAlly(Picked, pd) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
                         SetUnitState(Picked, UNIT_STATE_MANA, GetUnitState(Picked, UNIT_STATE_MANA) + (50 + GetHeroInt(damaged, true) * .5))
                         DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Items\\AIma\\AImaTarget.mdl", Picked, "origin"))
                     endif
@@ -2152,7 +2152,7 @@ function Trig_AddDamage_Actions
                 loop
                     Picked = FirstOfGroup(g)
                     exitwhen Picked == null
-                    if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                    if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                         DestroyEffect(AddSpecialEffectTarget("Effects\\DivineRage.mdx", Picked, "origin"))
                         UnitDamageTarget(u, Picked, r3, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                     endif
@@ -2215,11 +2215,11 @@ function Trig_AddDamage_Actions
             else
                 dammi = damager
             endif
-            if IsUnitIllusion(dammi) == false and UnitAlive(dammi) and GetUnitTypeId(dammi) != 'h00U' then
+            if not IsUnitIllusion(dammi) and UnitAlive(dammi) and GetUnitTypeId(dammi) != 'h00U' then
                 SaveInteger(udg_hash, GetHandleId(dammi), 'k', 0)
             endif
         endif
-        if pd == Player($F) and damage > .0 and IsUnitIllusion(damaged) == false and udg_IsMinimapPingGuardsAttacked == false and GetUnitTypeId(damaged) == 'h01K' or GetUnitTypeId(damaged) == 'e002' or GetUnitTypeId(damaged) == 'n00Y' or GetUnitTypeId(damaged) == 'o003' then
+        if pd == Player($F) and damage > .0 and not IsUnitIllusion(damaged) and not udg_IsMinimapPingGuardsAttacked and GetUnitTypeId(damaged) == 'h01K' or GetUnitTypeId(damaged) == 'e002' or GetUnitTypeId(damaged) == 'n00Y' or GetUnitTypeId(damaged) == 'o003' then
             if IsPlayerInForce(GetLocalPlayer(), udg_IGRAET) then
                 DisplayTextToPlayer(GetLocalPlayer(), .0, .0, "|cff99ccffВНИМАНИЕ!!!|r")
                 DisplayTextToPlayer(GetLocalPlayer(), .0, .0, "|cffff0000Стражи-Чародеи атакованы!!!|r")
@@ -2244,7 +2244,7 @@ function Trig_AddDamage_Actions
     loop
         Picked = FirstOfGroup(gdamagefromdamaged)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
             UnitDamageTarget(damaged, Picked, ConvertMagicAndChaosDamageInClear(Picked, LoadReal(udg_hash, GetHandleId(Picked), $A0), LoadReal(udg_hash, GetHandleId(Picked), $A1)), false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
             SaveReal(udg_hash, GetHandleId(Picked), $A0, .0)
             SaveReal(udg_hash, GetHandleId(Picked), $A1, .0)
@@ -2257,7 +2257,7 @@ function Trig_AddDamage_Actions
     loop
         Picked = FirstOfGroup(gdamagefromdamager)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
             UnitDamageTarget(damager, Picked, ConvertMagicAndChaosDamageInClear(Picked, LoadReal(udg_hash, GetHandleId(Picked), $9E), LoadReal(udg_hash, GetHandleId(Picked), $9F)), false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
             SaveReal(udg_hash, GetHandleId(Picked), $9E, .0)
             SaveReal(udg_hash, GetHandleId(Picked), $9F, .0)

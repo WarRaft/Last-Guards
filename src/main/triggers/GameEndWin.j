@@ -36,7 +36,7 @@ function Trig_GameEndWin_2sec_wait_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
             SetUnitInvulnerable(Picked, true)
             if GetUnitTypeId(Picked) == 'E004' or GetUnitTypeId(Picked) == 'H01I' or GetUnitTypeId(Picked) == 'N00W' or GetUnitTypeId(Picked) == 'E001' then
                 SetUnitAnimation(Picked, "Stand")
@@ -81,7 +81,7 @@ function Trig_GameEndWin_6and0sec_wait_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
             SetUnitPosition(Picked, GetRandomReal(GetRectCenterX(gg_rct_cast_magi) - 500., GetRectCenterX(gg_rct_cast_magi) + 500.), GetRandomReal(GetRectCenterY(gg_rct_cast_magi) - 500., GetRectCenterY(gg_rct_cast_magi) + 500.))
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl", GetUnitX(Picked), GetUnitY(Picked)))
             PauseUnit(Picked, true)
@@ -95,7 +95,7 @@ function Trig_GameEndWin_6and0sec_wait_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) >= 9 and GetPlayerId(GetOwningPlayer(Picked)) < $F and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) >= 9 and GetPlayerId(GetOwningPlayer(Picked)) < $F and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
             KillUnit(Picked)
         endif
         GroupRemoveUnit(g, Picked)

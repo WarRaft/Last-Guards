@@ -21,7 +21,7 @@ function Trig_Opening_Streams_unit_Actions
     if waitu > 0 then
         waitu = waitu - 1
         SaveReal(udg_hash, ht, 5, waitu)
-        if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false and GetTerrainCliffLevel(x, y) == GetTerrainCliffLevel(GetUnitX(pilot), GetUnitY(pilot)) then
+        if not IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) and GetTerrainCliffLevel(x, y) == GetTerrainCliffLevel(GetUnitX(pilot), GetUnitY(pilot)) then
             SetUnitX(pilot, x)
             SetUnitY(pilot, y)
         endif
@@ -68,7 +68,7 @@ function Trig_Opening_Streams_periodic_Actions
             exitwhen lop > 18
             x = xloc + (350. - wait * 5.) * Cos(angle * bj_DEGTORAD)
             y = yloc + (350. - wait * 5.) * Sin(angle * bj_DEGTORAD)
-            if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false then
+            if not IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) then
                 water[lop] = LoadUnitHandle(udg_hash, hper, 5 + lop)
                 SetUnitPosition(water[lop], x, y)
             endif
@@ -107,7 +107,7 @@ function Trig_Opening_Streams_periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_GROUND) and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and IsUnitType(Picked, UNIT_TYPE_GROUND) and GetUnitTypeId(Picked) != 'h00U' then
                 tu = CreateTimer()
                 ht = GetHandleId(tu)
                 UnitAddAbility(Picked, 'Amrf')
@@ -162,7 +162,7 @@ function Trig_Opening_Streams_Actions
         exitwhen lop > 18
         x = xloc + 350. * Cos(angle * bj_DEGTORAD)
         y = yloc + 350. * Sin(angle * bj_DEGTORAD)
-        if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) then
             water[lop] = CreateUnit(p, 'h00U', x, y, .0)
             SaveUnitHandle(udg_hash, hper, 5 + lop, water[lop])
             ef = AddSpecialEffectTarget("war3mapImported\\s_WateryAura.mdx", water[lop], "chest")

@@ -36,7 +36,7 @@ function Trig_Toxic_Field_Move_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 dammi = CreateUnit(p, 'h00U', x, y, .0)
                 UnitApplyTimedLife(dammi, 'BTLF', 1.)
                 UnitAddAbility(dammi, 'A0QE')
@@ -50,7 +50,7 @@ function Trig_Toxic_Field_Move_Actions
         loop
             Picked = FirstOfGroup(g3)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, g2) == false then
+            if not IsUnitInGroup(Picked, g2) then
                 SetArmorAbilityLevel(Picked, armor)
                 GroupRemoveUnit(gdamage, Picked)
             endif
@@ -59,7 +59,7 @@ function Trig_Toxic_Field_Move_Actions
         loop
             Picked = FirstOfGroup(g2)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, gdamage) == false then
+            if not IsUnitInGroup(Picked, gdamage) then
                 SetArmorAbilityLevel(Picked, -armor)
                 GroupAddUnit(gdamage, Picked)
             endif

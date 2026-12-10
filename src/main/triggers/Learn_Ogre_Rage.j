@@ -18,13 +18,13 @@ function Trig_Learn_Ogre_Rage_Actions_Timer
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, false)
     endif
-    if UnitAlive(hero) and alife == false then
+    if UnitAlive(hero) and not alife then
         alife = true
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, true)
     endif
     if UnitAlive(hero) and alife then
-        if hpstack >= 6 and LoadBoolean(udg_hash, h, $B0) == false then
+        if hpstack >= 6 and not LoadBoolean(udg_hash, h, $B0) then
             SaveBoolean(udg_hash, h, $B0, true)
             AddUnitAnimationProperties(hero, "Alternate", true)
             PlaySoundBJ(gg_snd_AlchemistChemicalBurst1)

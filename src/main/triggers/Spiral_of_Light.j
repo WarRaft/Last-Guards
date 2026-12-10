@@ -91,7 +91,7 @@ function Trig_Spiral_of_Light_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 if IsUnitEnemy(Picked, p) then
                     angle2 = bj_RADTODEG * Atan2(GetUnitY(Picked) - yt, GetUnitX(Picked) - xt)
                     dammi2 = CreateUnit(p, 'h00U', xt, yt, angle2)
@@ -221,7 +221,7 @@ function Trig_Spiral_of_Light_Actions
     UnitRemoveAbility(dammi, 'Amrf')
     SetUnitScale(dammi, 1.25, 1.25, 1.25)
     ef = AddSpecialEffectTarget("Effects\\HolySpiral.mdl", dammi, "chest")
-    if GetRandomInt(1, 'd') <= 6 + GetUnitAbilityLevel(caster, 'A0M8') * 4 and GetUnitAbilityLevel(caster, 'A0M8') > 0 and LoadBoolean(udg_hash, hcaster, 'q') == false then
+    if GetRandomInt(1, 'd') <= 6 + GetUnitAbilityLevel(caster, 'A0M8') * 4 and GetUnitAbilityLevel(caster, 'A0M8') > 0 and not LoadBoolean(udg_hash, hcaster, 'q') then
         SaveReal(udg_hash, hcaster, 'p', .0)
         SaveBoolean(udg_hash, hcaster, 'q', true)
         hammeref = AddSpecialEffectTarget("Abilities\\Spells\\Human\\slow\\slowtarget.mdl", caster, "weapon")

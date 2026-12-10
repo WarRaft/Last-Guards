@@ -11,7 +11,7 @@ function Trig_Learn_Spell_Rage_Actions_Timer
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, false)
     endif
-    if UnitAlive(hero) and alife == false then
+    if UnitAlive(hero) and not alife then
         alife = true
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, true)

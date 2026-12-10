@@ -16,7 +16,7 @@ function Trig_Sorcerers_Talisman_Periodic_Actions
         if ally and UnitAlive(target) then
             SetUnitState(target, UNIT_STATE_LIFE, GetUnitState(target, UNIT_STATE_LIFE) + heal)
         else
-            if IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false then
+            if not IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) then
                 UnitDamageTarget(caster, target, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
             endif
         endif
@@ -68,11 +68,11 @@ function Trig_Sorcerers_Talisman_Actions
         heal = (125. + 75. * lvl) / wait
         damage = (200. + 100. * lvl) / wait
         SetItemCharges(it, GetItemCharges(it) - 8)
-        if IsUnitEnemy(target, p) and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if IsUnitEnemy(target, p) and not IsUnitType(target, UNIT_TYPE_STRUCTURE) and not IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) then
             ef = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Voodoo\\VoodooAuraTarget.mdl", target, "overhead")
             ally = false
         endif
-        if IsUnitAlly(target, p) and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if IsUnitAlly(target, p) and not IsUnitType(target, UNIT_TYPE_STRUCTURE) and not IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) then
             ef = AddSpecialEffectTarget("Abilities\\Spells\\Items\\StaffOfSanctuary\\Staff_Sanctuary_Target.mdl", target, "chest")
             ally = true
         endif

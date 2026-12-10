@@ -36,7 +36,7 @@ function Trig_Black_Hole_Periodic_Actions
         loop
             exitwhen lopa > $A
             dammief = LoadUnitHandle(udg_hash, h, lopa + $A)
-            if IsTerrainPathable(xstart + 500. * Cos((angledammi + 36. * lopa) * bj_DEGTORAD), ystart + 500. * Sin((angledammi + 36. * lopa) * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) == false then
+            if not IsTerrainPathable(xstart + 500. * Cos((angledammi + 36. * lopa) * bj_DEGTORAD), ystart + 500. * Sin((angledammi + 36. * lopa) * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) then
                 SetUnitPosition(dammief, xstart + 500. * Cos((angledammi + 36. * lopa) * bj_DEGTORAD), ystart + 500. * Sin((angledammi + 36. * lopa) * bj_DEGTORAD))
             endif
             SetUnitFacing(dammief, angledammi + 90.)
@@ -45,25 +45,25 @@ function Trig_Black_Hole_Periodic_Actions
         endloop
         xdammi = xstart + 50. * Cos(angledammi * bj_DEGTORAD)
         ydammi = ystart + 50. * Sin(angledammi * bj_DEGTORAD)
-        if IsTerrainPathable(xdammi, ydammi, PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(xdammi, ydammi, PATHING_TYPE_FLYABILITY) then
             SetUnitPosition(dammi, xdammi, ydammi)
         endif
         GroupEnumUnitsInRange(g, x, y, 500., null)
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if not IsUnitInGroup(Picked, udg_PortalCastersMagi) and UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, udg_PortalCastersMagi) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 xt = GetUnitX(Picked)
                 yt = GetUnitY(Picked)
                 dist = SquareRoot((xt - xstart) * (xt - xstart) + (yt - ystart) * (yt - ystart))
                 angle = bj_RADTODEG * Atan2(ystart - yt, xstart - xt)
                 xt2 = xt + (1.5 + (500 - dist) / $96) * Cos(angle * bj_DEGTORAD)
                 yt2 = yt + (1.5 + (500 - dist) / $96) * Sin(angle * bj_DEGTORAD)
-                if IsTerrainPathable(xt2, yt2, PATHING_TYPE_FLYABILITY) == false and dist > 50 then
+                if not IsTerrainPathable(xt2, yt2, PATHING_TYPE_FLYABILITY) and dist > 50 then
                     SetUnitX(Picked, xt2)
                     SetUnitY(Picked, yt2)
                 endif
-                if dist < 'd' and IsUnitInGroup(Picked, gdamage) == false then
+                if dist < 'd' and not IsUnitInGroup(Picked, gdamage) then
                     UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                     StunUnitTimed(Picked, 3.25)
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\DeathCoil\\DeathCoilSpecialArt.mdl", Picked, "chest"))

@@ -34,7 +34,7 @@ function Trig_PlayerEnterGameCommand_Actions
     timer t
     boolean end
     integer random
-    if s == "-r" or s == "-random" or s == "-р" or s == "-рандом" and udg_Is_Player_Got_Randomed[GetPlayerId(p) + 1] == false then
+    if s == "-r" or s == "-random" or s == "-р" or s == "-рандом" and not udg_Is_Player_Got_Randomed[GetPlayerId(p) + 1] then
         udg_Is_Player_Got_Randomed[GetPlayerId(p) + 1] = true
         random = GetRandomInt(1, udg_Total_Heroes_Count)
         udg_Hero_Randomed = CreateUnit(p, udg_Heroes_Types[udg_Heroes_Random_Data[random]], 4925., 3900., .0)
@@ -70,7 +70,7 @@ function Trig_PlayerEnterGameCommand_Actions
             end = true
             udg_System_ShowAbil_And_Items_Hint[GetPlayerId(p) + 1] = false
         endif
-        if udg_System_ShowAbil_And_Items_Hint[GetPlayerId(p) + 1] == false and end == false then
+        if not udg_System_ShowAbil_And_Items_Hint[GetPlayerId(p) + 1] and not end then
             if GetLocalPlayer() == p then
                 DisplayTextToPlayer(GetLocalPlayer(), .0, .0, "Подсказки о покупке предметов и изучении способностей включены.")
             endif
@@ -78,7 +78,7 @@ function Trig_PlayerEnterGameCommand_Actions
         endif
     endif
     if s == "-fast start" or s == "-fs" or s == "+" then
-        if udg_Is_Player_Fast_Wave_Start[GetPlayerId(p) + 1] == false and udg_Is_Fast_Wave_Start_On_Off then
+        if not udg_Is_Player_Fast_Wave_Start[GetPlayerId(p) + 1] and udg_Is_Fast_Wave_Start_On_Off then
             udg_Count_Players_Fast_Wave_Start = udg_Count_Players_Fast_Wave_Start + 1
             udg_Is_Player_Fast_Wave_Start[GetPlayerId(p) + 1] = true
             DisplayTextToForce(bj_FORCE_ALL_PLAYERS, udg_ColorString[GetPlayerId(p) + 1] + (GetPlayerName(p) + ("|r |cFF969696хочет немедленно начать волну!|r (|Cfffed312" + (I2S(udg_Count_Players_Fast_Wave_Start) + ("|r|cFF969696/|r|Cfffed312" + (I2S(CountPlayersInForceBJ(udg_IGRAET)) + "|r )"))))))

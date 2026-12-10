@@ -47,7 +47,7 @@ function Trig_Kings_Armor_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if IsUnitAlly(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if IsUnitAlly(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
             dammi = CreateUnit(p, 'h00U', x, y, .0)
             UnitApplyTimedLife(dammi, 'BTLF', 2.)
             UnitAddAbility(dammi, 'A0LD')

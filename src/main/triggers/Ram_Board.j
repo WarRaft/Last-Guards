@@ -36,7 +36,7 @@ function Trig_Ram_Board_Move_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(gdamage, Picked)
                 DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl", Picked, "chest"))
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\StormBolt\\StormBoltMissile.mdl", Picked, "chest"))
@@ -120,7 +120,7 @@ function Trig_Ram_Board_Actions
     time = dist / 500.
     MoveUnit(caster, time, 500., .0, angle, .0, true)
     if GetUnitAbilityLevel(caster, 'A0ET') > 0 then
-        if LoadBoolean(udg_hash, GetHandleId(caster), 1) == false then
+        if not LoadBoolean(udg_hash, GetHandleId(caster), 1) then
             damage = damage * 1.3
         else
             lvlstun = 2

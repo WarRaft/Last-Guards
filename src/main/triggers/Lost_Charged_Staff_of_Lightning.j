@@ -11,7 +11,7 @@ function Trig_Lost_Charged_Staff_of_Lightning_Actions
 endfunction
 
 function Trig_Lost_Charged_Staff_of_Lightning_Conditions returns boolean
-    return (GetItemTypeId(GetManipulatedItem()) == 'I01W' and IsUnitType(GetManipulatingUnit(), UNIT_TYPE_HERO)) != null
+    return (GetItemTypeId(GetManipulatedItem()) == 'I01W' and IsUnitType(GetManipulatingUnit(), UNIT_TYPE_HERO))
 endfunction
 
 function InitTrig_Lost_Charged_Staff_of_Lightning

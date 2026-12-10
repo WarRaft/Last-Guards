@@ -98,7 +98,7 @@ function Trig_Spiritual_Communication_Actions
 endfunction
 
 function Trig_Spiritual_Communication_Conditions returns boolean
-    return (GetSpellAbilityId() == 'A04P' and IsUnitType(GetSpellAbilityUnit(), UNIT_TYPE_HERO)) != null
+    return (GetSpellAbilityId() == 'A04P' and IsUnitType(GetSpellAbilityUnit(), UNIT_TYPE_HERO))
 endfunction
 
 function InitTrig_Spiritual_Communication

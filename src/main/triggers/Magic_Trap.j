@@ -35,7 +35,7 @@ function Trig_Magic_Trap_periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h000' then
+            if UnitAlive(Picked) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h000' then
                 l = LoadLightningHandle(udg_hash, GetHandleId(Picked), $A3)
                 locc = GetUnitLoc(Picked)
                 MoveLightningEx(l, true, x, y, 250. + GetLocationZ(loc), GetUnitX(Picked), GetUnitY(Picked), 50. + GetLocationZ(locc))
@@ -122,7 +122,7 @@ function Trig_Magic_Trap_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h000' then
+        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h000' then
             locc = GetUnitLoc(Picked)
             l = AddLightningEx("DRAM", true, tx, ty, 250. + GetLocationZ(loc), GetUnitX(Picked), GetUnitY(Picked), 50. + GetLocationZ(locc))
             SaveLightningHandle(udg_hash, GetHandleId(Picked), $A3, l)

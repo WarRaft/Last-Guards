@@ -26,7 +26,7 @@ function Trig_Fire_Circle_Periodic_Actions
         SaveInteger(udg_hash, h, 6, waitcreate)
         xcheck = x + 500. * Cos(angle + (40 - waitcreate) * 9. * bj_DEGTORAD)
         ycheck = y + 500. * Sin(angle + (40 - waitcreate) * 9. * bj_DEGTORAD)
-        if waitcreate - waitcreate / 2 * 2 == 0 and IsTerrainPathable(xcheck, ycheck, PATHING_TYPE_FLYABILITY) == false then
+        if waitcreate - waitcreate / 2 * 2 == 0 and not IsTerrainPathable(xcheck, ycheck, PATHING_TYPE_FLYABILITY) then
             counter = counter + 1
             ef = AddSpecialEffect("Doodads\\Cinematic\\TownBurningFireEmitter\\TownBurningFireEmitter.mdl", xcheck, ycheck)
             SaveEffectHandle(udg_hash, h, counter, ef)
@@ -49,7 +49,7 @@ function Trig_Fire_Circle_Periodic_Actions
         loop
             Picked = FirstOfGroup(gdamage2)
             exitwhen Picked == null
-            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 UnitDamageTarget(caster, Picked, damage / 25., false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                 if wait - wait / $F * $F == 0 then
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeEmbers.mdl", Picked, "origin"))

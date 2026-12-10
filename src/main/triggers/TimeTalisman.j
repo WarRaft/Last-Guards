@@ -41,7 +41,7 @@ function Trig_TimeTalisman_Actions
     if id == 'A0QP' then
         as = 90
     endif
-    if LoadBoolean(udg_hash, GetHandleId(target), $B1) == false then
+    if not LoadBoolean(udg_hash, GetHandleId(target), $B1) then
         ef = AddSpecialEffectTarget("Punishment_Missle.mdx", target, "chest")
         SaveBoolean(udg_hash, GetHandleId(target), $B1, true)
         SetAttackSpeedAbilityLevel(target, as)

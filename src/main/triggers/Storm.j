@@ -58,7 +58,7 @@ function Trig_Thundercloud2_move_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
                 UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                 slower = CreateUnit(p, 'h00U', xp, yp, .0)
                 UnitApplyTimedLife(slower, 'BTLF', .75)
@@ -90,7 +90,7 @@ function Trig_Thundercloud2_move_Actions
         between = bj_RADTODEG * Atan2(yp - yu, xp - xu)
         xu = xu + 5. * Cos(between * bj_DEGTORAD)
         yu = yu + 5. * Sin(between * bj_DEGTORAD)
-        if IsTerrainPathable(xu, yu, PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(xu, yu, PATHING_TYPE_FLYABILITY) then
             SetUnitPosition(cloud, xu, yu)
         else
             efcloud = LoadEffectHandle(udg_hash, h, 6)

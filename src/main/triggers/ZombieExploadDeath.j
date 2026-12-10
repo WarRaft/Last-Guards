@@ -24,7 +24,7 @@ function Trig_ZombieExploadDeathMove_Actions
         FlushChildHashtable(udg_hash, h)
         DestroyTimer(t)
     else
-        if IsTerrainPathable(xm + 20. * Cos(angle * bj_DEGTORAD), ym + 20. * Sin(angle * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(xm + 20. * Cos(angle * bj_DEGTORAD), ym + 20. * Sin(angle * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) then
             SetUnitPosition(meat, xm + 20. * Cos(angle * bj_DEGTORAD), ym + 20. * Sin(angle * bj_DEGTORAD))
         endif
     endif
@@ -48,7 +48,7 @@ function Trig_ZombieExploadDeath_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null or count > 3
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
             GroupAddUnit(grup, Picked)
             count = count + 1
         endif

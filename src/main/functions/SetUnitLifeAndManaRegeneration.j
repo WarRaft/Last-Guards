@@ -8,7 +8,7 @@ function SetUnitLifeAndManaRegenerationActions
     if uslife > .405 and life != 0 or mana != 0 then
         SetUnitState(target, UNIT_STATE_LIFE, uslife + I2R(life) / $A)
         SetUnitState(target, UNIT_STATE_MANA, GetUnitState(target, UNIT_STATE_MANA) + I2R(mana) / $A)
-    elseif IsUnitType(target, UNIT_TYPE_HERO) == false then
+    elseif not IsUnitType(target, UNIT_TYPE_HERO) then
         FlushChildHashtable(udg_hash, ht)
         DestroyTimer(t)
     endif

@@ -1,7 +1,7 @@
 trigger gg_trg_Mob_Dead_Create_Potion = null
 
 function Trig_Mob_Dead_Create_Potion_Conditions returns boolean
-    return (GetOwningPlayer(GetDyingUnit()) == Player($B) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player(9) and GetRandomInt(1, 'd') <= 8 and IsUnitType(GetDyingUnit(), UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(GetDyingUnit()) != 'h00U' and IsUnitIllusion(GetDyingUnit()) == false and IsUnitType(GetDyingUnit(), UNIT_TYPE_SUMMONED) == false) != null
+    return (GetOwningPlayer(GetDyingUnit()) == Player($B) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player(9) and GetRandomInt(1, 'd') <= 8 and not IsUnitType(GetDyingUnit(), UNIT_TYPE_STRUCTURE) and GetUnitTypeId(GetDyingUnit()) != 'h00U' and not IsUnitIllusion(GetDyingUnit()) and not IsUnitType(GetDyingUnit(), UNIT_TYPE_SUMMONED))
 endfunction
 
 function Trig_Mob_Dead_Create_Potion_Actions

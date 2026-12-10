@@ -387,7 +387,7 @@ function Trig_BossStart_hpcheck_Actions
     if GetRandomInt(1, 'd') <= itemrand then
         CreatePotion(itemx, itemy, 3, 6)
     endif
-    if (zaniat == false and stage == 0 and GetUnitState(boss, UNIT_STATE_LIFE) > maxhp * .566 and GetUnitState(boss, UNIT_STATE_LIFE) < maxhp * .733) or (stage == 1 and GetUnitState(boss, UNIT_STATE_LIFE) > maxhp * .3 and GetUnitState(boss, UNIT_STATE_LIFE) < maxhp * .466) or (stage == 2 and GetUnitState(boss, UNIT_STATE_LIFE) > maxhp * .03 and GetUnitState(boss, UNIT_STATE_LIFE) < maxhp * .2) then
+    if (not zaniat and stage == 0 and GetUnitState(boss, UNIT_STATE_LIFE) > maxhp * .566 and GetUnitState(boss, UNIT_STATE_LIFE) < maxhp * .733) or (stage == 1 and GetUnitState(boss, UNIT_STATE_LIFE) > maxhp * .3 and GetUnitState(boss, UNIT_STATE_LIFE) < maxhp * .466) or (stage == 2 and GetUnitState(boss, UNIT_STATE_LIFE) > maxhp * .03 and GetUnitState(boss, UNIT_STATE_LIFE) < maxhp * .2) then
         stage = stage + 1
         zaniat = true
         SaveBoolean(udg_hash, GetHandleId(boss), $A, zaniat)
@@ -448,7 +448,7 @@ function Trig_BossStart_hpcheck_Actions
         dammicheck = 0
     endif
     SaveInteger(udg_hash, hhpcheck, 4, dammicheck)
-    if zaniat == false and GetRandomInt(2, 4) <= 2 then
+    if not zaniat and GetRandomInt(2, 4) <= 2 then
         if random == 1 then
             if udg_Unit_FilterMostNearUnit != null then
                 IssuePointOrderById(boss, $D009D, GetUnitX(udg_Unit_FilterMostNearUnit), GetUnitY(udg_Unit_FilterMostNearUnit))
@@ -467,7 +467,7 @@ function Trig_BossStart_hpcheck_Actions
             IssueImmediateOrderById(boss, $D00B1)
         endif
     endif
-    if SquareRoot(dx * dx + dy * dy) > $4B0 and zaniat == false then
+    if SquareRoot(dx * dx + dy * dy) > $4B0 and not zaniat then
         SetUnitPosition(boss, xc, yc)
     endif
     GroupClear(heroes)

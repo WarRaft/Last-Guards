@@ -238,7 +238,7 @@ function Trig_Beorn_Den_Boss_hpcheck_Actions
     real itemx = GetRandomReal(1000., 1650.)
     real itemy = GetRandomReal(-9800., -10200.)
     unit beorn
-    if UnitAlive(boss) and udg_BeornBossFightEnd == false then
+    if UnitAlive(boss) and not udg_BeornBossFightEnd then
         if GetRandomInt(1, 'd') <= itemrand then
             CreatePotion(itemx, itemy, 1, 4)
         endif
@@ -672,7 +672,7 @@ function Trig_Start_Beorn_Den_Check_Alive_Units_Actions
         endif
         GroupRemoveUnit(gruppa, Picked)
     endloop
-    if alive == false then
+    if not alive then
         udg_Ishod_S_Beornami = 1
         start = true
     endif

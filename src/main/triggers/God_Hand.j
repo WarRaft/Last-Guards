@@ -104,7 +104,7 @@ function Trig_God_Hand_Actions
     else
         regen = R2I(GetHeroStr(caster, true) * (.1 + .1 * lvl))
     endif
-    if GetRandomInt(1, 'd') <= 6 + GetUnitAbilityLevel(caster, 'A0M8') * 4 and GetUnitAbilityLevel(caster, 'A0M8') > 0 and LoadBoolean(udg_hash, hcaster, 'q') == false then
+    if GetRandomInt(1, 'd') <= 6 + GetUnitAbilityLevel(caster, 'A0M8') * 4 and GetUnitAbilityLevel(caster, 'A0M8') > 0 and not LoadBoolean(udg_hash, hcaster, 'q') then
         SaveReal(udg_hash, hcaster, 'p', .0)
         SaveBoolean(udg_hash, hcaster, 'q', true)
         hammeref = AddSpecialEffectTarget("Abilities\\Spells\\Human\\slow\\slowtarget.mdl", caster, "weapon")

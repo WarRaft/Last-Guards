@@ -1,7 +1,7 @@
 trigger gg_trg_Add_Experience_System_Receiving_Experience_for_Creeps = null
 
 function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Condition_Actions returns boolean
-    return (UnitAlive(GetFilterUnit()) and IsUnitIllusion(GetFilterUnit()) == false and IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) and IsUnitEnemy(GetFilterUnit(), udg_Temp_Player[1])) != null
+    return (UnitAlive(GetFilterUnit()) and not IsUnitIllusion(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) and IsUnitEnemy(GetFilterUnit(), udg_Temp_Player[1]))
 endfunction
 
 function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Actions
@@ -15,7 +15,7 @@ function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Actions
         udg_Temp_Player[1] = GetOwningPlayer(creep)
         GroupEnumUnitsInRange(g, GetUnitX(creep), GetUnitY(creep), 1200., Filter(function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Condition_Actions))
         count = CountUnitsInGroup(g)
-        if normalmob == false then
+        if not normalmob then
             xp = R2I(xp / 2 + .5)
         endif
         loop
@@ -30,7 +30,7 @@ function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Actions
 endfunction
 
 function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Conditions returns boolean
-    return IsUnitIllusion(GetDyingUnit()) == false and GetUnitAbilityLevel(GetDyingUnit(), 'Aloc') <= 0 and GetUnitTypeId(GetDyingUnit()) != 'h00U' and GetOwningPlayer(GetDyingUnit()) == Player(9) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player($B)
+    return not IsUnitIllusion(GetDyingUnit()) and GetUnitAbilityLevel(GetDyingUnit(), 'Aloc') <= 0 and GetUnitTypeId(GetDyingUnit()) != 'h00U' and GetOwningPlayer(GetDyingUnit()) == Player(9) or GetOwningPlayer(GetDyingUnit()) == Player($A) or GetOwningPlayer(GetDyingUnit()) == Player($B)
 endfunction
 
 function InitTrig_Add_Experience_System_Receiving_Experience_for_Creeps

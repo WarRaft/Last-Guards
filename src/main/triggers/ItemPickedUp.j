@@ -112,7 +112,7 @@ function LinkItems takes integer count1, integer id1, integer count2, integer id
             DestroyEffect(AddSpecialEffectTarget(sef, hero, "origin"))
         endif
     else
-        if udg_Boolean_Player_Fast_Purchase[GetPlayerId(p) + 1] and GetItemType(manipulateditem) == ITEM_TYPE_POWERUP and stoppurchase == false and LoadInteger(udg_hash, id, 'y') <= 0 then
+        if udg_Boolean_Player_Fast_Purchase[GetPlayerId(p) + 1] and GetItemType(manipulateditem) == ITEM_TYPE_POWERUP and not stoppurchase and LoadInteger(udg_hash, id, 'y') <= 0 then
             finalcost = LoadInteger(udg_hash, id, 'x')
             costdifference = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + R2I(GetWidgetLife(manipulateditem)) - finalcost + buysumm
             if costdifference >= 0 then
@@ -134,7 +134,7 @@ function LinkItems takes integer count1, integer id1, integer count2, integer id
                     endif
                     lopa = lopa + 1
                 endloop
-                if fullinv == false then
+                if not fullinv then
                     finalitem = CreateItem(id, GetUnitX(hero), GetUnitY(hero))
                     UnitAddItem(hero, finalitem)
                     SetItemUserData(finalitem, GetPlayerId(GetOwningPlayer(hero)) + 1)
@@ -166,12 +166,12 @@ function LinkItems takes integer count1, integer id1, integer count2, integer id
         endif
     endif
     if GetItemType(manipulateditem) == ITEM_TYPE_POWERUP then
-        if bol == false then
+        if not bol then
             udg_Integer_Item_Recipe_Level = udg_Integer_Item_Recipe_Level - 1
         endif
         if udg_Integer_Item_Recipe_Level < 0 and udg_Show_Item_Link_Text then
             if udg_Boolean_Player_Fast_Purchase[GetPlayerId(p) + 1] and LoadInteger(udg_hash, id, 0) <= 0 then
-                if fullinv == false then
+                if not fullinv then
                     SoundForPlayer(p, $D)
                     SimError(p, "Недостаточно золота для быстрой покупки!!!")
                 endif

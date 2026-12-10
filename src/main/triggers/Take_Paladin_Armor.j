@@ -56,11 +56,11 @@ function Trig_Take_Paladin_Armor_Periodic_Actions
     unit Picked
     unit dammi
     effect ef
-    if armor != LoadItemHandle(udg_hash, GetHandleId(hero), $AD) or UnitHasItem(hero, armor) == false then
+    if armor != LoadItemHandle(udg_hash, GetHandleId(hero), $AD) or not UnitHasItem(hero, armor) then
         SetUnitLifeAndManaRegeneration(hero, "life", -LoadInteger(udg_hash, h, 2))
         SaveInteger(udg_hash, h, 2, 0)
     endif
-    if UnitHasItem(hero, armor) == false then
+    if not UnitHasItem(hero, armor) then
         SaveItemHandle(udg_hash, GetHandleId(hero), $AD, GetItemOfTypeFromUnitBJ(hero, 'I02P'))
     endif
     if UnitAlive(hero) and CountItemOfTypeOnUnit(hero, 'I02P') > 0 and armor == LoadItemHandle(udg_hash, GetHandleId(hero), $AD) then
@@ -76,7 +76,7 @@ function Trig_Take_Paladin_Armor_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitAlly(Picked, GetOwningPlayer(hero)) and GetUnitState(Picked, UNIT_STATE_LIFE) < .99 * GetUnitState(Picked, UNIT_STATE_MAX_LIFE) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitAlly(Picked, GetOwningPlayer(hero)) and GetUnitState(Picked, UNIT_STATE_LIFE) < .99 * GetUnitState(Picked, UNIT_STATE_MAX_LIFE) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(grup, Picked)
             endif
             GroupRemoveUnit(g, Picked)

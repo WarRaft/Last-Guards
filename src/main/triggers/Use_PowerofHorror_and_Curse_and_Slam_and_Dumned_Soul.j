@@ -1,11 +1,11 @@
 trigger gg_trg_Use_PowerofHorror_and_Curse_and_Slam_and_Dumned_Soul = null
 
 function Trig_Use_PowerofHorror_and_Curse_and_Slam_Loop_Is_Enemy_Condition returns boolean
-    return (UnitAlive(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
+    return (UnitAlive(GetFilterUnit()) and not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit())))
 endfunction
 
 function Trig_Use_PowerofHorror_and_Curse_and_Slam_Loop_Is_Ally_Condition returns boolean
-    return (UnitAlive(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerAlly(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
+    return (UnitAlive(GetFilterUnit()) and not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) and IsPlayerAlly(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit())))
 endfunction
 
 function Trig_Use_PowerofHorror_and_Curse_and_Slam_All_Condition returns boolean
@@ -168,7 +168,7 @@ function Trig_Use_PowerofHorror_and_Curse_and_Slam_Actions
     Picked = null
     GroupClear(g)
     DestroyGroup(g)
-    if GetRandomInt(1, 40) == 1 and udg_Is_Fast_Wave_Start_On_Off == false then
+    if GetRandomInt(1, 40) == 1 and not udg_Is_Fast_Wave_Start_On_Off then
         g2 = CreateGroup()
         GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev, g2)
         loop

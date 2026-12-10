@@ -8,7 +8,7 @@ function Trig_Duel_Checking_On_HighGround_Actions
     real x2 = GetUnitX(hero2)
     real y2 = GetUnitY(hero2)
     integer h2 = LoadInteger(udg_hash, h, 3)
-    if LoadBoolean(udg_hash, h2, $D) == false then
+    if not LoadBoolean(udg_hash, h2, $D) then
         if not (GetRectMinX(gg_rct_Hero_Arena) <= x1 and x1 <= GetRectMaxX(gg_rct_Hero_Arena) and GetRectMinY(gg_rct_Hero_Arena) <= y1 and y1 <= GetRectMaxY(gg_rct_Hero_Arena)) then
             SetUnitPosition(hero1, 2000., 2950.)
             if GetLocalPlayer() == GetOwningPlayer(hero1) then
@@ -49,7 +49,7 @@ function Trig_Duel_Timer_Dialog_Destroy_Actions
     player pd = GetOwningPlayer(hero2)
     integer gold = $96 + udg_Nomer_samoi_volni * 60
     integer xp = 300 + udg_Nomer_samoi_volni * 'd'
-    if LoadBoolean(udg_hash, h, $D) == false then
+    if not LoadBoolean(udg_hash, h, $D) then
         SaveBoolean(udg_hash, h, $D, true)
         DestroyTimerDialog(td)
         CinematicFadeBJ(1, 2.5, "ReplaceableTextures\\CameraMasks\\White_mask.blp", 0, 0, 0, 1)

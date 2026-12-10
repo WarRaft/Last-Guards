@@ -2,7 +2,7 @@ trigger gg_trg_Reincarnation_Skeletons = null
 
 function Trig_Reincarnation_Skeletons_Conditions returns boolean
     integer id = GetUnitTypeId(GetDyingUnit())
-    return IsUnitIllusion(GetDyingUnit()) == false and GetRandomInt(1, 7) == 1 and id == 'u001' or id == 'u002' or id == 'u003'
+    return not IsUnitIllusion(GetDyingUnit()) and GetRandomInt(1, 7) == 1 and id == 'u001' or id == 'u002' or id == 'u003'
 endfunction
 
 function Trig_Reincarnation_Skeletons_2sec_Actions

@@ -1,7 +1,7 @@
 trigger gg_trg_HeroUnitGameSave = null
 
 function Trig_HeroUnitGameSave_Actions
-    if IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) != null then
+    if IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) then
         udg_herounit[1 + GetPlayerId(GetOwningPlayer(GetEnteringUnit()))] = GetEnteringUnit()
         GroupAddUnit(udg_Gruppa_HeroUnitov_Geroev, GetEnteringUnit())
     endif

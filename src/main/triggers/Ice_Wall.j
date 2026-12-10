@@ -27,7 +27,7 @@ function Trig_Ice_Wall_Periodic_Actions
         loop
             Picked = FirstOfGroup(gdamage2)
             exitwhen Picked == null
-            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 UnitDamageTarget(caster, Picked, damage / 10., false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                 if wait - wait / $A * $A == 0 then
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Items\\AIob\\AIobSpecialArt.mdl", Picked, "origin"))
@@ -41,7 +41,7 @@ function Trig_Ice_Wall_Periodic_Actions
                     dammi = null
                 endif
             endif
-            if UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_HERO) == false and IsUnitAlly(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and not IsUnitType(Picked, UNIT_TYPE_HERO) and IsUnitAlly(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 if GetUnitAbilityLevel(Picked, 'B009') <= 0 then
                     dammi = CreateUnit(p, 'h00U', GetUnitX(Picked), GetUnitY(Picked), .0)
                     UnitApplyTimedLife(dammi, 'BTLF', 2.)

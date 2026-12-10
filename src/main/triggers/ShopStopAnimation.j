@@ -13,7 +13,7 @@ function Trig_ShopStopAnimation_Actions
 endfunction
 
 function Trig_ShopStopAnimation_Conditions returns boolean
-    return IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE) != null
+    return IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE)
 endfunction
 
 function InitTrig_ShopStopAnimation

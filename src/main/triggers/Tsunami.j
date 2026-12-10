@@ -23,14 +23,14 @@ function Trig_Tsunami_periodic_Actions
             water[lop] = LoadUnitHandle(udg_hash, h, 5 + lop)
             x = GetUnitX(water[lop]) + 25. * Cos(GetUnitFacing(water[lop]) * bj_DEGTORAD)
             y = GetUnitY(water[lop]) + 25. * Sin(GetUnitFacing(water[lop]) * bj_DEGTORAD)
-            if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false then
+            if not IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) then
                 SetUnitPosition(water[lop], x, y)
             endif
             GroupEnumUnitsInRange(grup, x, y, '}', null)
             loop
                 Picked = FirstOfGroup(grup)
                 exitwhen Picked == null
-                if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitInGroup(Picked, g) == false then
+                if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitInGroup(Picked, g) then
                     UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                     AddSpecialEffectTarget("Abilities\\Spells\\Other\\CrushingWave\\CrushingWaveDamage.mdl", Picked, "chest")
                     GroupAddUnit(g, Picked)
@@ -125,7 +125,7 @@ function Trig_Tsunami_Actions
         lopb = 1
         loop
             exitwhen lopb > 20
-            if IsTerrainPathable(xp - lopb * 60. * Cos((anglecaster - 90.) * bj_DEGTORAD), yp - lopb * 60. * Sin((anglecaster - 90.) * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) == false then
+            if not IsTerrainPathable(xp - lopb * 60. * Cos((anglecaster - 90.) * bj_DEGTORAD), yp - lopb * 60. * Sin((anglecaster - 90.) * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) then
                 water[20 * lopa + lopb - 20] = CreateUnit(p, 'h00U', xp - lopb * 60. * Cos((anglecaster - 90.) * bj_DEGTORAD), yp - lopb * 60. * Sin((anglecaster - 90.) * bj_DEGTORAD), anglecaster)
                 ef = AddSpecialEffectTarget("war3mapImported\\s_WateryAura.mdx", water[20 * lopa + lopb - 20], "chest")
                 SaveUnitHandle(udg_hash, h, 5 + 20 * lopa + lopb - 20, water[20 * lopa + lopb - 20])

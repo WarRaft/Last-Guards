@@ -2,7 +2,7 @@ integer udg_Random_Hero_Count = 0
 trigger gg_trg_INIT = null
 
 function Trig_INIT_Func001A
-    if (IsUnitType(GetEnumUnit(), UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(GetEnumUnit()) != 'h00A') != null then
+    if (not IsUnitType(GetEnumUnit(), UNIT_TYPE_STRUCTURE) and GetUnitTypeId(GetEnumUnit()) != 'h00A') then
         udg_herounit[1 + GetPlayerId(GetOwningPlayer(GetEnumUnit()))] = GetEnumUnit()
         GroupAddUnit(udg_Gruppa_HeroUnitov_Geroev, GetEnumUnit())
         ForceAddPlayer(udg_IGRAET, GetOwningPlayer(GetEnumUnit()))

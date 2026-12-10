@@ -1,7 +1,7 @@
 trigger gg_trg__PortalCheckBot = null
 
 function Trig__PortalCheckBot_Conditions returns boolean
-    return (IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetTriggerUnit()) == false) != null
+    return (IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) and not IsUnitIllusion(GetTriggerUnit()))
 endfunction
 
 function Trig__PortalCheckBot_Actions

@@ -12,13 +12,13 @@ function Trig_Periodic_Rune_Creation_Actions
             endif
         endif
     endif
-    if udg_Is_Rune_On_Position[bj_forLoopAIndex] == false then
+    if not udg_Is_Rune_On_Position[bj_forLoopAIndex] then
         udg_Temp_Integer[3] = 4
         bj_forLoopAIndex = 1
         bj_forLoopAIndexEnd = udg_Temp_Integer[4]
         loop
             exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-            if udg_Is_Rune_On_Position[bj_forLoopAIndex] == false then
+            if not udg_Is_Rune_On_Position[bj_forLoopAIndex] then
                 udg_Temp_Integer[2] = GetRandomInt(1, udg_Temp_Integer[3])
                 if udg_Temp_Integer[2] == 1 then
                     CreateItemLoc('I013', Location(I2R(udg_Rune_Position_X[bj_forLoopAIndex]), I2R(udg_Rune_Position_Y[bj_forLoopAIndex])))

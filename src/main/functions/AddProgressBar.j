@@ -14,7 +14,7 @@ function AddProgressBarMovingPeriodic
             endif
         else
             dead = LoadBoolean(udg_hash, h, 3)
-            if dead == false then
+            if not dead then
                 SetUnitVertexColor(dammi, LoadInteger(udg_hash, h, 4), LoadInteger(udg_hash, h, 5), LoadInteger(udg_hash, h, 6), 0)
                 SaveBoolean(udg_hash, h, 3, true)
             endif

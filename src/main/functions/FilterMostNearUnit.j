@@ -11,7 +11,7 @@ function FilterMostNearUnit takes group g, unit Unit
     loop
         ufil = FirstOfGroup(g)
         exitwhen ufil == null
-        if UnitAlive(ufil) and ufil != Unit and IsUnitType(ufil, UNIT_TYPE_STRUCTURE) == false and GetOwningPlayer(ufil) != GetOwningPlayer(Unit) then
+        if UnitAlive(ufil) and ufil != Unit and not IsUnitType(ufil, UNIT_TYPE_STRUCTURE) and GetOwningPlayer(ufil) != GetOwningPlayer(Unit) then
             xu = GetUnitX(ufil)
             yu = GetUnitY(ufil)
             x1U = GetUnitX(udg_Unit_FilterMostNearUnit)

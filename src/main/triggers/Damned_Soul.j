@@ -19,14 +19,14 @@ function Trig_Damned_Soul_move_Actions
     if wait > 0 then
         wait = wait - 1
         SaveInteger(udg_hash, h, 5, wait)
-        if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) then
             SetUnitPosition(soul, x, y)
         endif
         GroupEnumUnitsInRange(grup, x, y, 125., null)
         loop
             Picked = FirstOfGroup(grup)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitInGroup(Picked, g) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if not IsUnitInGroup(Picked, udg_PortalCastersMagi) and IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitInGroup(Picked, g) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
                 UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                 dammi = CreateUnit(p, 'h00U', x, y, .0)
                 UnitApplyTimedLife(dammi, 'BTLF', .5)

@@ -21,7 +21,7 @@ function Trig_RedMarkToUnit_Actions
     unit mark
     timer t
     integer h
-    if IsUnitIllusion(u) == false and id == 'n00K' or id == 'n00O' or id == 'u008' or id == 'n00V' or id == 'u00C' or id == 'n015' or id == 'n019' or id == 'n01C' or id == 'n009' or id == 'n00E' or id == 'N000' or id == 'N00J' then
+    if not IsUnitIllusion(u) and id == 'n00K' or id == 'n00O' or id == 'u008' or id == 'n00V' or id == 'u00C' or id == 'n015' or id == 'n019' or id == 'n01C' or id == 'n009' or id == 'n00E' or id == 'N000' or id == 'N00J' then
         mark = CreateUnit(Player($B), 'n01M', GetUnitX(u), GetUnitY(u), .0)
         SetUnitPathing(mark, false)
         t = CreateTimer()

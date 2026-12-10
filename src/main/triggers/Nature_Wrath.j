@@ -45,7 +45,7 @@ function Trig_Nature_Wrath_Periodic_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                     DestroyEffect(AddSpecialEffectTarget("Effects\\SoulshotC-gradeTarget.mdl", Picked, "chest"))
                     DestroyEffect(AddSpecialEffectTarget("Effects\\naturebeam.mdl", Picked, "chest"))
                     dammi = CreateUnit(p, 'h00U', x, y, .0)
@@ -85,7 +85,7 @@ function Trig_Nature_Wrath_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitAlly(Picked, p) or GetOwningPlayer(Picked) == Player($D) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitAlly(Picked, p) or GetOwningPlayer(Picked) == Player($D) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(g2, Picked)
             endif
             GroupRemoveUnit(g, Picked)
@@ -98,7 +98,7 @@ function Trig_Nature_Wrath_Periodic_Actions
         loop
             Picked = FirstOfGroup(g3)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, g2) == false then
+            if not IsUnitInGroup(Picked, g2) then
                 GroupRemoveUnit(gheal, Picked)
                 SetUnitLifeAndManaRegeneration(Picked, "life", -addregen)
                 SetArmorAbilityLevel(Picked, -addarmor)
@@ -122,7 +122,7 @@ function Trig_Nature_Wrath_Periodic_Actions
         loop
             Picked = FirstOfGroup(g2)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, gheal) == false then
+            if not IsUnitInGroup(Picked, gheal) then
                 DestroyEffect(AddSpecialEffectTarget("Effects\\Healing Touch.mdl", Picked, "origin"))
                 SetUnitLifeAndManaRegeneration(Picked, "life", addregen)
                 SetArmorAbilityLevel(Picked, addarmor)

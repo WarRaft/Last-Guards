@@ -27,7 +27,7 @@ function Trig_Learn_Fire_Position_Actions_Timer
                 SaveReal(udg_hash, h, 2, time)
             endif
             if time >= 3. then
-                if circlego == false then
+                if not circlego then
                     circlego = true
                     SaveBoolean(udg_hash, h, 4, circlego)
                     dammi = CreateUnit(GetOwningPlayer(hero), 'h00U', xnew, ynew, .0)
@@ -38,7 +38,7 @@ function Trig_Learn_Fire_Position_Actions_Timer
                     ef = null
                     AddProgressBar(hero, 230., 1.1, 7., true, true, 'v', $C0, $C0, $C0)
                 endif
-                if maximum == false and time >= 10. then
+                if not maximum and time >= 10. then
                     maximum = true
                     SaveBoolean(udg_hash, h, 9, maximum)
                     SaveBoolean(udg_hash, GetHandleId(hero), $B3, true)
@@ -105,7 +105,7 @@ function Trig_Learn_Fire_Position_Actions
 endfunction
 
 function Trig_Learn_Fire_Position_Conditions returns boolean
-    return GetUnitTypeId(GetLearningUnit()) != 'h00U' and GetLearnedSkill() == 'A0QV' and IsUnitIllusion(GetLearningUnit()) == false
+    return GetUnitTypeId(GetLearningUnit()) != 'h00U' and GetLearnedSkill() == 'A0QV' and not IsUnitIllusion(GetLearningUnit())
 endfunction
 
 function InitTrig_Learn_Fire_Position

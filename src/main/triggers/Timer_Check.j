@@ -172,7 +172,7 @@ function Trig_Timer_Check_Actions
                                                     TimerToFunction(40., "Битва с Беорнами", function Trig_Start_Beorn_Den_Actions)
                                                 else
                                                     StartTimerBJ(udg_Timer_Nomera_Volni, false, 60.)
-                                                    if udg_Nomer_samoi_volni == 2 or udg_Nomer_samoi_volni == 7 or (udg_Nomer_samoi_volni == 6 and udg_Fire_Boss_Turn_On == false) then
+                                                    if udg_Nomer_samoi_volni == 2 or udg_Nomer_samoi_volni == 7 or (udg_Nomer_samoi_volni == 6 and not udg_Fire_Boss_Turn_On) then
                                                         StartTimerBJ(udg_Timer_Hint_About_Fast_Start, false, 15.)
                                                     endif
                                                     CreateTimerDialogBJ(udg_Timer_Nomera_Volni, "Волна № |cFFFF0000" + (I2S(udg_Nomer_samoi_volni) + "|r"))

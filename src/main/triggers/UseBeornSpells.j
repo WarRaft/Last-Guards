@@ -1,11 +1,11 @@
 trigger gg_trg_UseBeornSpells = null
 
 function Trig_UseBeornSpells_Is_Enemy_Condition returns boolean
-    return (UnitAlive(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
+    return (UnitAlive(GetFilterUnit()) and not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit())))
 endfunction
 
 function Trig_UseBeornSpells_Is_Ally_Condition returns boolean
-    return (UnitAlive(GetFilterUnit()) and GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) < GetUnitState(GetFilterUnit(), UNIT_STATE_MAX_LIFE) * .6 and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerAlly(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
+    return (UnitAlive(GetFilterUnit()) and GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) < GetUnitState(GetFilterUnit(), UNIT_STATE_MAX_LIFE) * .6 and not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) and IsPlayerAlly(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit())))
 endfunction
 
 function Trig_UseBeornSpells_Condition returns boolean

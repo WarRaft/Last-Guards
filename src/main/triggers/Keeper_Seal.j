@@ -83,7 +83,7 @@ function Trig_Keeper_Seal_Actions
         SaveEffectHandle(udg_hash, h, 4, ef)
         ef = AddSpecialEffectTarget("Effects\\HolyArmor.MDX", target, "chest")
         SaveEffectHandle(udg_hash, h, $B, ef)
-        if GetRandomInt(1, 'd') <= 6 + GetUnitAbilityLevel(caster, 'A0M8') * 4 and GetUnitAbilityLevel(caster, 'A0M8') > 0 and LoadBoolean(udg_hash, hcaster, 'q') == false then
+        if GetRandomInt(1, 'd') <= 6 + GetUnitAbilityLevel(caster, 'A0M8') * 4 and GetUnitAbilityLevel(caster, 'A0M8') > 0 and not LoadBoolean(udg_hash, hcaster, 'q') then
             SaveReal(udg_hash, hcaster, 'p', .0)
             SaveBoolean(udg_hash, hcaster, 'q', true)
             hammeref = AddSpecialEffectTarget("Abilities\\Spells\\Human\\slow\\slowtarget.mdl", caster, "weapon")

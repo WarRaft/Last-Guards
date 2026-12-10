@@ -20,7 +20,7 @@ function IsUnitInvulnerable takes unit Unit returns boolean
 endfunction
 
 function Trig_Heroes_more_attacked_priority_when_guards_Group_Filter returns boolean
-    return GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) >= .45 and IsUnitInvulnerable(GetFilterUnit()) == false and GetPlayerId(GetOwningPlayer(GetFilterUnit())) <= 8 and IsPlayerEnemy(GetOwningPlayer(GetAttacker()), GetOwningPlayer(GetFilterUnit()))
+    return GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) >= .45 and not IsUnitInvulnerable(GetFilterUnit()) and GetPlayerId(GetOwningPlayer(GetFilterUnit())) <= 8 and IsPlayerEnemy(GetOwningPlayer(GetAttacker()), GetOwningPlayer(GetFilterUnit()))
 endfunction
 
 function Trig_Heroes_more_attacked_priority_when_guards_Actions
@@ -39,7 +39,7 @@ function Trig_Heroes_more_attacked_priority_when_guards_Actions
 endfunction
 
 function Trig_Heroes_more_attacked_priority_when_guards_Conditions returns boolean
-    return UnitAlive(GetTriggerUnit()) and IsUnitIllusion(GetTriggerUnit()) == false and GetPlayerId(GetOwningPlayer(GetAttacker())) >= 9 and GetUnitTypeId(GetTriggerUnit()) == 'e002' or GetUnitTypeId(GetTriggerUnit()) == 'h01K' or GetUnitTypeId(GetTriggerUnit()) == 'n00Y' or GetUnitTypeId(GetTriggerUnit()) == 'o003'
+    return UnitAlive(GetTriggerUnit()) and not IsUnitIllusion(GetTriggerUnit()) and GetPlayerId(GetOwningPlayer(GetAttacker())) >= 9 and GetUnitTypeId(GetTriggerUnit()) == 'e002' or GetUnitTypeId(GetTriggerUnit()) == 'h01K' or GetUnitTypeId(GetTriggerUnit()) == 'n00Y' or GetUnitTypeId(GetTriggerUnit()) == 'o003'
 endfunction
 
 function InitTrig_Heroes_more_attacked_priority_when_guards

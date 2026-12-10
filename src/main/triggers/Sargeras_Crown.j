@@ -41,7 +41,7 @@ function Trig_Sargeras_Crown_Actions
         bonus = .7
         time = 11.
     endif
-    if LoadBoolean(udg_hash, GetHandleId(target), '}') == false then
+    if not LoadBoolean(udg_hash, GetHandleId(target), '}') then
         ef = AddSpecialEffectTarget("Effects\\HolyBlessing.mdl", target, "origin")
         SaveBoolean(udg_hash, GetHandleId(target), '}', true)
         bonusstr = R2I(GetHeroStr(target, true) * bonus)

@@ -1,7 +1,7 @@
 trigger gg_trg_Ice_Rain = null
 
 function Trig_Ice_Rain_Filter_Actions returns boolean
-    return (UnitAlive(GetFilterUnit()) and IsUnitEnemy(GetFilterUnit(), udg_Temp_Player[1]) and IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(GetFilterUnit()) != 'h00U') != null
+    return (UnitAlive(GetFilterUnit()) and IsUnitEnemy(GetFilterUnit(), udg_Temp_Player[1]) and not IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) and not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(GetFilterUnit()) != 'h00U')
 endfunction
 
 function Trig_Ice_Rain_Periodic_Actions
@@ -72,7 +72,7 @@ function Trig_Ice_Rain_Periodic_Actions
             GroupClear(gdamage)
             DestroyGroup(gdamage)
             gdamage = null
-            if IsTerrainPathable(xmissile, ymissile, PATHING_TYPE_FLYABILITY) == false then
+            if not IsTerrainPathable(xmissile, ymissile, PATHING_TYPE_FLYABILITY) then
                 SetUnitPosition(missile, xmissile, ymissile)
             endif
             hmissile = GetHandleId(missile)

@@ -9,7 +9,7 @@ function ShowAndFlushAllPlayerDamage takes boolean flushonly
     player p
     real percent = .0
     real time = .0
-    if flushonly == false then
+    if not flushonly then
         loop
             exitwhen lopa > 8
             alltakendamage = alltakendamage + udg_Player_Taken_Damage_Current[lopa]

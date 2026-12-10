@@ -30,7 +30,7 @@ function Trig_Astral_Dispersal_Periodic_Actions
         SaveInteger(udg_hash, h, 5, wait)
         r = Rect(x - 100., y - 100., x + 100., y + 100.)
         EnumDestructablesInRect(r, null, function Trig_Astral_Dispersal_Periodic_Dest_Actions)
-        if IsTerrainPathable(x + 25. * Cos(face * bj_DEGTORAD), y + 25. * Sin(face * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) == false then
+        if not IsTerrainPathable(x + 25. * Cos(face * bj_DEGTORAD), y + 25. * Sin(face * bj_DEGTORAD), PATHING_TYPE_FLYABILITY) then
             SetUnitPosition(caster, x + 25. * Cos(face * bj_DEGTORAD), y + 25. * Sin(face * bj_DEGTORAD))
         endif
         SetUnitFacing(caster, face)
@@ -38,7 +38,7 @@ function Trig_Astral_Dispersal_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null or endgroupcheck
-            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 endgroupcheck = true
                 wait = -1
                 SaveInteger(udg_hash, h, 5, wait)

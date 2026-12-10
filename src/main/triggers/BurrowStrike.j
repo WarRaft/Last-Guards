@@ -58,7 +58,7 @@ function Trig_BurrowStrike_Move_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(gdamage, Picked)
                 DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl", Picked, "chest"))
                 dammi = CreateUnit(p, 'h00U', x, y, .0)
@@ -92,7 +92,7 @@ function Trig_BurrowStrike_Move_Actions
         wait2 = wait2 - 1
         SaveInteger(udg_hash, h, 4, wait2)
     endif
-    if wait2 <= 0 or alife == false then
+    if wait2 <= 0 or not alife then
         if alife then
             SetUnitAnimation(caster, "stand")
         endif

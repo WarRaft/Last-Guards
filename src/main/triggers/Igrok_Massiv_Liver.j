@@ -1,7 +1,7 @@
 trigger gg_trg_Igrok_Massiv_Liver = null
 
 function Trig_Igrok_Massiv_Liver_Func004A
-    if IsUnitType(GetEnumUnit(), UNIT_TYPE_HERO) != null then
+    if IsUnitType(GetEnumUnit(), UNIT_TYPE_HERO) then
         bj_forLoopAIndex = 1
         bj_forLoopAIndexEnd = 6
         loop

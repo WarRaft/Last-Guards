@@ -10,7 +10,7 @@ function Trig_Show_Ability_Learn_Actions
 endfunction
 
 function Trig_Show_Ability_Learn_Conditions returns boolean
-    return (IsUnitType(GetLearningUnit(), UNIT_TYPE_HERO) and GetPlayerId(GetOwningPlayer(GetLearningUnit())) <= 8) != null
+    return (IsUnitType(GetLearningUnit(), UNIT_TYPE_HERO) and GetPlayerId(GetOwningPlayer(GetLearningUnit())) <= 8)
 endfunction
 
 function InitTrig_Show_Ability_Learn

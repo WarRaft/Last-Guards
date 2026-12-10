@@ -202,7 +202,7 @@ function Trig_IceBoss_hpcheck_Actions
     if GetRandomInt(1, 'd') <= itemrand then
         CreatePotion(itemx, itemy, 3, 6)
     endif
-    if (zaniat == false and stage == 0 and GetUnitState(boss, UNIT_STATE_LIFE) > 140000. and GetUnitState(boss, UNIT_STATE_LIFE) < 120000.) or (stage == 1 and GetUnitState(boss, UNIT_STATE_LIFE) > 100000. and GetUnitState(boss, UNIT_STATE_LIFE) < 75000.) or (stage == 2 and GetUnitState(boss, UNIT_STATE_LIFE) > 30000. and GetUnitState(boss, UNIT_STATE_LIFE) < 5000.) then
+    if (not zaniat and stage == 0 and GetUnitState(boss, UNIT_STATE_LIFE) > 140000. and GetUnitState(boss, UNIT_STATE_LIFE) < 120000.) or (stage == 1 and GetUnitState(boss, UNIT_STATE_LIFE) > 100000. and GetUnitState(boss, UNIT_STATE_LIFE) < 75000.) or (stage == 2 and GetUnitState(boss, UNIT_STATE_LIFE) > 30000. and GetUnitState(boss, UNIT_STATE_LIFE) < 5000.) then
         stage = stage + 1
         zaniat = true
         SaveBoolean(udg_hash, GetHandleId(boss), $A, zaniat)
@@ -255,7 +255,7 @@ function Trig_IceBoss_hpcheck_Actions
         dammicheck = 0
     endif
     SaveInteger(udg_hash, hhpcheck, 4, dammicheck)
-    if zaniat == false then
+    if not zaniat then
         if random == 1 and cdwall <= 0 and udg_Unit_FilterMostNearUnit != null then
             IssuePointOrderById(boss, $D027A, GetUnitX(udg_Unit_FilterMostNearUnit), GetUnitY(udg_Unit_FilterMostNearUnit))
             SaveInteger(udg_hash, GetHandleId(boss), 41, 16)
@@ -287,13 +287,13 @@ function Trig_IceBoss_hpcheck_Actions
             IssueTargetOrderById(boss, $D00DD, udg_Unit_FilterMostNearUnit)
         endif
     endif
-    if cdblink <= 0 and zaniat == false then
+    if cdblink <= 0 and not zaniat then
         dist = GetRandomReal(-800., -400.)
         SaveInteger(udg_hash, GetHandleId(boss), 45, 25)
         IssuePointOrderById(boss, $D022D, GetUnitX(boss) + dist * Cos(bj_RADTODEG * Atan2(dx, dy) * bj_DEGTORAD), GetUnitY(boss) + dist * Sin(bj_RADTODEG * Atan2(dx, dy) * bj_DEGTORAD))
         DestroyEffect(AddSpecialEffectTarget("war3mapImported\\Shiva'sWrath.mdl", boss, "origin"))
     endif
-    if SquareRoot(dx * dx + dy * dy) > $4B0 and zaniat == false then
+    if SquareRoot(dx * dx + dy * dy) > $4B0 and not zaniat then
         SetUnitPosition(boss, xc, yc)
     endif
     GroupClear(heroes)

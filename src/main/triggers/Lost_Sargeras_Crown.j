@@ -26,7 +26,7 @@ function Trig_Lost_Sargeras_Crown_Actions
 endfunction
 
 function Trig_Lost_Sargeras_Crown_Conditions returns boolean
-    return (GetItemTypeId(GetManipulatedItem()) == 'I008' or GetItemTypeId(GetManipulatedItem()) == 'I009' or GetItemTypeId(GetManipulatedItem()) == 'I00L' and IsUnitType(GetManipulatingUnit(), UNIT_TYPE_HERO)) != null
+    return (GetItemTypeId(GetManipulatedItem()) == 'I008' or GetItemTypeId(GetManipulatedItem()) == 'I009' or GetItemTypeId(GetManipulatedItem()) == 'I00L' and IsUnitType(GetManipulatingUnit(), UNIT_TYPE_HERO))
 endfunction
 
 function InitTrig_Lost_Sargeras_Crown

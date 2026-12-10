@@ -12,7 +12,7 @@ function Trig_InitSystem_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if IsUnitType(Picked, UNIT_TYPE_STRUCTURE) != true then
+        if not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) then
             GroupAddUnit(udg_DamageGroup, Picked)
             UnitAddAbility(Picked, 'A66B')
             UnitMakeAbilityPermanent(Picked, true, 'A66B')

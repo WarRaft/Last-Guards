@@ -48,13 +48,13 @@ function Trig_Release_of_Arrows_periodic_Actions
             face = GetUnitFacing(arrow)
             ax = GetUnitX(arrow) + 36. * Cos(face * bj_DEGTORAD)
             ay = GetUnitY(arrow) + 36. * Sin(face * bj_DEGTORAD)
-            if IsTerrainPathable(ax, ay, PATHING_TYPE_FLYABILITY) == false then
+            if not IsTerrainPathable(ax, ay, PATHING_TYPE_FLYABILITY) then
                 SetUnitPosition(arrow, ax, ay)
                 GroupEnumUnitsInRange(g, ax, ay, 100., null)
                 loop
                     Picked = FirstOfGroup(g)
                     exitwhen Picked == null
-                    if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                    if IsUnitEnemy(Picked, p) and not IsUnitInGroup(Picked, gdamage) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and GetUnitTypeId(Picked) != 'h00U' then
                         GroupAddUnit(gdamage, Picked)
                         GroupAddUnit(gr, Picked)
                     endif

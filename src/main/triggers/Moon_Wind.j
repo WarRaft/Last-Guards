@@ -29,7 +29,7 @@ function Trig_Moon_Wind_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitAlly(Picked, p) or GetOwningPlayer(Picked) == Player($D) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitAlly(Picked, p) or GetOwningPlayer(Picked) == Player($D) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(g2, Picked)
             endif
             GroupRemoveUnit(g, Picked)
@@ -42,7 +42,7 @@ function Trig_Moon_Wind_Periodic_Actions
         loop
             Picked = FirstOfGroup(g3)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, g2) == false then
+            if not IsUnitInGroup(Picked, g2) then
                 GroupRemoveUnit(gheal, Picked)
                 SetUnitLifeAndManaRegeneration(Picked, "life", -addregen)
                 SetAttackSpeedAbilityLevel(Picked, -addas)
@@ -76,7 +76,7 @@ function Trig_Moon_Wind_Periodic_Actions
         loop
             Picked = FirstOfGroup(g2)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, gheal) == false then
+            if not IsUnitInGroup(Picked, gheal) then
                 GroupAddUnit(gheal, Picked)
                 SetUnitLifeAndManaRegeneration(Picked, "life", addregen)
                 SetAttackSpeedAbilityLevel(Picked, addas)

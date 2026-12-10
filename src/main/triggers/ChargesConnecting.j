@@ -6,7 +6,7 @@ endfunction
 
 function Trig_ChargesConnecting_Actions
     UnitRemoveItemSwapped(GetManipulatedItem(), GetManipulatingUnit())
-    if UnitHasItemOfTypeBJ(GetManipulatingUnit(), GetItemTypeId(GetManipulatedItem())) == false then
+    if not UnitHasItemOfTypeBJ(GetManipulatingUnit(), GetItemTypeId(GetManipulatedItem())) then
         CreateItemLoc(GetItemTypeId(GetManipulatedItem()), GetUnitLoc(GetManipulatingUnit()))
         DisableTrigger(GetTriggeringTrigger())
         UnitAddItem(GetManipulatingUnit(), bj_lastCreatedItem)

@@ -47,7 +47,7 @@ function Trig_Hero_Death_On_Duel_Actions
     integer gold
     integer xp
     if pw != null then
-        if LoadBoolean(udg_hash, h, $D) == false then
+        if not LoadBoolean(udg_hash, h, $D) then
             SaveBoolean(udg_hash, h, $D, true)
             SetUnitInvulnerable(GetKillingUnit(), true)
             SaveUnitHandle(udg_hash, ht, 1, winner)
@@ -76,7 +76,7 @@ function Trig_Hero_Death_On_Duel_Actions
 endfunction
 
 function Trig_Hero_Death_On_Duel_Conditions returns boolean
-    return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetTriggerUnit()) == false and GetPlayerId(GetOwningPlayer(GetKillingUnit())) <= 8 and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and LoadInteger(udg_hash, GetHandleId(gg_rct_Hero_Arena), $A) > 0) != null
+    return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and not IsUnitIllusion(GetTriggerUnit()) and GetPlayerId(GetOwningPlayer(GetKillingUnit())) <= 8 and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and LoadInteger(udg_hash, GetHandleId(gg_rct_Hero_Arena), $A) > 0)
 endfunction
 
 function InitTrig_Hero_Death_On_Duel

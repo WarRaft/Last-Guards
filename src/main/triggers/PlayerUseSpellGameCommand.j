@@ -61,7 +61,7 @@ function Trig_PlayerUseSpellGameCommand_Actions
             end = true
             udg_System_ShowAbil_And_Items_Hint[GetPlayerId(p) + 1] = false
         endif
-        if udg_System_ShowAbil_And_Items_Hint[GetPlayerId(p) + 1] == false and end == false then
+        if not udg_System_ShowAbil_And_Items_Hint[GetPlayerId(p) + 1] and not end then
             if GetLocalPlayer() == p then
                 DisplayTextToPlayer(GetLocalPlayer(), .0, .0, "Подсказки о покупке предметов и изучении способностей включены.")
             endif
@@ -69,7 +69,7 @@ function Trig_PlayerUseSpellGameCommand_Actions
         endif
     endif
     if id == 'A0MH' then
-        if udg_Is_Player_Fast_Wave_Start[GetPlayerId(p) + 1] == false and udg_Is_Fast_Wave_Start_On_Off then
+        if not udg_Is_Player_Fast_Wave_Start[GetPlayerId(p) + 1] and udg_Is_Fast_Wave_Start_On_Off then
             udg_Count_Players_Fast_Wave_Start = udg_Count_Players_Fast_Wave_Start + 1
             udg_Is_Player_Fast_Wave_Start[GetPlayerId(p) + 1] = true
             DisplayTextToForce(bj_FORCE_ALL_PLAYERS, udg_ColorString[GetPlayerId(p) + 1] + (GetPlayerName(p) + ("|r |cFF969696хочет немедленно начать волну!|r (|Cfffed312" + (I2S(udg_Count_Players_Fast_Wave_Start) + ("|r|cFF969696/|r|Cfffed312" + (I2S(CountPlayersInForceBJ(udg_IGRAET)) + "|r )"))))))

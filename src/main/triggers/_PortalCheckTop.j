@@ -1,7 +1,7 @@
 trigger gg_trg__PortalCheckTop = null
 
 function Trig__PortalCheckTop_Conditions returns boolean
-    return (IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetTriggerUnit()) == false) != null
+    return (IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) and not IsUnitIllusion(GetTriggerUnit()))
 endfunction
 
 function Trig__PortalCheckTop_Actions

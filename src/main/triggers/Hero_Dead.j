@@ -75,7 +75,7 @@ function Trig_Hero_Dead_Timer_Actions
     SetUnitState(u, UNIT_STATE_LIFE, GetUnitState(u, UNIT_STATE_MAX_LIFE))
     UnitAddAbility(u, 'Avul')
     DisplayTextToPlayer(GetOwningPlayer(u), 500., 500, "|cFFFFFF00Ваш Герой Воскрешен!!!|r")
-    if GetLocalPlayer() == GetOwningPlayer(u) and udg_IsGameEnd == false then
+    if GetLocalPlayer() == GetOwningPlayer(u) and not udg_IsGameEnd then
         CameraSetupSetField(theCam, CAMERA_FIELD_TARGET_DISTANCE, GetCameraField(CAMERA_FIELD_TARGET_DISTANCE), 0)
         CameraSetupSetField(theCam, CAMERA_FIELD_FARZ, GetCameraField(CAMERA_FIELD_FARZ), 0)
         CameraSetupSetField(theCam, CAMERA_FIELD_ZOFFSET, GetCameraField(CAMERA_FIELD_ZOFFSET), 0)
@@ -92,7 +92,7 @@ function Trig_Hero_Dead_Timer_Actions
 endfunction
 
 function Trig_Hero_Dead_Conditions returns boolean
-    return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetDyingUnit()) == false and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and GetOwningPlayer(GetDyingUnit()) != Player($F) and GetOwningPlayer(GetDyingUnit()) != Player($B)) != null
+    return (IsUnitType(GetDyingUnit(), UNIT_TYPE_HERO) and not IsUnitIllusion(GetDyingUnit()) and GetPlayerId(GetOwningPlayer(GetDyingUnit())) <= 8 and GetOwningPlayer(GetDyingUnit()) != Player($F) and GetOwningPlayer(GetDyingUnit()) != Player($B))
 endfunction
 
 function Trig_Hero_Dead_Actions

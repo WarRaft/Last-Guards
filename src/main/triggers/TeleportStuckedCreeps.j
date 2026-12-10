@@ -1,7 +1,7 @@
 trigger gg_trg_TeleportStuckedCreeps = null
 
 function Trig_Filter_TeleportStuckedCreeps_Actions returns boolean
-    return (UnitAlive(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(GetFilterUnit()) != 'h00U' and GetUnitTypeId(GetFilterUnit()) != 'n01M' and GetUnitTypeId(GetFilterUnit()) != 'h00C' and GetOwningPlayer(GetFilterUnit()) == Player(9) or GetOwningPlayer(GetFilterUnit()) == Player($A) or GetOwningPlayer(GetFilterUnit()) == Player($B)) != null
+    return (UnitAlive(GetFilterUnit()) and not IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) and GetUnitTypeId(GetFilterUnit()) != 'h00U' and GetUnitTypeId(GetFilterUnit()) != 'n01M' and GetUnitTypeId(GetFilterUnit()) != 'h00C' and GetOwningPlayer(GetFilterUnit()) == Player(9) or GetOwningPlayer(GetFilterUnit()) == Player($A) or GetOwningPlayer(GetFilterUnit()) == Player($B))
 endfunction
 
 function Trig_TeleportStuckedCreeps_Actions
@@ -34,7 +34,7 @@ function Trig_TeleportStuckedCreeps_Actions
         i = LoadInteger(udg_hash, h, 'k')
         i = i + 2
         SaveInteger(udg_hash, h, 'k', i)
-        if i >= 20 and udg_IsGameEnd == false then
+        if i >= 20 and not udg_IsGameEnd then
             dist1 = SquareRoot((x - x1) * (x - x1) + (y - y1) * (y - y1))
             dist2 = SquareRoot((x - x2) * (x - x2) + (y - y2) * (y - y2))
             dist3 = SquareRoot((x - x3) * (x - x3) + (y - y3) * (y - y3))

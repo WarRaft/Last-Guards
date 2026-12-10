@@ -1,7 +1,7 @@
 trigger gg_trg_Hero_MultiBoard_LvlUp = null
 
 function Trig_Hero_MultiBoard_LvlUp_Conditions returns boolean
-    return (IsUnitType(GetLevelingUnit(), UNIT_TYPE_HERO) and IsUnitIllusion(GetLevelingUnit()) == false and 1 + GetPlayerId(GetOwningPlayer(GetLevelingUnit())) <= 9) != null
+    return (IsUnitType(GetLevelingUnit(), UNIT_TYPE_HERO) and not IsUnitIllusion(GetLevelingUnit()) and 1 + GetPlayerId(GetOwningPlayer(GetLevelingUnit())) <= 9)
 endfunction
 
 function Trig_Hero_MultiBoard_LvlUp_Actions

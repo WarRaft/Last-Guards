@@ -57,7 +57,7 @@ function Trig_Cold_Punishment_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' and IsUnitInGroup(Picked, gdamage) == false then
+            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and not IsUnitType(Picked, UNIT_TYPE_STRUCTURE) and not IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) and GetUnitTypeId(Picked) != 'h00U' and not IsUnitInGroup(Picked, gdamage) then
                 abilitylevel = 2
                 if Picked == target then
                     abilitylevel = 4
@@ -82,7 +82,7 @@ function Trig_Cold_Punishment_Periodic_Actions
                     SaveUnitHandle(udg_hash, htPicked, 1, Picked)
                     SaveGroupHandle(udg_hash, htPicked, 2, gdamage)
                     time = 2.5
-                    if IsUnitType(Picked, UNIT_TYPE_HERO) == false then
+                    if not IsUnitType(Picked, UNIT_TYPE_HERO) then
                         time = time * 2
                     endif
                     TimerStart(tPicked, time, false, function Trig_Cold_Punishment_RefreshGroup_Actions)

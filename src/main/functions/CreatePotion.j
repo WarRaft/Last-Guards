@@ -40,7 +40,7 @@ function CreatePotion takes real x, real y, integer potionmin, integer potionmax
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null or destroy
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_HERO) and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_HERO) and GetUnitTypeId(Picked) != 'h00U' then
             state = GetUnitState(Picked, UNIT_STATE_LIFE)
             if healtype == "life" and state < GetUnitState(Picked, UNIT_STATE_MAX_LIFE) then
                 SetUnitState(Picked, UNIT_STATE_LIFE, state + heal)

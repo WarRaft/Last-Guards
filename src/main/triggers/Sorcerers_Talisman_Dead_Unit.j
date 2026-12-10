@@ -1,7 +1,7 @@
 trigger gg_trg_Sorcerers_Talisman_Dead_Unit = null
 
 function Trig_Sorcerers_Talisman_Dead_Unit_Condition_Actions returns boolean
-    return GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) > .405 and GetUnitTypeId(GetFilterUnit()) != 'h00U' and IsUnitEnemy(udg_Temp_Unit, GetOwningPlayer(GetFilterUnit())) and CountItemOfTypeOnUnit(GetFilterUnit(), 'I055') >= 1 or CountItemOfTypeOnUnit(GetFilterUnit(), 'I056') >= 1 or CountItemOfTypeOnUnit(GetFilterUnit(), 'I057') >= 1 or CountItemOfTypeOnUnit(GetFilterUnit(), 'I058') >= 1
+    return UnitAlive(GetFilterUnit()) and GetUnitTypeId(GetFilterUnit()) != 'h00U' and IsUnitEnemy(udg_Temp_Unit, GetOwningPlayer(GetFilterUnit())) and CountItemOfTypeOnUnit(GetFilterUnit(), 'I055') >= 1 or CountItemOfTypeOnUnit(GetFilterUnit(), 'I056') >= 1 or CountItemOfTypeOnUnit(GetFilterUnit(), 'I057') >= 1 or CountItemOfTypeOnUnit(GetFilterUnit(), 'I058') >= 1
 endfunction
 
 function Trig_Sorcerers_Talisman_Dead_Unit_Actions

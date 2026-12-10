@@ -12,7 +12,7 @@ function Trig_Fast_Attack_Move_Actions
     real angle = bj_RADTODEG * Atan2(yt - y, xt - x)
     real dist = SquareRoot((xt - x) * (xt - x) + (yt - y) * (yt - y))
     integer wait = LoadInteger(udg_hash, h, 2)
-    if dist > 100. and GetUnitState(target, UNIT_STATE_LIFE) > .405 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if dist > 100. and UnitAlive(target) and UnitAlive(caster) then
         SetUnitPosition(caster, x + 20. * Cos(angle * bj_DEGTORAD), y + 20. * Sin(angle * bj_DEGTORAD))
         wait = wait + 1
         SaveInteger(udg_hash, h, 2, wait)
@@ -20,8 +20,8 @@ function Trig_Fast_Attack_Move_Actions
             SetUnitAnimationByIndex(caster, 2)
         endif
     else
-        if GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
-            if GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+        if UnitAlive(caster) then
+            if UnitAlive(target) then
                 IssueTargetOrderById(caster, $D000F, target)
             endif
             SetUnitAnimation(caster, "stand")

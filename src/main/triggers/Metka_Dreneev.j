@@ -11,7 +11,7 @@ function Trig_Metka_Dreneev_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitAlly(Picked, p) and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and IsUnitAlly(Picked, p) and GetUnitTypeId(Picked) != 'h00U' then
             IssueTargetOrderById(Picked, $D000F, target)
             if GetUnitAbilityLevel(Picked, 'A0FC') > 0 then
                 IssueTargetOrderById(Picked, $D02B2, target)

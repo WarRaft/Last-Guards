@@ -7,7 +7,7 @@ function Trig_Cocoon_periodic_Creation_Actions
     integer check = LoadInteger(udg_hash, h, 2)
     real scale = .75 + check * .0375
     unit spider
-    if check < 20 and GetUnitState(cocoon, UNIT_STATE_LIFE) > .405 then
+    if check < 20 and UnitAlive(cocoon) then
         check = check + 1
         SaveInteger(udg_hash, h, 2, check)
         SetUnitScale(cocoon, scale, scale, scale)

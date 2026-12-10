@@ -5,13 +5,13 @@ function Trig_SpecEffect_on_Casters_Animation_Actions
     integer h = GetHandleId(t)
     unit caster1 = LoadUnitHandle(udg_hash, h, 1)
     unit caster2 = LoadUnitHandle(udg_hash, h, 2)
-    if GetUnitState(caster1, UNIT_STATE_LIFE) > .405 or GetUnitState(caster2, UNIT_STATE_LIFE) > .405 then
-        if GetUnitState(caster1, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(caster1) or UnitAlive(caster2) then
+        if UnitAlive(caster1) then
             SetUnitAnimation(caster1, "spell")
         else
             RemoveSavedHandle(udg_hash, h, 1)
         endif
-        if GetUnitState(caster2, UNIT_STATE_LIFE) > .405 then
+        if UnitAlive(caster2) then
             SetUnitAnimation(caster2, "spell")
         else
             RemoveSavedHandle(udg_hash, h, 2)

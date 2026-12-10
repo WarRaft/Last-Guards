@@ -14,14 +14,14 @@ function timeout18
     real y = GetUnitY(j)
     group g = CreateGroup()
     unit Picked
-    if GetUnitState(j, UNIT_STATE_LIFE) > .0 then
+    if UnitAlive(j) then
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\Incinerate\\FireLordDeathExplode.mdl", x, y))
     endif
     GroupEnumUnitsInRange(g, x, y, 300, null)
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if IsUnitEnemy(Picked, GetOwningPlayer(u)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
+        if IsUnitEnemy(Picked, GetOwningPlayer(u)) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false then
             UnitDamageTargetBJ(u, Picked, 80, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL)
         endif
         GroupRemoveUnit(g, Picked)

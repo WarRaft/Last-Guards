@@ -41,7 +41,7 @@ function Trig_GuardsExorcistDead_3sec_wait_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
             KillUnit(Picked)
         endif
         GroupRemoveUnit(g, Picked)
@@ -90,7 +90,7 @@ function Trig_GuardsExorcistDead_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and Picked != null and GetPlayerId(GetOwningPlayer(Picked)) >= 9 and GetPlayerId(GetOwningPlayer(Picked)) != $F and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and Picked != null and GetPlayerId(GetOwningPlayer(Picked)) >= 9 and GetPlayerId(GetOwningPlayer(Picked)) != $F and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 StunUnitTimed(Picked, 10.)
                 DestroyEffect(AddSpecialEffectTarget("Effects\\TheHolyBomb.mdl", Picked, "origin"))
                 DestroyEffect(AddSpecialEffectTarget("Effects\\DivineRage.mdl", Picked, "origin"))
@@ -107,7 +107,7 @@ function Trig_GuardsExorcistDead_Actions
         loop
             Picked = FirstOfGroup(g2)
             exitwhen Picked == null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and Picked != null then
+            if UnitAlive(Picked) and Picked != null then
                 SetUnitLifeAndManaRegeneration(Picked, "life", 70)
                 SaveEffectHandle(udg_hash, GetHandleId(Picked), $83, AddSpecialEffectTarget("Effects\\DivineBarrier.mdl", Picked, "origin"))
                 GroupAddUnit(g, Picked)
@@ -139,7 +139,7 @@ function Trig_GuardsExorcistDead_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and GetPlayerId(GetOwningPlayer(Picked)) <= 8 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 SetUnitPosition(Picked, GetRandomReal(GetRectCenterX(gg_rct_cast_magi) - 500., GetRectCenterX(gg_rct_cast_magi) + 500.), GetRandomReal(GetRectCenterY(gg_rct_cast_magi) - 500., GetRectCenterY(gg_rct_cast_magi) + 500.))
                 DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl", GetUnitX(Picked), GetUnitY(Picked)))
                 PauseUnit(Picked, true)

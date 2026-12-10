@@ -21,7 +21,7 @@ function Trig_Glove_of_Midas_Periodic_Actions
     real angle = bj_RADTODEG * Atan2(yt - y, xt - x)
     real dist
     boolean destroy = false
-    if GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(target) then
         wait2 = wait2 - 1
         SaveInteger(udg_hash, h, 5, wait2)
         if wait2 == 0 then

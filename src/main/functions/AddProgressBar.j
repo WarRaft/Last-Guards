@@ -4,8 +4,8 @@ function AddProgressBarMovingPeriodic
     unit target = LoadUnitHandle(udg_hash, h, 1)
     unit dammi = LoadUnitHandle(udg_hash, h, 2)
     boolean dead
-    if GetUnitState(dammi, UNIT_STATE_LIFE) > .405 and dammi != null then
-        if GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(dammi) and dammi != null then
+        if UnitAlive(target) then
             SetUnitPosition(dammi, GetUnitX(target), GetUnitY(target))
             dead = LoadBoolean(udg_hash, h, 3)
             if dead then

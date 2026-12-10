@@ -11,7 +11,7 @@ function MoveUnit_Timer
     real dist = speed - speedreduction * (wait2 * 2 - wait)
     real x = GetUnitX(u) + dist * Cos(angle * bj_DEGTORAD)
     real y = GetUnitY(u) + dist * Sin(angle * bj_DEGTORAD)
-    if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false and GetUnitState(u, UNIT_STATE_LIFE) > .405 or LoadReal(udg_hash, h, 5) != .0 then
+    if IsTerrainPathable(x, y, PATHING_TYPE_FLYABILITY) == false and UnitAlive(u) or LoadReal(udg_hash, h, 5) != .0 then
         if pause then
             SetUnitPosition(u, x, y)
         else

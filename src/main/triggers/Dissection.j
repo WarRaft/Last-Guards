@@ -15,7 +15,7 @@ function Trig_Dissection_Periodic_Damage_Target_Actions
     unit caster = LoadUnitHandle(udg_hash, h, 2)
     real periodicdamage = LoadReal(udg_hash, h, 3)
     integer wait = LoadInteger(udg_hash, h, 4)
-    if wait > 0 and GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and GetUnitAbilityLevel(Picked, 'B02W') > 0 then
+    if wait > 0 and UnitAlive(Picked) and GetUnitAbilityLevel(Picked, 'B02W') > 0 then
         wait = wait - 1
         SaveInteger(udg_hash, h, 4, wait)
         UnitDamageTarget(caster, Picked, periodicdamage / 40, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
@@ -115,7 +115,7 @@ function Trig_Dissection_Periodic_Move_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' and IsPointInRect(GetUnitX(Picked), GetUnitY(Picked), cx, cy, ax, ay, bx, by) then
+        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' and IsPointInRect(GetUnitX(Picked), GetUnitY(Picked), cx, cy, ax, ay, bx, by) then
             GroupAddUnit(gdamage, Picked)
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Other\\Stampede\\StampedeMissileDeath.mdl", Picked, "chest"))
             DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl", Picked, "chest"))
@@ -126,7 +126,7 @@ function Trig_Dissection_Periodic_Move_Actions
             SetUnitAbilityLevel(dammi, 'A0G1', R2I(5 - (4 * GetUnitState(Picked, UNIT_STATE_LIFE) - .1) / GetUnitState(Picked, UNIT_STATE_MAX_LIFE)))
             IssueTargetOrderById(dammi, $D006B, Picked)
             dammi = null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 then
+            if UnitAlive(Picked) then
                 tPicked = CreateTimer()
                 hPicked = GetHandleId(tPicked)
                 SaveUnitHandle(udg_hash, hPicked, 1, Picked)

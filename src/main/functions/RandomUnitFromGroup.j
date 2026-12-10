@@ -10,7 +10,7 @@ function RandomUnitFromGroup takes integer count, group g
     loop
         first = FirstOfGroup(g)
         exitwhen first == null
-        if first != null and GetUnitState(first, UNIT_STATE_LIFE) > .405 then
+        if first != null and UnitAlive(first) then
             howunits = howunits + 1
             u[howunits] = first
         endif

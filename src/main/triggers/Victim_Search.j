@@ -5,7 +5,7 @@ function Trig_Victim_Search_Stand2_Actions
     integer h = GetHandleId(t)
     unit caster = LoadUnitHandle(udg_hash, h, 1)
     integer addas = LoadInteger(udg_hash, h, 2)
-    if GetUnitState(caster, UNIT_STATE_LIFE) > .405 and caster != null then
+    if UnitAlive(caster) and caster != null then
         SetAttackSpeedAbilityLevel(caster, -addas)
     endif
     FlushChildHashtable(udg_hash, h)
@@ -19,10 +19,10 @@ function Trig_Victim_Search_Stand_Actions
     integer addas = LoadInteger(udg_hash, h, 2)
     unit dammi = CreateUnit(GetOwningPlayer(caster), 'h00U', GetUnitX(caster), GetUnitY(caster), 270.)
     real wait = 10.
-    if GetUnitState(caster, UNIT_STATE_LIFE) > .405 and caster != null then
+    if UnitAlive(caster) and caster != null then
         PauseUnit(caster, false)
     endif
-    if GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(caster) then
         SetUnitAnimation(caster, "stand")
     else
         SetUnitAnimation(caster, "death")

@@ -5,7 +5,7 @@ function Trig_Throw_Meat_Move2_Actions
     integer h = GetHandleId(t)
     unit u = LoadUnitHandle(udg_hash, h, 1)
     PauseUnit(u, false)
-    if GetUnitState(u, UNIT_STATE_LIFE) >= .405 then
+    if UnitAlive(u) then
         SetUnitAnimation(u, "stand")
         IssuePointOrderById(u, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
     endif
@@ -33,7 +33,7 @@ function Trig_Throw_Meat_Move_Actions
     angle = bj_RADTODEG * Atan2(yt - y, xt - x)
     dist = SquareRoot((xt - x) * (xt - x) + (yt - y) * (yt - y))
     SetUnitPosition(dagger, x + 21. * Cos(angle * bj_DEGTORAD), y + 21. * Sin(angle * bj_DEGTORAD))
-    if dist < 50. or GetUnitState(target, UNIT_STATE_LIFE) < .405 then
+    if dist < 50. or not UnitAlive(target) then
         caster = LoadUnitHandle(udg_hash, h, 1)
         damage = LoadReal(udg_hash, h, 2)
         stuntime = LoadReal(udg_hash, h, 3)

@@ -1,7 +1,7 @@
 trigger gg_trg_Add_Experience_System_Receiving_Experience_for_Creeps = null
 
 function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Condition_Actions returns boolean
-    return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) > .405 and IsUnitIllusion(GetFilterUnit()) == false and IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) and IsUnitEnemy(GetFilterUnit(), udg_Temp_Player[1])) != null
+    return (UnitAlive(GetFilterUnit()) and IsUnitIllusion(GetFilterUnit()) == false and IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) and IsUnitEnemy(GetFilterUnit(), udg_Temp_Player[1])) != null
 endfunction
 
 function Trig_Add_Experience_System_Receiving_Experience_for_Creeps_Actions

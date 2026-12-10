@@ -20,7 +20,7 @@ function Trig_Electric_Field_periodic_lightning_move_Actions
             exitwhen lop + 1 > count
             l[lop] = LoadLightningHandle(udg_hash, hl, lop)
             target[lop] = LoadUnitHandle(udg_hash, hl, lop + $A)
-            if GetUnitState(target[lop], UNIT_STATE_LIFE) > .405 and target[lop] != null then
+            if UnitAlive(target[lop]) and target[lop] != null then
                 locz = GetUnitLoc(target[lop])
                 MoveLightningEx(l[lop], true, x, y, GetUnitFlyHeight(caster) + 215. + GetLocationZ(loccasterz), GetUnitX(target[lop]), GetUnitY(target[lop]), GetUnitFlyHeight(target[lop]) + 25. + GetLocationZ(locz))
                 RemoveLocation(locz)
@@ -65,7 +65,7 @@ function Trig_Electric_Field_periodic_Actions
     integer check = 0
     real damage
     integer count = 0
-    if GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(caster) then
         damage = 10. + lvl * $F + GetRandomReal(.0, lvl * 10.)
         tl = CreateTimer()
         hl = GetHandleId(tl)
@@ -77,7 +77,7 @@ function Trig_Electric_Field_periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(grup, Picked)
             endif
             GroupRemoveUnit(g, Picked)

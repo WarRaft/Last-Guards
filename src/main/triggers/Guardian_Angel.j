@@ -71,7 +71,7 @@ function Trig_Guardian_Angel_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitAlly(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and IsUnitAlly(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
             ef = AddSpecialEffectTarget("war3mapImported\\Retribution.mdx", Picked, "origin")
             SaveEffectHandle(udg_hash, GetHandleId(Picked), 66, ef)
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\Resurrect\\ResurrectCaster.mdl", Picked, "origin"))

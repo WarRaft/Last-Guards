@@ -21,11 +21,11 @@ function Trig_Astral_Dispersal_Periodic_Actions
     boolean endgroupcheck = false
     effect ef
     rect r
-    if waitstand > 0 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if waitstand > 0 and UnitAlive(caster) then
         waitstand = waitstand - 1
         SaveInteger(udg_hash, h, 4, waitstand)
     endif
-    if waitstand <= 0 and wait > 0 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if waitstand <= 0 and wait > 0 and UnitAlive(caster) then
         wait = wait - 1
         SaveInteger(udg_hash, h, 5, wait)
         r = Rect(x - 100., y - 100., x + 100., y + 100.)
@@ -38,7 +38,7 @@ function Trig_Astral_Dispersal_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null or endgroupcheck
-            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 endgroupcheck = true
                 wait = -1
                 SaveInteger(udg_hash, h, 5, wait)
@@ -54,7 +54,7 @@ function Trig_Astral_Dispersal_Periodic_Actions
             GroupRemoveUnit(g, Picked)
         endloop
     endif
-    if wait <= 0 or GetUnitState(caster, UNIT_STATE_LIFE) < .405 then
+    if wait <= 0 or not UnitAlive(caster) then
         SetUnitAnimation(caster, "stand")
         SetUnitPathing(caster, true)
         SetUnitTimeScale(caster, 1.)

@@ -24,14 +24,14 @@ function Trig_Fire_Arrow_Move_Actions
     SetUnitPosition(orb, xorb, yorb)
     dist = SquareRoot((xt - xorb) * (xt - xorb) + (yt - yorb) * (yt - yorb))
     SetUnitFacing(orb, angle)
-    if GetUnitState(target, UNIT_STATE_LIFE) < .405 then
+    if not UnitAlive(target) then
         destroy = true
     endif
-    if dist < 20. and GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+    if dist < 20. and UnitAlive(target) then
         SetUnitPosition(orb, xt, yt)
         p = GetOwningPlayer(caster)
         damage = LoadReal(udg_hash, h, 2)
-        if GetUnitState(target, UNIT_STATE_LIFE) > .0 and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
+        if UnitAlive(target) and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
             UnitDamageTarget(caster, target, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\RedDragonBreath\\RedDragonMissile.mdl", target, "chest"))
             DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Items\\AIfb\\AIfbSpecialArt.mdl", target, "chest"))

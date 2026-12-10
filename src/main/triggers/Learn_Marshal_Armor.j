@@ -7,17 +7,17 @@ function Trig_Learn_Marshal_Armor_Actions_Timer
     texttag txt = LoadTextTagHandle(udg_hash, h, 2)
     boolean alife = LoadBoolean(udg_hash, h, 3)
     integer stack
-    if GetUnitState(hero, UNIT_STATE_LIFE) < .405 and alife then
+    if not UnitAlive(hero) and alife then
         alife = false
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, false)
     endif
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife == false then
+    if UnitAlive(hero) and alife == false then
         alife = true
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, true)
     endif
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife then
+    if UnitAlive(hero) and alife then
         stack = LoadInteger(udg_hash, GetHandleId(hero), $99)
         SetTextTagText(txt, "|cFFDCDC32" + I2S(stack) + "|r|cFF969696/|r|cFFDCDC32" + I2S(5 * GetUnitAbilityLevel(hero, 'A0P9')) + "|r", .027)
         SetTextTagPos(txt, GetUnitX(hero) - 40., GetUnitY(hero) + 50., .0)

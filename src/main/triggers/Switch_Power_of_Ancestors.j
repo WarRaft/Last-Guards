@@ -13,7 +13,7 @@ function Trig_Switch_Power_of_Ancestors_Move_Actions
     integer h2
     integer mana2
     effect ef
-    if not (mana > 5. and GetUnitState(caster, UNIT_STATE_LIFE) > .0 and nodestroy) then
+    if not (mana > 5. and UnitAlive(caster) and nodestroy) then
         if nodestroy then
             h2 = GetHandleId(caster)
             mana2 = LoadInteger(udg_hash, h2, $8A)

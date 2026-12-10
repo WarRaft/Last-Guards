@@ -22,7 +22,7 @@ function Trig_Infernal_Ram_Periodic_Actions
     unit dammi
     effect ef
     rect r
-    if wait > 0 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if wait > 0 and UnitAlive(caster) then
         wait = wait - 1
         SaveInteger(udg_hash, h, 5, wait)
         r = Rect(xzahvat - 125., yzahvat - 125., xzahvat + 125., yzahvat + 125.)
@@ -35,7 +35,7 @@ function Trig_Infernal_Ram_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 UnitPeriodicPostionMove(Picked, .03, wait * .03)
                 GroupAddUnit(gdamage, Picked)
                 DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Undead\\UndeadBlood\\UndeadBloodNecromancer.mdl", Picked, "chest"))
@@ -47,7 +47,7 @@ function Trig_Infernal_Ram_Periodic_Actions
         endloop
     endif
     Picked = null
-    if wait <= 0 or GetUnitState(caster, UNIT_STATE_LIFE) < .405 then
+    if wait <= 0 or not UnitAlive(caster) then
         loop
             Picked = FirstOfGroup(gdamage)
             exitwhen Picked == null

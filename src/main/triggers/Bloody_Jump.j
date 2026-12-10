@@ -33,7 +33,7 @@ function Trig_Bloody_Jump_Periodic_Actions
     rect r
     timer tvoid
     integer hvoid
-    if wait > 0 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if wait > 0 and UnitAlive(caster) then
         wait = wait - 1
         SaveInteger(udg_hash, h, 3, wait)
         r = Rect(x - 75., y - 75., x + 75., y + 75.)
@@ -68,7 +68,7 @@ function Trig_Bloody_Jump_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(gdamage, Picked)
                 DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodRifleman.mdl", Picked, "chest"))
                 DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodSorceress.mdl", Picked, "chest"))
@@ -87,7 +87,7 @@ function Trig_Bloody_Jump_Periodic_Actions
         endloop
         SaveGroupHandle(udg_hash, h, 5, gdamage)
     endif
-    if wait <= 0 or GetUnitState(caster, UNIT_STATE_LIFE) < .405 then
+    if wait <= 0 or not UnitAlive(caster) then
         SetUnitAnimation(caster, "stand")
         SetUnitPathing(caster, true)
         SetUnitTimeScale(caster, 1.)

@@ -8,12 +8,12 @@ function MoveDammiReferencePanel_Timer
     real x = GetUnitX(hero)
     real y = GetUnitY(hero)
     boolean alife = LoadBoolean(udg_hash, h, 3)
-    if GetUnitState(hero, UNIT_STATE_LIFE) < .405 and alife then
+    if not UnitAlive(hero) and alife then
         ShowUnit(dammi, false)
         alife = false
         SaveBoolean(udg_hash, h, 3, alife)
     else
-        if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife == false then
+        if UnitAlive(hero) and alife == false then
             ShowUnit(dammi, true)
             alife = true
             SaveBoolean(udg_hash, h, 3, alife)

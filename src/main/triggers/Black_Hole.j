@@ -52,7 +52,7 @@ function Trig_Black_Hole_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 xt = GetUnitX(Picked)
                 yt = GetUnitY(Picked)
                 dist = SquareRoot((xt - xstart) * (xt - xstart) + (yt - ystart) * (yt - ystart))

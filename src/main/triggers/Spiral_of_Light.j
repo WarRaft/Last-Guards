@@ -49,7 +49,7 @@ function Trig_Spiral_of_Light_Periodic_Actions
         xt = GetUnitX(target)
         yt = GetUnitY(target)
         angle = bj_RADTODEG * Atan2(yt - y, xt - x)
-        if GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+        if UnitAlive(target) then
             x = x + 22. * Cos(angle * bj_DEGTORAD)
             y = y + 22. * Sin(angle * bj_DEGTORAD)
             SetUnitPosition(dammi, x, y)
@@ -91,7 +91,7 @@ function Trig_Spiral_of_Light_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 if IsUnitEnemy(Picked, p) then
                     angle2 = bj_RADTODEG * Atan2(GetUnitY(Picked) - yt, GetUnitX(Picked) - xt)
                     dammi2 = CreateUnit(p, 'h00U', xt, yt, angle2)
@@ -147,12 +147,12 @@ function Trig_Spiral_of_Light_Periodic_Actions
             y = y + 22. * Sin(angle * bj_DEGTORAD)
             SetUnitPosition(dammi2, x, y)
             dist = SquareRoot((xt - x) * (xt - x) + (yt - y) * (yt - y))
-            if dist < 23. or GetUnitState(target, UNIT_STATE_LIFE) < .405 then
+            if dist < 23. or not UnitAlive(target) then
                 SetUnitScale(dammi2, .6, .6, .6)
                 ef = LoadEffectHandle(udg_hash, GetHandleId(dammi2), 3)
                 DestroyEffect(ef)
                 ef = null
-                if GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+                if UnitAlive(target) then
                     if LoadStr(udg_hash, GetHandleId(dammi2), 2) == "damage" then
                         damage = LoadReal(udg_hash, h, 8)
                         remove = true

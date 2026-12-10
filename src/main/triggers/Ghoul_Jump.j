@@ -13,7 +13,7 @@ function Trig_Ghoul_Jump_Move_Actions
     real x = GetUnitX(caster)
     real y = GetUnitY(caster)
     rect r
-    if wait > 0 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if wait > 0 and UnitAlive(caster) then
         wait = wait - 1
         SaveInteger(udg_hash, h, 5, wait)
         SetUnitFacing(caster, face)

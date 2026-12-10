@@ -28,7 +28,7 @@ function Trig_Ice_Restoration_Periodic_Actions
         exitwhen lop > 3
         lop = lop + 1
         dammi = LoadUnitHandle(udg_hash, h, lop)
-        if GetUnitState(dammi, UNIT_STATE_LIFE) > .405 and wait > 0 then
+        if UnitAlive(dammi) and wait > 0 then
             schetchik = schetchik + 1
         else
             if dammi != null then
@@ -45,7 +45,7 @@ function Trig_Ice_Restoration_Periodic_Actions
                 loop
                     Picked = FirstOfGroup(gdamage)
                     exitwhen Picked == null
-                    if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                    if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                         UnitDamageTarget(caster, Picked, 100., false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                         dammi2 = CreateUnit(p, 'h00U', GetUnitX(Picked), GetUnitY(Picked), .0)
                         UnitApplyTimedLife(dammi2, 'BTLF', 2.)

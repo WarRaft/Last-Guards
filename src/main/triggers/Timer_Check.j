@@ -97,15 +97,15 @@ function Trig_Timer_Check_Actions
                             if udg_Integer_kreeps_system_check == 7 then
                                 PauseTimerBJ(true, udg_TimerMobsAttackBase)
                                 loop
-                                    exitwhen IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player(9), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func002001001001002)))
+                                    exitwhen UnitGroupDead(GetUnitsOfPlayerMatching(Player(9), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func002001001001002)))
                                     TriggerSleepAction(RMaxBJ(bj_WAIT_FOR_COND_MIN_INTERVAL, 1))
                                 endloop
                                 loop
-                                    exitwhen IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player($A), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func003001001001002)))
+                                    exitwhen UnitGroupDead(GetUnitsOfPlayerMatching(Player($A), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func003001001001002)))
                                     TriggerSleepAction(RMaxBJ(bj_WAIT_FOR_COND_MIN_INTERVAL, 1))
                                 endloop
                                 loop
-                                    exitwhen IsUnitGroupDeadBJ(GetUnitsOfPlayerMatching(Player($B), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002)))
+                                    exitwhen UnitGroupDead(GetUnitsOfPlayerMatching(Player($B), Condition(function Trig_Timer_Check_Func002Func001Func001Func001Func001Func001Func001Func004001001001002)))
                                     TriggerSleepAction(RMaxBJ(bj_WAIT_FOR_COND_MIN_INTERVAL, 1))
                                 endloop
                                 udg_Temp_Location[1] = GetRectCenter(gg_rct_Portal_3_up_Start)

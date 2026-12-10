@@ -24,7 +24,7 @@ function Trig_Holes_Of_Grave_Diggers_periodic_Actions
     unit spider
     timer tsp
     integer hsp
-    if GetUnitState(hole, UNIT_STATE_LIFE) > .405 and check > 0 then
+    if UnitAlive(hole) and check > 0 then
         check = check - 1
         SaveInteger(udg_hash, h, 6, check)
         tsp = CreateTimer()

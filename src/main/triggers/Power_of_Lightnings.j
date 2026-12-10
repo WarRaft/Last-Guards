@@ -47,7 +47,7 @@ function Trig_Power_of_Lightnings_periodic_Actions
             if target[lop] != null then
                 tx = GetUnitX(target[lop]) - x
                 ty = GetUnitY(target[lop]) - y
-                if SquareRoot(tx * tx + ty * ty) < 500 and GetUnitState(target[lop], UNIT_STATE_LIFE) > .405 and second < $F then
+                if SquareRoot(tx * tx + ty * ty) < 500 and UnitAlive(target[lop]) and second < $F then
                     locz = GetUnitLoc(target[lop])
                     MoveLightningEx(l[lop], true, x, y, 150. + GetLocationZ(locwardz), GetUnitX(target[lop]), GetUnitY(target[lop]), GetUnitFlyHeight(target[lop]) + 60. + GetLocationZ(locz))
                     RemoveLocation(locz)
@@ -120,7 +120,7 @@ function Trig_Power_of_Lightnings_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if IsUnitAlly(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if IsUnitAlly(Picked, GetOwningPlayer(caster)) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
             GroupAddUnit(grup, Picked)
         endif
         GroupRemoveUnit(g, Picked)

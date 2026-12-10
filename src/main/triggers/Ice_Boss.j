@@ -236,7 +236,7 @@ function Trig_IceBoss_hpcheck_Actions
     loop
         Picked = FirstOfGroup(grp)
         exitwhen Picked == null
-        if IsUnitType(Picked, UNIT_TYPE_HERO) and Picked != boss and GetUnitState(Picked, UNIT_STATE_LIFE) > .405 then
+        if IsUnitType(Picked, UNIT_TYPE_HERO) and Picked != boss and UnitAlive(Picked) then
             GroupAddUnit(heroes, Picked)
         endif
         GroupRemoveUnit(grp, Picked)
@@ -297,7 +297,7 @@ function Trig_IceBoss_hpcheck_Actions
         SetUnitPosition(boss, xc, yc)
     endif
     GroupClear(heroes)
-    if GetUnitState(boss, UNIT_STATE_LIFE) < .405 then
+    if not UnitAlive(boss) then
         tend = CreateTimer()
         hend = GetHandleId(tend)
         SaveInteger(udg_hash, hend, 2, ishod)
@@ -315,7 +315,7 @@ function Trig_IceBoss_hpcheck_Actions
     loop
         Picked = FirstOfGroup(geroi)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) < .405 then
+        if not UnitAlive(Picked) then
             kolvo = kolvo + 1
             SaveInteger(udg_hash, GetHandleId(Picked), 1, 1)
         endif
@@ -346,7 +346,7 @@ function Trig_IceBoss_frasa_Actions
     integer hfrasa = GetHandleId(tfrasa)
     unit boss = LoadUnitHandle(udg_hash, hfrasa, 1)
     integer random = GetRandomInt(1, 3)
-    if GetUnitState(boss, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(boss) then
         if random == 1 then
             TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, boss, "FrostLich the Freezing in Ice", gg_snd_HeroLichReady1, "|cFFAFE6FFДревнее Зло... Непобедимо!!!|r", 0, 4.37, false)
         endif

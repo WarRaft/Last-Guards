@@ -5,7 +5,7 @@ function Trig_RedMarkToUnit_Periodic_Move_Actions
     integer h = GetHandleId(t)
     unit u = LoadUnitHandle(udg_hash, h, 1)
     unit mark = LoadUnitHandle(udg_hash, h, 2)
-    if GetUnitState(u, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(u) then
         SetUnitX(mark, GetUnitX(u))
         SetUnitY(mark, GetUnitY(u))
     else

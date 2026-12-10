@@ -34,7 +34,7 @@ function Trig_Cold_Punishment_Periodic_Actions
     timer tPicked
     integer htPicked
     real time
-    if GetUnitState(target, UNIT_STATE_LIFE) > .405 and wait > 0 then
+    if UnitAlive(target) and wait > 0 then
         wait = wait - 1
         SaveInteger(udg_hash, h, 3, wait)
         g = CreateGroup()
@@ -57,7 +57,7 @@ function Trig_Cold_Punishment_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' and IsUnitInGroup(Picked, gdamage) == false then
+            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' and IsUnitInGroup(Picked, gdamage) == false then
                 abilitylevel = 2
                 if Picked == target then
                     abilitylevel = 4

@@ -22,11 +22,11 @@ function Trig_Take_Paladin_Armor_Periodic_Wave_Move_Actions
     y = y + 17. * Sin(angle * bj_DEGTORAD)
     SetUnitPosition(dammi, x, y)
     dist = SquareRoot((xt - x) * (xt - x) + (yt - y) * (yt - y))
-    if dist < 23. or GetUnitState(target, UNIT_STATE_LIFE) < .405 then
+    if dist < 23. or not UnitAlive(target) then
         SetUnitScale(dammi, .6, .6, .6)
         ef = LoadEffectHandle(udg_hash, h, 3)
         DestroyEffect(ef)
-        if GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+        if UnitAlive(target) then
             heal = LoadReal(udg_hash, h, 2)
             SetUnitState(target, UNIT_STATE_LIFE, GetUnitState(target, UNIT_STATE_LIFE) + heal)
             DestroyEffect(AddSpecialEffectTarget("Effects\\MegaHeal.mdx", target, "origin"))
@@ -63,7 +63,7 @@ function Trig_Take_Paladin_Armor_Periodic_Actions
     if UnitHasItem(hero, armor) == false then
         SaveItemHandle(udg_hash, GetHandleId(hero), $AD, GetItemOfTypeFromUnitBJ(hero, 'I02P'))
     endif
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and CountItemOfTypeOnUnit(hero, 'I02P') > 0 and armor == LoadItemHandle(udg_hash, GetHandleId(hero), $AD) then
+    if UnitAlive(hero) and CountItemOfTypeOnUnit(hero, 'I02P') > 0 and armor == LoadItemHandle(udg_hash, GetHandleId(hero), $AD) then
         if regen != newregen then
             SetUnitLifeAndManaRegeneration(hero, "life", -regen)
             SetUnitLifeAndManaRegeneration(hero, "life", newregen)
@@ -76,7 +76,7 @@ function Trig_Take_Paladin_Armor_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitAlly(Picked, GetOwningPlayer(hero)) and GetUnitState(Picked, UNIT_STATE_LIFE) < .99 * GetUnitState(Picked, UNIT_STATE_MAX_LIFE) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitAlly(Picked, GetOwningPlayer(hero)) and GetUnitState(Picked, UNIT_STATE_LIFE) < .99 * GetUnitState(Picked, UNIT_STATE_MAX_LIFE) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(grup, Picked)
             endif
             GroupRemoveUnit(g, Picked)

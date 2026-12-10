@@ -35,7 +35,7 @@ function Trig_Magic_Trap_periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h000' then
+            if UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h000' then
                 l = LoadLightningHandle(udg_hash, GetHandleId(Picked), $A3)
                 locc = GetUnitLoc(Picked)
                 MoveLightningEx(l, true, x, y, 250. + GetLocationZ(loc), GetUnitX(Picked), GetUnitY(Picked), 50. + GetLocationZ(locc))
@@ -70,7 +70,7 @@ function Trig_Magic_Trap_periodic_Actions
             endif
             SaveLightningHandle(udg_hash, GetHandleId(Picked), $A3, null)
             SetUnitPathing(Picked, true)
-            if wait >= 66 and GetUnitState(Picked, UNIT_STATE_LIFE) > .405 then
+            if wait >= 66 and UnitAlive(Picked) then
                 UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                 DestroyEffect(AddSpecialEffectTarget("Effects\\SoundTrauma.mdx", Picked, "chest"))
                 DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\DragonHawkMissile\\DragonHawkMissile.mdl", Picked, "chest"))
@@ -122,7 +122,7 @@ function Trig_Magic_Trap_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h000' then
+        if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h000' then
             locc = GetUnitLoc(Picked)
             l = AddLightningEx("DRAM", true, tx, ty, 250. + GetLocationZ(loc), GetUnitX(Picked), GetUnitY(Picked), 50. + GetLocationZ(locc))
             SaveLightningHandle(udg_hash, GetHandleId(Picked), $A3, l)

@@ -1,7 +1,7 @@
 trigger gg_trg_Check_Potion_Picked_Up = null
 
 function Trig_Check_Potion_Picked_Up_Conditions returns boolean
-    return (GetUnitState(GetEnteringUnit(), UNIT_STATE_LIFE) > .405 and IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) and GetPlayerId(GetOwningPlayer(GetEnteringUnit())) <= 8) != null
+    return (UnitAlive(GetEnteringUnit()) and IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) and GetPlayerId(GetOwningPlayer(GetEnteringUnit())) <= 8) != null
 endfunction
 
 function Trig_Check_Potion_Picked_Up_Actions

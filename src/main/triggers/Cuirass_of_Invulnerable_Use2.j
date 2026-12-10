@@ -49,7 +49,7 @@ function Trig_Cuirass_of_Invulnerable_Use2_Actions
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
         ef = LoadEffectHandle(udg_hash, GetHandleId(Picked), 89)
-        if ef == null and GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and IsUnitEnemy(Picked, p) and GetUnitTypeId(Picked) != 'h00U' then
+        if ef == null and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and IsUnitEnemy(Picked, p) and GetUnitTypeId(Picked) != 'h00U' then
             GroupAddUnit(g2, Picked)
             IssueTargetOrderById(Picked, $D000F, caster)
             SetAttackAbilityLevel(Picked, -damage)

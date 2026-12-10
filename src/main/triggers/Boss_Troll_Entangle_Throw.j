@@ -26,7 +26,7 @@ function Trig_Boss_Troll_Entangle_Throw_periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, p) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, p) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 dammi = CreateUnit(p, 'h00U', x, y, .0)
                 UnitApplyTimedLife(dammi, 'BTLF', 1.)
                 UnitAddAbility(dammi, 'A096')

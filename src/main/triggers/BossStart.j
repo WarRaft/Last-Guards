@@ -165,7 +165,7 @@ function Trig_BossStart_altars_periodic_Actions
         number = 1
     endif
     SaveInteger(udg_hash, haltarsper, 5, number)
-    if GetUnitState(altar, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(altar) then
         IssuePointOrderById(altar, $D0208, x, y)
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\Doom\\DoomDeath.mdl", GetUnitX(altar), GetUnitY(altar)))
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MarkOfChaos\\MarkOfChaosTarget.mdl", GetUnitX(altar), GetUnitY(altar)))
@@ -257,7 +257,7 @@ function Trig_BossStart_hprestore_Actions
         lop = lop + 1
         u[lop] = LoadUnitHandle(udg_hash, hhprestore, 1 + lop)
         l = LoadLightningHandle(udg_hash, GetHandleId(u[lop]), 1 + lop)
-        if GetUnitState(u[lop], UNIT_STATE_LIFE) > .405 and end < 'd' then
+        if UnitAlive(u[lop]) and end < 'd' then
             schetchik = schetchik + 1
             MoveLightningEx(l, true, GetUnitX(boss), GetUnitY(boss), 100., GetUnitX(u[lop]), GetUnitY(u[lop]), 5.)
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\Doom\\DoomTarget.mdl", GetUnitX(u[lop]), GetUnitY(u[lop])))
@@ -471,7 +471,7 @@ function Trig_BossStart_hpcheck_Actions
         SetUnitPosition(boss, xc, yc)
     endif
     GroupClear(heroes)
-    if GetUnitState(boss, UNIT_STATE_LIFE) < .405 then
+    if not UnitAlive(boss) then
         tend = CreateTimer()
         hend = GetHandleId(tend)
         SaveInteger(udg_hash, hend, 2, ishod)
@@ -489,7 +489,7 @@ function Trig_BossStart_hpcheck_Actions
     loop
         Picked = FirstOfGroup(geroi)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) < .405 then
+        if not UnitAlive(Picked) then
             kolvo = kolvo + 1
             SaveInteger(udg_hash, GetHandleId(Picked), 1, 1)
         endif
@@ -520,7 +520,7 @@ function Trig_BossStart_frasa_Actions
     integer hfrasa = GetHandleId(tfrasa)
     unit boss = LoadUnitHandle(udg_hash, hfrasa, 1)
     integer random = GetRandomInt(1, 4)
-    if GetUnitState(boss, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(boss) then
         if random == 1 then
             TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, boss, "Pyrovulcanous the Sunderer", gg_snd_HeroFirelordWarcry1, "|cFFFF0000Всех сожгу!!!......Один останусь!!!|r", 0, 4.77, false)
         endif

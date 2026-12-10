@@ -15,7 +15,7 @@ function Trig_Keeper_Seal_Periodic_Actions
     real y = GetUnitY(caster)
     real xt = x + 125. * Cos(angle * bj_DEGTORAD)
     real yt = y + 125. * Sin(angle * bj_DEGTORAD)
-    if wait > 0 and GetUnitState(target, UNIT_STATE_LIFE) > .405 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if wait > 0 and UnitAlive(target) and UnitAlive(caster) then
         wait = wait - 1
         SaveInteger(udg_hash, h, 7, wait)
         angle = angle + 5.

@@ -12,7 +12,7 @@ function Trig_ZombieExploadDeathMove_Actions
     real yt = GetUnitY(target)
     real angle = bj_RADTODEG * Atan2(yt - ym, xt - xm)
     real dist = SquareRoot((xt - xm) * (xt - xm) + (yt - ym) * (yt - ym))
-    if dist < 20. or GetUnitState(target, UNIT_STATE_LIFE) < .405 then
+    if dist < 20. or not UnitAlive(target) then
         if GetOwningPlayer(meat) == GetOwningPlayer(target) then
             SetUnitState(target, UNIT_STATE_LIFE, GetUnitState(target, UNIT_STATE_LIFE) + 60.)
         else
@@ -48,7 +48,7 @@ function Trig_ZombieExploadDeath_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null or count > 3
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
             GroupAddUnit(grup, Picked)
             count = count + 1
         endif

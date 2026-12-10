@@ -1,11 +1,11 @@
 trigger gg_trg_Use_UnholyFrenzy_and_Fire_Arrow = null
 
 function Trig_Use_UnholyFrenzy_and_Fire_Arrow_Loop_Is_Enemy_Condition returns boolean
-    return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) > .405 and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
+    return (UnitAlive(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerEnemy(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
 endfunction
 
 function Trig_Use_UnholyFrenzy_and_Fire_Arrow_Loop_Is_Ally_Condition returns boolean
-    return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) > .405 and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerAlly(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
+    return (UnitAlive(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false and IsPlayerAlly(udg_Temp_Player[1], GetOwningPlayer(GetFilterUnit()))) != null
 endfunction
 
 function Trig_Use_UnholyFrenzy_and_Fire_Arrow_All_Condition returns boolean

@@ -13,7 +13,7 @@ function Trig_Sorcerers_Talisman_Periodic_Actions
     if wait > 0 then
         wait = wait - 1
         SaveInteger(udg_hash, h, 7, wait)
-        if ally and GetUnitState(target, UNIT_STATE_LIFE) > .405 then
+        if ally and UnitAlive(target) then
             SetUnitState(target, UNIT_STATE_LIFE, GetUnitState(target, UNIT_STATE_LIFE) + heal)
         else
             if IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false then

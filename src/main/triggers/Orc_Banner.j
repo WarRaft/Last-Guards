@@ -27,7 +27,7 @@ function Trig_Orc_Banner_Periodic_Actions
             loop
                 Picked = FirstOfGroup(g)
                 exitwhen Picked == null
-                if IsUnitAlly(Picked, p) and IsUnitInGroup(Picked, gmain) == false and LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 0 or (LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 1 and lvl == 2) and IsUnitType(Picked, UNIT_TYPE_HERO) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+                if IsUnitAlly(Picked, p) and IsUnitInGroup(Picked, gmain) == false and LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 0 or (LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 1 and lvl == 2) and IsUnitType(Picked, UNIT_TYPE_HERO) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
                     SetAttackAbilityLevel(Picked, bonusa)
                     SetUnitMaxState(Picked, UNIT_STATE_MAX_LIFE, bonushp)
                     s = LoadStr(udg_hash, GetUnitTypeId(Picked), 70)
@@ -141,7 +141,7 @@ function Trig_Orc_Banner_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if IsUnitAlly(Picked, p) and LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 0 or (LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 1 and lvl == 2) and IsUnitType(Picked, UNIT_TYPE_HERO) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if IsUnitAlly(Picked, p) and LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 0 or (LoadInteger(udg_hash, GetHandleId(Picked), 'e') == 1 and lvl == 2) and IsUnitType(Picked, UNIT_TYPE_HERO) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
             SetAttackAbilityLevel(Picked, bonusa)
             SetUnitMaxState(Picked, UNIT_STATE_MAX_LIFE, bonushp)
             s = LoadStr(udg_hash, GetUnitTypeId(Picked), 70)

@@ -6,17 +6,17 @@ function Trig_Learn_Spell_Rage_Actions_Timer
     unit hero = LoadUnitHandle(udg_hash, h, 1)
     texttag txt = LoadTextTagHandle(udg_hash, h, 2)
     boolean alife = LoadBoolean(udg_hash, h, 3)
-    if GetUnitState(hero, UNIT_STATE_LIFE) < .405 and alife then
+    if not UnitAlive(hero) and alife then
         alife = false
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, false)
     endif
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife == false then
+    if UnitAlive(hero) and alife == false then
         alife = true
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, true)
     endif
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife then
+    if UnitAlive(hero) and alife then
         alife = true
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagText(txt, "|cFFF0692D" + I2S(udg_DrenorBugaiRage) + "|r|cFF969696/|r|cFFF0692D" + I2S('}' * GetUnitAbilityLevel(hero, 'A0B2') + 75 * GetUnitAbilityLevel(hero, 'A0AZ')) + "|r", .027)

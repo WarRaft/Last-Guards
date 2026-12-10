@@ -13,17 +13,17 @@ function Trig_Learn_Ogre_Rage_Actions_Timer
     integer hpstack = R2I(((GetUnitState(hero, UNIT_STATE_MAX_LIFE) - GetUnitState(hero, UNIT_STATE_LIFE)) / GetUnitState(hero, UNIT_STATE_MAX_LIFE) + .1) * $A)
     integer hpregennew = (1 + 1 * lvl) * hpstack
     integer asnew = (2 + 3 * lvl) * hpstack
-    if GetUnitState(hero, UNIT_STATE_LIFE) < .405 and alife then
+    if not UnitAlive(hero) and alife then
         alife = false
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, false)
     endif
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife == false then
+    if UnitAlive(hero) and alife == false then
         alife = true
         SaveBoolean(udg_hash, h, 3, alife)
         SetTextTagVisibility(txt, true)
     endif
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife then
+    if UnitAlive(hero) and alife then
         if hpstack >= 6 and LoadBoolean(udg_hash, h, $B0) == false then
             SaveBoolean(udg_hash, h, $B0, true)
             AddUnitAnimationProperties(hero, "Alternate", true)

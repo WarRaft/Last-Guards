@@ -10,7 +10,7 @@ function Trig_BossSkeletRaise2sec_Actions
     real yr = GetRectCenterY(gg_rct_cast_magi)
     PauseUnit(caster, false)
     SetUnitTimeScale(caster, 1.)
-    if GetUnitState(caster, UNIT_STATE_LIFE) >= .405 then
+    if UnitAlive(caster) then
         SetUnitAnimation(caster, "stand")
         IssuePointOrderById(caster, $D000F, xr, yr)
     endif
@@ -18,7 +18,7 @@ function Trig_BossSkeletRaise2sec_Actions
         exitwhen lop > $F
         skelet = LoadUnitHandle(udg_hash, h, lop)
         PauseUnit(skelet, false)
-        if GetUnitState(skelet, UNIT_STATE_LIFE) >= .405 then
+        if UnitAlive(skelet) then
             SetUnitAnimation(skelet, "stand")
             IssuePointOrderById(skelet, $D000F, xr, yr)
         endif

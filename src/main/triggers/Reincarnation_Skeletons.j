@@ -10,7 +10,7 @@ function Trig_Reincarnation_Skeletons_2sec_Actions
     integer h = GetHandleId(t)
     unit u = LoadUnitHandle(udg_hash, h, 6)
     PauseUnit(u, false)
-    if GetUnitState(u, UNIT_STATE_LIFE) >= .405 then
+    if UnitAlive(u) then
         SetUnitAnimation(u, "stand")
         IssuePointOrderById(u, $D000F, GetRectCenterX(gg_rct_cast_magi), GetRectCenterY(gg_rct_cast_magi))
     endif

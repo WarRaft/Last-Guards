@@ -1,7 +1,7 @@
 trigger gg_trg_TeleportStuckedCreeps = null
 
 function Trig_Filter_TeleportStuckedCreeps_Actions returns boolean
-    return (GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) > .405 and IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(GetFilterUnit()) != 'h00U' and GetUnitTypeId(GetFilterUnit()) != 'n01M' and GetUnitTypeId(GetFilterUnit()) != 'h00C' and GetOwningPlayer(GetFilterUnit()) == Player(9) or GetOwningPlayer(GetFilterUnit()) == Player($A) or GetOwningPlayer(GetFilterUnit()) == Player($B)) != null
+    return (UnitAlive(GetFilterUnit()) and IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(GetFilterUnit()) != 'h00U' and GetUnitTypeId(GetFilterUnit()) != 'n01M' and GetUnitTypeId(GetFilterUnit()) != 'h00C' and GetOwningPlayer(GetFilterUnit()) == Player(9) or GetOwningPlayer(GetFilterUnit()) == Player($A) or GetOwningPlayer(GetFilterUnit()) == Player($B)) != null
 endfunction
 
 function Trig_TeleportStuckedCreeps_Actions

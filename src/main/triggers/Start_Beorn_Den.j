@@ -238,7 +238,7 @@ function Trig_Beorn_Den_Boss_hpcheck_Actions
     real itemx = GetRandomReal(1000., 1650.)
     real itemy = GetRandomReal(-9800., -10200.)
     unit beorn
-    if GetUnitState(boss, UNIT_STATE_LIFE) > .405 and udg_BeornBossFightEnd == false then
+    if UnitAlive(boss) and udg_BeornBossFightEnd == false then
         if GetRandomInt(1, 'd') <= itemrand then
             CreatePotion(itemx, itemy, 1, 4)
         endif
@@ -335,7 +335,7 @@ function Trig_Beorn_Den_Shamans_HP_Check_Actions
     unit sh2 = LoadUnitHandle(udg_hash, h, 2)
     unit sh3 = LoadUnitHandle(udg_hash, h, 3)
     integer lopb
-    if GetUnitState(sh1, UNIT_STATE_LIFE) < .0 or sh1 == null and GetUnitState(sh2, UNIT_STATE_LIFE) < .0 or sh2 == null and GetUnitState(sh3, UNIT_STATE_LIFE) < .0 or sh3 == null then
+    if not UnitAlive(sh1) or sh1 == null and not UnitAlive(sh2) or sh2 == null and not UnitAlive(sh3) or sh3 == null then
         DestroyTimer(t)
         RemoveUnit(udg_EnergyWallUnit[$A])
         RemoveUnit(udg_EnergyWallUnit[$B])
@@ -355,7 +355,7 @@ function Trig_Beorn_Shamans_Animation_Check_Actions
     timer t = GetExpiredTimer()
     integer h = GetHandleId(t)
     unit sh1 = LoadUnitHandle(udg_hash, h, 1)
-    if GetUnitState(sh1, UNIT_STATE_LIFE) > .405 then
+    if UnitAlive(sh1) then
         SetUnitAnimationByIndex(sh1, 3)
     else
         DestroyTimer(t)
@@ -373,7 +373,7 @@ function Trig_Beorn_Den_HP_Check_Actions
     unit u
     timer t1
     integer h1
-    if GetUnitState(udg_BeornDenHouse[1], UNIT_STATE_LIFE) < .405 and GetUnitState(udg_BeornDenHouse[2], UNIT_STATE_LIFE) < .405 then
+    if not UnitAlive(udg_BeornDenHouse[1]) and not UnitAlive(udg_BeornDenHouse[2]) then
         DestroyTimer(t)
         t = CreateTimer()
         h = GetHandleId(t)
@@ -459,7 +459,7 @@ function Trig_Beorn_Den_Create_Beorns2_Actions
     unit u
     unit hero
     group g = CreateGroup()
-    if GetUnitState(udg_BeornDenHouse[2], UNIT_STATE_LIFE) > .0 then
+    if UnitAlive(udg_BeornDenHouse[2]) then
         GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev, g)
         loop
             exitwhen lopa > countmelee
@@ -498,7 +498,7 @@ function Trig_Beorn_Den_Create_Beorns_Actions
     unit u
     unit hero
     group g = CreateGroup()
-    if GetUnitState(udg_BeornDenHouse[1], UNIT_STATE_LIFE) > .0 then
+    if UnitAlive(udg_BeornDenHouse[1]) then
         GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev, g)
         loop
             exitwhen lopa > countmelee
@@ -610,7 +610,7 @@ function Trig_Start_Beorn_Den_Check_Rects_Actions
     real x
     real y
     integer countrct
-    if GetUnitState(boss, UNIT_STATE_LIFE) > .0 then
+    if UnitAlive(boss) then
         x = GetUnitX(boss)
         y = GetUnitY(boss)
         if not (GetRectMinX(gg_rct_Beorn_Boss_Area2) <= x and x <= GetRectMaxX(gg_rct_Beorn_Boss_Area2) and GetRectMinY(gg_rct_Beorn_Boss_Area2) <= y and y <= GetRectMaxY(gg_rct_Beorn_Boss_Area2)) then
@@ -659,7 +659,7 @@ function Trig_Start_Beorn_Den_Check_Alive_Units_Actions
     unit Picked
     boolean alive = false
     boolean start = false
-    if GetUnitState(udg_BeornBoss, UNIT_STATE_LIFE) < .405 then
+    if not UnitAlive(udg_BeornBoss) then
         udg_Ishod_S_Beornami = 2
         start = true
     endif
@@ -667,7 +667,7 @@ function Trig_Start_Beorn_Den_Check_Alive_Units_Actions
     loop
         Picked = FirstOfGroup(gruppa)
         exitwhen Picked == null
-        if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 then
+        if UnitAlive(Picked) then
             alive = true
         endif
         GroupRemoveUnit(gruppa, Picked)

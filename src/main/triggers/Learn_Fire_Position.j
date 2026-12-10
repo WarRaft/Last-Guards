@@ -18,7 +18,7 @@ function Trig_Learn_Fire_Position_Actions_Timer
     integer attacknew
     effect ef
     unit dammi
-    if GetUnitState(hero, UNIT_STATE_LIFE) > .405 and alife then
+    if UnitAlive(hero) and alife then
         xnew = GetUnitX(hero)
         ynew = GetUnitY(hero)
         if RAbsBJ(xnew - xold) < 125. and RAbsBJ(ynew - yold) < 125. then

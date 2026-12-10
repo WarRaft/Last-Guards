@@ -12,14 +12,14 @@ function Trig_Whirlwind_Periodic_Damage_Actions
     player p = GetOwningPlayer(caster)
     unit Picked
     effect ef
-    if wait > 0 and GetUnitState(caster, UNIT_STATE_LIFE) > .405 then
+    if wait > 0 and UnitAlive(caster) then
         wait = wait - 1
         SaveInteger(udg_hash, h, 3, wait)
         GroupEnumUnitsInRange(g, xc, yc, 200., null)
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if GetUnitState(Picked, UNIT_STATE_LIFE) > .405 and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if UnitAlive(Picked) and IsUnitEnemy(Picked, p) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 if wait - wait / $A * $A == 0 then
                     DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Other\\Stampede\\StampedeMissileDeath.mdl", Picked, "chest"))
                 endif

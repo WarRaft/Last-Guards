@@ -6298,6 +6298,7 @@ function Trig_Beorn_Den_Create_Beorns2_Actions
             RandomUnitFromGroup(1, g)
             hero = FirstOfGroup(udg_GroupRandomUnitFromGroup)
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
+            u = null
             u = CreateUnit(Player($B), 'n01P', 70. + dist, -9000., 90.)
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\FeralSpirit\\feralspiritdone.mdl", GetUnitX(u), GetUnitY(u)))
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
@@ -6335,6 +6336,7 @@ function Trig_Beorn_Den_Create_Beorns_Actions
             RandomUnitFromGroup(1, g)
             hero = FirstOfGroup(udg_GroupRandomUnitFromGroup)
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
+            u = null
             u = CreateUnit(Player($B), 'n01P', 300., -8400. + dist, .0)
             DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\FeralSpirit\\feralspiritdone.mdl", GetUnitX(u), GetUnitY(u)))
             IssuePointOrderById(u, $D000F, GetUnitX(hero), GetUnitY(hero))
@@ -12425,6 +12427,7 @@ function Trig_Archimagus_Staff_Periodic_Actions
             GroupAddGroup(gdammi, g)
             lopa = lopa + 1
             dammi = null
+            ef = null
         endloop
         loop
             Picked = FirstOfGroup(g)
@@ -18383,6 +18386,7 @@ function Trig_Bloody_Jump_Periodic_Actions
                 UnitApplyTimedLife(dammi, 'BTLF', 1.)
                 UnitAddAbility(dammi, 'A0GN')
                 IssueTargetOrderById(dammi, $D006B, Picked)
+                dammi = null
                 dammi = CreateUnit(p, 'h00U', xnew, ynew, .0)
                 UnitApplyTimedLife(dammi, 'BTLF', 1.)
                 UnitAddAbility(dammi, 'A0GO')
@@ -25584,6 +25588,7 @@ function Trig_Switch_Power_of_Ancestors_Actions
             exitwhen Picked == null
             ef = LoadEffectHandle(udg_hash, GetHandleId(Picked), $89)
             DestroyEffect(ef)
+            ef = null
             ef = AddSpecialEffectTarget("Effects\\PyroMissle.mdx", Picked, "chest")
             SaveEffectHandle(udg_hash, GetHandleId(Picked), $89, ef)
             ef = null
@@ -25642,6 +25647,7 @@ function Trig_Switch_Power_of_Ancestors_Actions
             exitwhen Picked == null
             ef = LoadEffectHandle(udg_hash, GetHandleId(Picked), $89)
             DestroyEffect(ef)
+            ef = null
             if switch then
                 SetAttackSpeedAbilityLevel(Picked, -LoadInteger(udg_hash, GetHandleId(Picked), $8C))
             endif

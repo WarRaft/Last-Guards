@@ -33,7 +33,7 @@ function Trig_Ent_Creation_Move_Actions
         damage = LoadInteger(udg_hash, h, 3)
         lifetime = LoadReal(udg_hash, h, 4)
         lvl = LoadInteger(udg_hash, h, 5)
-        if UnitAlive(target) and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
+        if GetUnitState(target, UNIT_STATE_LIFE) > .0 and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
             DestroyEffect(AddSpecialEffectTarget("Effects\\SoulshotC-gradeTarget.mdl", target, "chest"))
             DestroyEffect(AddSpecialEffectTarget("Effects\\PlasmaMissileGreen.mdl", target, "chest"))
             dammi = CreateUnit(p, 'h00U', xt, yt, .0)

@@ -35,7 +35,7 @@ function Trig_Infernal_Ram_Periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitInGroup(Picked, udg_PortalCastersMagi) == false and IsUnitEnemy(Picked, p) and IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 UnitPeriodicPostionMove(Picked, .03, wait * .03)
                 GroupAddUnit(gdamage, Picked)
                 DestroyEffect(AddSpecialEffectTarget("Objects\\Spawnmodels\\Undead\\UndeadBlood\\UndeadBloodNecromancer.mdl", Picked, "chest"))

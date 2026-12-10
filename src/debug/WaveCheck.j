@@ -10,7 +10,7 @@ library WaveCheck initializer Init
 
     private function Holds takes unit u, integer owner returns boolean
         integer id = GetUnitTypeId(u)
-        if not UnitAlive(u) or id == 'h00U' then
+        if GetUnitState(u, UNIT_STATE_LIFE) <= 0 or id == 'h00U' then
             return false
         endif
         return owner != 11 or id != 'h009'

@@ -120,7 +120,7 @@ function Trig_Power_of_Lightnings_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null
-        if IsUnitAlly(Picked, GetOwningPlayer(caster)) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if IsUnitAlly(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
             GroupAddUnit(grup, Picked)
         endif
         GroupRemoveUnit(g, Picked)

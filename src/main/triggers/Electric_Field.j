@@ -77,7 +77,7 @@ function Trig_Electric_Field_periodic_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(grup, Picked)
             endif
             GroupRemoveUnit(g, Picked)

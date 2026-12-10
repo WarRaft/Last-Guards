@@ -33,7 +33,7 @@ function Trig_Axe_Throw_move_Actions
         loop
             Picked = FirstOfGroup(grup)
             exitwhen Picked == null
-            if IsUnitEnemy(Picked, GetOwningPlayer(axe)) and UnitAlive(Picked) and IsUnitInGroup(Picked, g) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitEnemy(Picked, GetOwningPlayer(axe)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitInGroup(Picked, g) == false and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                 dammi = CreateUnit(p, 'h00U', x, y, .0)
                 UnitApplyTimedLife(dammi, 'BTLF', .5)

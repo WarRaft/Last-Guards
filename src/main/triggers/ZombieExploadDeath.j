@@ -48,7 +48,7 @@ function Trig_ZombieExploadDeath_Actions
     loop
         Picked = FirstOfGroup(g)
         exitwhen Picked == null or count > 3
-        if UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+        if GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
             GroupAddUnit(grup, Picked)
             count = count + 1
         endif

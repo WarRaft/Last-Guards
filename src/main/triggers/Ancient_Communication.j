@@ -20,7 +20,7 @@ function Trig_Ancient_Communication_Ligtning_Move_Actions
     group g
     unit Picked
     effect ef
-    if UnitAlive(caster) and UnitAlive(target) and dist <= 725. and time > .0 then
+    if UnitAlive(caster) and GetUnitState(target, UNIT_STATE_LIFE) > .0 and dist <= 725. and time > .0 then
         time = time - .04
         SaveReal(udg_hash, h, 4, time)
         MoveLightningEx(l, true, xc, yc, 50. + GetLocationZ(locc), xt, yt, 50. + GetLocationZ(loct))

@@ -30,7 +30,7 @@ function Trig_Tsunami_periodic_Actions
             loop
                 Picked = FirstOfGroup(grup)
                 exitwhen Picked == null
-                if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitInGroup(Picked, g) == false then
+                if IsUnitEnemy(Picked, GetOwningPlayer(caster)) and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitInGroup(Picked, g) == false then
                     UnitDamageTarget(caster, Picked, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                     AddSpecialEffectTarget("Abilities\\Spells\\Other\\CrushingWave\\CrushingWaveDamage.mdl", Picked, "chest")
                     GroupAddUnit(g, Picked)

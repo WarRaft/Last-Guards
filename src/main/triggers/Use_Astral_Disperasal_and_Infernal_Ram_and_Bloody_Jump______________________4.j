@@ -9,15 +9,15 @@ function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump____________
 endfunction
 
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func001Func001002001003 returns boolean
-    return GetBooleanAnd(UnitAlive(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
+    return GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func002Func001002001003 returns boolean
-    return GetBooleanAnd(GetBooleanAnd(UnitAlive(GetFilterUnit()), IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
+    return GetBooleanAnd(GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002Func003Func001002001003 returns boolean
-    return GetBooleanAnd(GetBooleanAnd(UnitAlive(GetFilterUnit()), IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
+    return GetBooleanAnd(GetBooleanAnd(IsUnitAliveBJ(GetFilterUnit()), IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE) == false != null), GetBooleanAnd(IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE) == false != null, IsPlayerEnemy(GetOwningPlayer(GetFilterUnit()), GetOwningPlayer(GetEnumUnit()))))
 endfunction
 
 function Trig_Use_Astral_Disperasal_and_Infernal_Ram_and_Bloody_Jump______________________4_Func002A

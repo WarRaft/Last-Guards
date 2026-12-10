@@ -18,7 +18,7 @@ function Trig_Spiritual_Communication_Ligtning_Move_Actions
     real dist = SquareRoot(dx * dx + dy * dy)
     integer liferegen
     integer manaregen
-    if UnitAlive(caster) and UnitAlive(target) and dist <= 700. and time > .0 then
+    if UnitAlive(caster) and GetUnitState(target, UNIT_STATE_LIFE) > .0 and dist <= 700. and time > .0 then
         time = time - .04
         SaveReal(udg_hash, h, 4, time)
         MoveLightningEx(l, true, xc, yc, 50. + GetLocationZ(locc), xt, yt, 50. + GetLocationZ(loct))

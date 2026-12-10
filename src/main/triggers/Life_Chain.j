@@ -55,18 +55,18 @@ function Trig_Life_Chain_Move_Actions
             SetUnitPosition(orb, xt, yt)
             p = GetOwningPlayer(caster)
             gdamage = LoadGroupHandle(udg_hash, h, $E)
-            if IsUnitEnemy(target, p) and IsUnitInGroup(target, gdamage) == false and UnitAlive(target) and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
+            if IsUnitEnemy(target, p) and IsUnitInGroup(target, gdamage) == false and GetUnitState(target, UNIT_STATE_LIFE) > .0 and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
                 damage = LoadReal(udg_hash, h, 2)
                 DestroyEffect(AddSpecialEffectTarget("Effects\\SoulshotC-gradeTarget.mdl", target, "chest"))
                 DestroyEffect(AddSpecialEffectTarget("Effects\\naturebeam.mdl", target, "chest"))
                 UnitDamageTarget(caster, target, damage, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_UNKNOWN, WEAPON_TYPE_WHOKNOWS)
                 GroupAddUnit(gdamage, target)
-                if not UnitAlive(target) then
+                if GetUnitState(target, UNIT_STATE_LIFE) < .5 then
                     count = count + 1
                     SaveInteger(udg_hash, h, 5, count)
                 endif
             endif
-            if IsUnitAlly(target, p) and IsUnitInGroup(target, gdamage) == false and UnitAlive(target) and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
+            if IsUnitAlly(target, p) and IsUnitInGroup(target, gdamage) == false and GetUnitState(target, UNIT_STATE_LIFE) > .0 and IsUnitType(target, UNIT_TYPE_STRUCTURE) == false and IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(target) != 'h00U' then
                 heal = LoadReal(udg_hash, h, 3)
                 regen = LoadInteger(udg_hash, h, $D)
                 DestroyEffect(AddSpecialEffectTarget("Effects\\Healing Touch.mdl", target, "origin"))
@@ -98,7 +98,7 @@ function Trig_Life_Chain_Move_Actions
         loop
             Picked = FirstOfGroup(g)
             exitwhen Picked == null
-            if IsUnitInGroup(Picked, gdamage) == false and UnitAlive(Picked) and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
+            if IsUnitInGroup(Picked, gdamage) == false and GetUnitState(Picked, UNIT_STATE_LIFE) > .0 and IsUnitType(Picked, UNIT_TYPE_STRUCTURE) == false and IsUnitType(Picked, UNIT_TYPE_MAGIC_IMMUNE) == false and GetUnitTypeId(Picked) != 'h00U' then
                 GroupAddUnit(grup, Picked)
             endif
             GroupRemoveUnit(g, Picked)

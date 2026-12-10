@@ -20,7 +20,7 @@ function IsUnitInvulnerable takes unit Unit returns boolean
 endfunction
 
 function Trig_Heroes_more_attacked_priority_when_guards_Group_Filter returns boolean
-    return UnitAlive(GetFilterUnit()) and IsUnitInvulnerable(GetFilterUnit()) == false and GetPlayerId(GetOwningPlayer(GetFilterUnit())) <= 8 and IsPlayerEnemy(GetOwningPlayer(GetAttacker()), GetOwningPlayer(GetFilterUnit()))
+    return GetUnitState(GetFilterUnit(), UNIT_STATE_LIFE) >= .45 and IsUnitInvulnerable(GetFilterUnit()) == false and GetPlayerId(GetOwningPlayer(GetFilterUnit())) <= 8 and IsPlayerEnemy(GetOwningPlayer(GetAttacker()), GetOwningPlayer(GetFilterUnit()))
 endfunction
 
 function Trig_Heroes_more_attacked_priority_when_guards_Actions

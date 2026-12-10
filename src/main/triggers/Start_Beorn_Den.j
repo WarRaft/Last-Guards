@@ -335,7 +335,7 @@ function Trig_Beorn_Den_Shamans_HP_Check_Actions
     unit sh2 = LoadUnitHandle(udg_hash, h, 2)
     unit sh3 = LoadUnitHandle(udg_hash, h, 3)
     integer lopb
-    if not UnitAlive(sh1) or sh1 == null and not UnitAlive(sh2) or sh2 == null and not UnitAlive(sh3) or sh3 == null then
+    if GetUnitState(sh1, UNIT_STATE_LIFE) < .0 or sh1 == null and GetUnitState(sh2, UNIT_STATE_LIFE) < .0 or sh2 == null and GetUnitState(sh3, UNIT_STATE_LIFE) < .0 or sh3 == null then
         DestroyTimer(t)
         RemoveUnit(udg_EnergyWallUnit[$A])
         RemoveUnit(udg_EnergyWallUnit[$B])
@@ -459,7 +459,7 @@ function Trig_Beorn_Den_Create_Beorns2_Actions
     unit u
     unit hero
     group g = CreateGroup()
-    if UnitAlive(udg_BeornDenHouse[2]) then
+    if GetUnitState(udg_BeornDenHouse[2], UNIT_STATE_LIFE) > .0 then
         GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev, g)
         loop
             exitwhen lopa > countmelee
@@ -498,7 +498,7 @@ function Trig_Beorn_Den_Create_Beorns_Actions
     unit u
     unit hero
     group g = CreateGroup()
-    if UnitAlive(udg_BeornDenHouse[1]) then
+    if GetUnitState(udg_BeornDenHouse[1], UNIT_STATE_LIFE) > .0 then
         GroupAddGroup(udg_Gruppa_HeroUnitov_Geroev, g)
         loop
             exitwhen lopa > countmelee
@@ -610,7 +610,7 @@ function Trig_Start_Beorn_Den_Check_Rects_Actions
     real x
     real y
     integer countrct
-    if UnitAlive(boss) then
+    if GetUnitState(boss, UNIT_STATE_LIFE) > .0 then
         x = GetUnitX(boss)
         y = GetUnitY(boss)
         if not (GetRectMinX(gg_rct_Beorn_Boss_Area2) <= x and x <= GetRectMaxX(gg_rct_Beorn_Boss_Area2) and GetRectMinY(gg_rct_Beorn_Boss_Area2) <= y and y <= GetRectMaxY(gg_rct_Beorn_Boss_Area2)) then
